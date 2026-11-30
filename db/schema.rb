@@ -10,9 +10,64 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_154614) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_155257) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "categories", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "category_points", force: :cascade do |t|
+    t.bigint "point_id", null: false
+    t.bigint "category_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_category_points_on_category_id"
+    t.index ["point_id"], name: "index_category_points_on_point_id"
+  end
+
+  create_table "collection_secrets", force: :cascade do |t|
+    t.bigint "point_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["point_id"], name: "index_collection_secrets_on_point_id"
+    t.index ["user_id"], name: "index_collection_secrets_on_user_id"
+  end
+
+  create_table "path_points", force: :cascade do |t|
+    t.bigint "point_id", null: false
+    t.bigint "path_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["path_id"], name: "index_path_points_on_path_id"
+    t.index ["point_id"], name: "index_path_points_on_point_id"
+  end
+
+  create_table "paths", force: :cascade do |t|
+    t.string "start_address"
+    t.string "end_address"
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_paths_on_user_id"
+  end
+
+  create_table "points", force: :cascade do |t|
+    t.string "name"
+    t.text "description"
+    t.string "image_url"
+    t.float "latitude"
+    t.float "longitude"
+    t.string "address"
+    t.string "kind"
+    t.float "rating"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
@@ -25,4 +80,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_154614) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "category_points", "categories"
+  add_foreign_key "category_points", "points"
+  add_foreign_key "collection_secrets", "points"
+  add_foreign_key "collection_secrets", "users"
+  add_foreign_key "path_points", "paths"
+  add_foreign_key "path_points", "points"
+  add_foreign_key "paths", "users"
 end
