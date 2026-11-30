@@ -1,2 +1,3 @@
 class Point < ApplicationRecord
+  
 end
