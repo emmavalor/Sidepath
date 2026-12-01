@@ -1,2 +1,76 @@
-<h1>Paths#new</h1>
-<p>Find me in app/views/paths/new.html.erb</p>
+
+<div class="home-page">
+
+  <div class="home-content">
+
+    <header class="home-header">
+      <h1>SidePath</h1>
+      <h2>The greatest journeys start with a little detour.</h2>
+    </header>
+
+    <div class="home-form">
+
+      <%# Starting point %>
+      <div
+        class="location-field"
+        data-controller="geolocation"
+      >
+        <div class="location-icon">
+          <i class="fa-solid fa-location-dot"></i>
+        </div>
+
+        <div class="location-input">
+          <label for="start-location">From</label>
+
+          <input
+            type="text"
+            id="start-location"
+            placeholder="Current location"
+            data-geolocation-target="input"
+            data-controller="autocomplete"
+            autocomplete="off"
+          >
+        </div>
+
+        <button
+          type="button"
+          class="location-button"
+          aria-label="Use my current location"
+          data-action="click->geolocation#getCurrentPosition"
+        >
+          <i class="fa-solid fa-crosshairs"></i>
+        </button>
+      </div>
+
+      <%# Destination %>
+      <div
+        class="location-field"
+        data-controller="autocomplete"
+      >
+        <div class="location-icon">
+          <i class="fa-solid fa-location-dot"></i>
+        </div>
+
+        <div class="location-input">
+          <label for="destination">To</label>
+
+          <input
+            type="text"
+            id="destination"
+            placeholder="Where do you want to go?"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+    </div>
+
+    <div class="home-actions">
+      <button type="button" class="btn-primary" disabled>
+        Find my path
+      </button>
+    </div>
+
+  </div>
+
+</div>
