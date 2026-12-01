@@ -7,4 +7,5 @@ Rails.application.routes.draw do
   resources :points, only: [:index]
 
   get "up" => "rails/health#show", as: :rails_health_check
+  get "design-system", to: "pages#design_system"
 end

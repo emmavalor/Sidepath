@@ -1,0 +1,57 @@
+// Bottom sheet shown during navigation
+.nav-sheet {
+  padding: 10px 20px 20px;
+  background: $bg-light;
+  border-radius: 40px 40px 0 0;
+  box-shadow: $shadow-card;
+}
+
+.nav-sheet_handle {
+  width: 44px;
+  height: 4px;
+  margin: 0 auto 20px;
+  background: $sheet-handle;
+  border-radius: 3px;
+}
+
+.nav-sheet_summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  line-height: 21px;
+}
+
+.nav-sheet_duration {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.nav-sheet_next {
+  margin: 16px 0;
+}
+
+.nav-sheet_progress {
+  height: 6px;
+  overflow: hidden;
+  background: $progress-track;
+  border-radius: 5px;
+}
+
+.nav-sheet_progress-bar {
+  height: 100%;
+  background: $progress-fill;
+  border-radius: 5px;
+}
+
+.nav-sheet_footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+}
