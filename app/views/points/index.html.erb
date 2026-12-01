@@ -4,9 +4,21 @@
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css" rel="stylesheet">
 <script src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js"></script>
 
-<div class="points-layout">
+<p class="coucou">Coucou du scss</p>
 
-  <%# Colonne de gauche : Liste des points %>
+<div class="filters-bar">
+
+  <input type="radio" id="kind-highlight" name="point_kind" value="highlight" checked>
+  <label for="kind-highlight">Highlights</label>
+
+  <input type="radio" id="kind-secret" name="point_kind" value="secret">
+  <label for="kind-secret">Secrets</label>
+
+</div>
+
+
+<!-- Colonne de gauche : Liste des points -->
+<div class="points-layout">
   <div class="points-list" id="points-list">
     <% @points.each do |point| %>
       <div class="point-card" id="point-<%= point.id %>" data-point-id="<%= point.id %>">
@@ -14,6 +26,7 @@
           <img src="<%= point.image_url %>" alt="<%= point.name %>" class="point-image">
         <% end %>
         <div class="point-info">
+          <div class="point-card-tag point-card-tag-<%= point.kind %>"><%= point.kind %></div>
           <h3><%= point.name %></h3>
           <p class="point-address"><%= point.address %></p>
           <p class="point-description"><%= point.description %></p>
@@ -22,9 +35,10 @@
     <% end %>
   </div>
 
-  <%# Colonne de droite : Carte Mapbox %>
+
+<!-- Colonne de droite : Carte Mapbox -->
   <div id="map-container">
-    <div id="map" data-points="<%= @points.to_json(only: [:id, :name, :latitude, :longitude]) %>"
+    <div id="map" data-points="<%= @points.to_json(only: [:id, :name, :latitude, :longitude, :kind]) %>"
        data-mapbox-token="<%= ENV['MAPBOX_KEY'] %>">
     </div>
   </div>
@@ -32,70 +46,6 @@
 
 </div>
 
-<style>
-  .points-layout {
-    display: flex;
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  .points-list {
-    width: 40%;
-    overflow-y: auto;
-    padding: 20px;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-  }
-
-  .point-card {
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    margin-bottom: 16px;
-    overflow: hidden;
-    transition: border-color 0.3s, box-shadow 0.3s;
-  }
-
-  /* Classe ajoutée temporairement au clic sur un pin */
-  .point-card.is-highlighted {
-    border-color: #007cbf;
-    box-shadow: 0 0 0 3px rgba(0, 124, 191, 0.25);
-  }
-
-  .point-image {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-  }
-
-  .point-info {
-    padding: 16px;
-  }
-
-  .point-info h3 {
-    margin: 0 0 8px 0;
-  }
-
-  .point-address {
-    color: #666;
-    font-size: 0.9em;
-    margin: 0 0 8px 0;
-  }
-
-  #map-container {
-    width: 60%;
-    height: 100%;
-    padding: 20px;
-  }
-
-  #map {
-    width: 100%;
-    height: 100%
-  }
-
-  .mapboxgl-marker {
-    cursor: pointer;
-  }
-</style>
 
 <script>
 
@@ -115,12 +65,28 @@
   console.log(points);
 
   points.forEach((point) => {
-    const marker = new mapboxgl.Marker()
+    const marker = new mapboxgl.Marker({ color: point.kind === "secret" ? "#429bc1" : "#e6ab22" } )
       .setLngLat([point.longitude, point.latitude])
       .setPopup(new mapboxgl.Popup().setHTML(`<h5>${point.name}</h5>`))
       .addTo(map);
   });
 
+  function filterMarkers(selectedKind) {
+    markers.forEach(({ marker, point }) => {
+      const matchesKind = point.kind === selectedKind; // ou (selectedKind === "all" || point.kind === selectedKind)
+
+      if (matchesKind) {
+        marker.addTo(map); // Affiche le marker (sans le dupliquer s'il est déjà sur la carte)
+      } else {
+        marker.remove();   // Masque le marker et ferme sa popup si elle était ouverte
+      }
+    });
+  }
+
   window.addEventListener('load', () => {});
 
 </script>
+
+
+<!-- { color: point.kind === "secret" ? "#429bc1" : "#e6ab22" } -->
+<!-- { className: point.kind === "secret" ? "marker marker-secret" : "marker marker-highlight" } -->
