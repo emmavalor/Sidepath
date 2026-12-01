@@ -1,0 +1,18 @@
+// Category tag (e.g. "Historical monument")
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: $tag-bg;
+  border-radius: 50px;
+  color: $text;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tag i {
+  font-size: 20px;
+}

@@ -3,6 +3,7 @@ class PathsController < ApplicationController
   end
 
   def new
+    @path = Path.new
   end
 
   def create
