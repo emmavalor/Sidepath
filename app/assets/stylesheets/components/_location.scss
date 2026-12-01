@@ -26,7 +26,7 @@
     width: 28px;
 
     color: $secondary;
-    font-size: 30px;
+    font-size: 26px;
   }
 
   /* Label and input */
@@ -52,7 +52,7 @@
       background: transparent;
 
       color: $primary-dark;
-      font-size: 19px;
+      font-size: $font-size-base;
       font-weight: 500;
       line-height: 1.4;
 
@@ -77,7 +77,7 @@
     background: transparent;
     color: $secondary;
 
-    font-size: 25px;
+    font-size: 24px;
     cursor: pointer;
 
     &:hover {
@@ -125,7 +125,7 @@
 
     color: $text;
     text-align: left;
-    font-size: 14px;
+    font-size: $font-size-base;
     cursor: pointer;
 
     &:hover {
