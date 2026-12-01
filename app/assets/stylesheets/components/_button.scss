@@ -1,0 +1,57 @@
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 24px;
+  border-radius: $btn-border-radius;
+  font-size: $font-size-base;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Primary
+.btn-primary {
+  background: $primary;
+  color: white;
+  border: 1px solid $primary;
+
+  &:hover {
+    background: $primary-dark;
+    border-color: $primary-dark;
+  }
+}
+
+// Secondary
+.btn-secondary {
+  background: $secondary;
+  color: $text;
+  border: 1px solid $secondary;
+
+  &:hover {
+    background: $secondary-dark;
+    border-color: $secondary-dark;
+  }
+}
+
+// Light
+.btn-light {
+  background: $bg-light;
+  color: $primary;
+  border: 1px solid $primary;
+
+  &:hover {
+    background: $tag-bg;
+  }
+}
