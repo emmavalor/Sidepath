@@ -7,11 +7,9 @@
     <header class="home-header">
       <h1>SidePath</h1>
 
-      <h2>
-        The greatest<br>
+      <h2>The greatest<br>
         journeys start<br>
-        with a little detour.
-      </h2>
+        with a little detour.</h2>
     </header>
 
     <%# PARIS ILLUSTRATION %>
@@ -22,15 +20,13 @@
     </section>
 
     <%# LOCATION SEARCH %>
-    <section class="home-search">
+    <section class="home-search" data-controller="create-path">
 
       <div class="home-form">
 
         <%# STARTING POINT %>
-        <div
-          class="location-field location-field-start"
-          data-controller="geolocation autocomplete"
-        >
+        <div class="location-field location-field-start"
+          data-controller="geolocation autocomplete">
 
           <div class="location-icon">
             <i class="fa-solid fa-location-dot"></i>
@@ -44,24 +40,22 @@
               id="start-location"
               placeholder="Current location"
               autocomplete="off"
+              data-create-path-target="startAddress"
               data-geolocation-target="input"
               data-autocomplete-target="input"
-              data-action="input->autocomplete#search"
-            >
+              data-action="input->autocomplete#search">
           </div>
 
           <%# Coordinates shared by both controllers %>
           <input
             type="hidden"
             data-geolocation-target="latitude"
-            data-autocomplete-target="latitude"
-          >
+            data-autocomplete-target="latitude">
 
           <input
             type="hidden"
             data-geolocation-target="longitude"
-            data-autocomplete-target="longitude"
-          >
+            data-autocomplete-target="longitude">
 
           <%# Autocomplete suggestions %>
           <div
@@ -74,8 +68,7 @@
             type="button"
             class="location-button"
             aria-label="Use my current location"
-            data-action="click->geolocation#getCurrentPosition"
-          >
+            data-action="click->geolocation#getCurrentPosition">
             <i class="fa-solid fa-crosshairs"></i>
           </button>
 
@@ -86,8 +79,7 @@
         <%# DESTINATION %>
         <div
           class="location-field location-field-destination"
-          data-controller="autocomplete"
-        >
+          data-controller="autocomplete">
 
           <div class="location-icon">
             <i class="fa-solid fa-location-dot"></i>
@@ -101,27 +93,25 @@
               id="destination"
               placeholder="Where do you want to go?"
               autocomplete="off"
+              data-create-path-target="endAddress"
               data-autocomplete-target="input"
-              data-action="input->autocomplete#search"
-            >
+              data-action="input->autocomplete#search">
           </div>
 
           <%# Destination coordinates %>
           <input
             type="hidden"
-            data-autocomplete-target="latitude"
-          >
+            data-autocomplete-target="latitude">
 
           <input
             type="hidden"
-            data-autocomplete-target="longitude"
-          >
+            data-autocomplete-target="longitude">
 
           <%# Autocomplete suggestions %>
           <div
             class="autocomplete-suggestions"
-            data-autocomplete-target="suggestions"
-          ></div>
+            data-autocomplete-target="suggestions">
+          </div>
 
         </div>
 
@@ -129,7 +119,9 @@
 
       <%# MAIN ACTION %>
       <div class="home-actions">
-        <button type="button" class="btn-primary">
+        <button type="button"
+                class="btn-primary"
+                data-action="submit->create-path#createPath">
           Find my path
         </button>
       </div>
