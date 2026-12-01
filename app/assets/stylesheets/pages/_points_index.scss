@@ -1,7 +1,4 @@
 
-.coucou {
-  color: red;
-}
 
 .points-layout {
   display: flex;
@@ -76,11 +73,16 @@
   color: white;
 }
 
-
 .point-card-tag-highlight {
   background-color: #e6ab22;
 }
 
 .point-card-tag-secret {
   background-color: #429bc1;
+}
+
+#filters-bar {
+  background-color: white;
+  padding: 20px;
+  margin: 5px;
 }

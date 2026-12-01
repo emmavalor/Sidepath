@@ -1,2 +1,21 @@
-<h1>Points#show</h1>
-<p>Find me in app/views/points/show.html.erb</p>
+<div class="points-layout">
+  <div class="points-list" id="points-list">
+      <div class="point-card point-card-<%= @point.kind %>" id="point-<%= @point.id %>" data-point-id="<%= @point.id %>">
+        <% if @point.image_url.present? %>
+          <img src="<%= @point.image_url %>" alt="<%= @point.name %>" class="point-image">
+        <% end %>
+        <div class="point-info">
+          <div class="point-card-tag point-card-tag-<%= @point.kind %>"><%= @point.kind %></div>
+          <h3><%= @point.name %></h3>
+          <p class="point-address"><%= @point.address %></p>
+          <p class="point-description"><%= @point.description %></p>
+        </div>
+      </div>
+  </div>
+
+
+<!-- Colonne de droite : Carte Mapbox -->
+  <div id="map-container">
+
+    </div>
+  </div>
