@@ -115,7 +115,7 @@
   console.log(points);
 
   points.forEach((point) => {
-    new mapboxgl.Marker()
+    const marker = new mapboxgl.Marker()
       .setLngLat([point.longitude, point.latitude])
       .setPopup(new mapboxgl.Popup().setHTML(`<h5>${point.name}</h5>`))
       .addTo(map);

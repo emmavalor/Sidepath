@@ -3,7 +3,7 @@ Rails.application.routes.draw do
 
   root to: "paths#new"
 
-  resources :paths, only: [:new, :create]
+  resources :paths, only: [:new, :create, :show]
   resources :points, only: [:index]
 
   get "up" => "rails/health#show", as: :rails_health_check

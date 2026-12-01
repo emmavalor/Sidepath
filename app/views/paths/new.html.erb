@@ -7,61 +7,64 @@
     <header class="home-header">
       <h1>SidePath</h1>
 
-      <h2>The greatest<br>
+      <h3>The greatest<br>
         journeys start<br>
-        with a little detour.</h2>
+        with a little detour.</h3>
     </header>
 
-    <%# PARIS ILLUSTRATION %>
+    <%# ILLUSTRATION %>
     <section class="home-hero">
       <div class="home-illustration">
-        <%# Paris illustration will be added here %>
+        <%= image_tag "paris-bg_illu.png", alt: "Illustration des toits de Paris" %>
       </div>
     </section>
 
     <%# LOCATION SEARCH %>
-    <section class="home-search" data-controller="create-path">
+    <%= simple_form_for :path, url: paths_path, method: :post, html: { class: "home-search" } do |f| %>
 
       <div class="home-form">
 
         <%# STARTING POINT %>
         <div class="location-field location-field-start"
-          data-controller="geolocation autocomplete">
+            data-controller="geolocation autocomplete">
 
           <div class="location-icon">
             <i class="fa-solid fa-location-dot"></i>
           </div>
 
           <div class="location-input">
-            <label for="start-location">From</label>
-
-            <input
-              type="text"
-              id="start-location"
-              placeholder="Current location"
-              autocomplete="off"
-              data-create-path-target="startAddress"
-              data-geolocation-target="input"
-              data-autocomplete-target="input"
-              data-action="input->autocomplete#search">
+            <%= f.input :start_address,
+              label: "From",
+              placeholder: "Enter a starting point...",
+              input_html: {
+                id: "start-location",
+                autocomplete: "off",
+                data: {
+                  create_path_target: "startAddress",
+                  geolocation_target: "input",
+                  autocomplete_target: "input",
+                  action: "input->autocomplete#search"
+                }
+              } %>
           </div>
 
           <%# Coordinates shared by both controllers %>
-          <input
-            type="hidden"
-            data-geolocation-target="latitude"
-            data-autocomplete-target="latitude">
+          <%= hidden_field_tag :start_latitude, nil,
+            data: {
+              geolocation_target: "latitude",
+              autocomplete_target: "latitude"
+            } %>
 
-          <input
-            type="hidden"
-            data-geolocation-target="longitude"
-            data-autocomplete-target="longitude">
+          <%= hidden_field_tag :start_longitude, nil,
+            data: {
+              geolocation_target: "longitude",
+              autocomplete_target: "longitude"
+            } %>
 
           <%# Autocomplete suggestions %>
-          <div
-            class="autocomplete-suggestions"
-            data-autocomplete-target="suggestions"
-          ></div>
+          <div class="autocomplete-suggestions"
+              data-autocomplete-target="suggestions">
+          </div>
 
           <%# GPS BUTTON %>
           <button
@@ -77,40 +80,38 @@
         </div>
 
         <%# DESTINATION %>
-        <div
-          class="location-field location-field-destination"
-          data-controller="autocomplete">
+        <div class="location-field location-field-destination"
+            data-controller="autocomplete">
 
           <div class="location-icon">
             <i class="fa-solid fa-location-dot"></i>
           </div>
 
           <div class="location-input">
-            <label for="destination">To</label>
-
-            <input
-              type="text"
-              id="destination"
-              placeholder="Where do you want to go?"
-              autocomplete="off"
-              data-create-path-target="endAddress"
-              data-autocomplete-target="input"
-              data-action="input->autocomplete#search">
+            <%= f.input :end_address,
+              label: "To",
+              placeholder: "Enter your destination...",
+              input_html: {
+                id: "destination",
+                autocomplete: "off",
+                data: {
+                  create_path_target: "endAddress",
+                  autocomplete_target: "input",
+                  action: "input->autocomplete#search"
+                }
+              } %>
           </div>
 
           <%# Destination coordinates %>
-          <input
-            type="hidden"
-            data-autocomplete-target="latitude">
+          <%= hidden_field_tag :end_latitude, nil,
+            data: { autocomplete_target: "latitude" } %>
 
-          <input
-            type="hidden"
-            data-autocomplete-target="longitude">
+          <%= hidden_field_tag :end_longitude, nil,
+            data: { autocomplete_target: "longitude" } %>
 
           <%# Autocomplete suggestions %>
-          <div
-            class="autocomplete-suggestions"
-            data-autocomplete-target="suggestions">
+          <div class="autocomplete-suggestions"
+              data-autocomplete-target="suggestions">
           </div>
 
         </div>
@@ -119,14 +120,14 @@
 
       <%# MAIN ACTION %>
       <div class="home-actions">
-        <button type="button"
-                class="btn-primary"
-                data-action="submit->create-path#createPath">
-          Find my path
-        </button>
+        <%= f.button :submit,
+          "Find my path",
+          class: "btn btn-primary",
+          title: "Find my path" %>
       </div>
 
-    </section>
+    <% end %>
+
 
   </main>
 
