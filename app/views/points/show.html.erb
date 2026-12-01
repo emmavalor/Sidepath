@@ -30,7 +30,7 @@
       <%= link_to "Update this Point", edit_point_path(@point) if policy(Point).edit? %>
     </div>
     <div class="point-show-button point-show-button-destroy">
-      <%= link_to "Delete this Point", point_path(@point) if policy(Point).destroy? %>
+      <%= link_to "Delete this Point", point_path(@point), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"} if policy(Point).destroy? %>
       </div>
     <div class="point-show-button point-show-button-index">
       <%= link_to "Back to Points Index", points_path if policy(Point).index? %>

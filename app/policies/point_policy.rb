@@ -18,7 +18,7 @@ class PointPolicy < ApplicationPolicy
   end
 
   def create?
-    true
+    user&.admin?
   end
 
   def edit?
