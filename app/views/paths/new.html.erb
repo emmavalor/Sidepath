@@ -13,33 +13,37 @@
       <%# Starting point %>
       <div
         class="location-field"
-        data-controller="geolocation"
+        data-controller="geolocation autocomplete"
       >
-        <div class="location-icon">
-          <i class="fa-solid fa-location-dot"></i>
-        </div>
+        <label for="start-location">From</label>
 
-        <div class="location-input">
-          <label for="start-location">From</label>
+        <input
+          type="text"
+          id="start-location"
+          placeholder="Current location"
+          autocomplete="off"
+          data-geolocation-target="input"
+          data-autocomplete-target="input"
+          data-action="input->autocomplete#search"
+        >
 
-          <input
-            type="text"
-            id="start-location"
-            placeholder="Current location"
-            data-geolocation-target="input"
-            data-controller="autocomplete"
-            autocomplete="off"
-          >
-        </div>
+        <input type="hidden" data-geolocation-target="latitude">
+        <input type="hidden" data-geolocation-target="longitude">
+
+        <input type="hidden" data-autocomplete-target="latitude">
+        <input type="hidden" data-autocomplete-target="longitude">
+
+        <div data-autocomplete-target="suggestions"></div>
 
         <button
           type="button"
-          class="location-button"
           aria-label="Use my current location"
           data-action="click->geolocation#getCurrentPosition"
         >
           <i class="fa-solid fa-crosshairs"></i>
         </button>
+
+        <p data-geolocation-target="status"></p>
       </div>
 
       <%# Destination %>
@@ -47,20 +51,21 @@
         class="location-field"
         data-controller="autocomplete"
       >
-        <div class="location-icon">
-          <i class="fa-solid fa-location-dot"></i>
-        </div>
+        <label for="destination">To</label>
 
-        <div class="location-input">
-          <label for="destination">To</label>
+        <input
+          type="text"
+          id="destination"
+          placeholder="Where do you want to go?"
+          autocomplete="off"
+          data-autocomplete-target="input"
+          data-action="input->autocomplete#search"
+        >
 
-          <input
-            type="text"
-            id="destination"
-            placeholder="Where do you want to go?"
-            autocomplete="off"
-          >
-        </div>
+        <input type="hidden" data-autocomplete-target="latitude">
+        <input type="hidden" data-autocomplete-target="longitude">
+
+        <div data-autocomplete-target="suggestions"></div>
       </div>
 
     </div>
