@@ -1,0 +1,58 @@
+.next-highlight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  background: $bg-light;
+  border: 1px solid $secondary;
+  border-radius: $border-radius;
+  box-shadow: $shadow-card;
+  color: $text;
+  text-decoration: none;
+
+  // Real hover with the mouse, and a fixed copy for the design-system page
+  &:hover,
+  &--hover {
+    background: $grey;
+    color: $text;
+  }
+
+  img {
+    width: 80px;
+    height: 53px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+
+  div {
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  small {
+    display: block;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: $primary;
+  }
+
+  strong {
+    display: block;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+  }
+
+  span {
+    display: block;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  i {
+    flex-shrink: 0;
+    font-size: 24px;
+  }
+}

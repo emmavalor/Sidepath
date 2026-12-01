@@ -1,0 +1,104 @@
+<div class="container py-4" style="max-width: 390px;">
+
+  <h1 class="mb-4">SidePath design system</h1>
+
+  <%# ---------- TYPOGRAPHY ---------- %>
+  <h2 class="mb-3">Typography</h2>
+  <h1>Heading 1</h1>
+  <h2>Heading 2</h2>
+  <h3>Heading 3</h3>
+  <h4>Heading 4</h4>
+  <h5>Heading 5</h5>
+  <h6>Heading 6</h6>
+  <p class="mb-5">Body text, Assistant font.</p>
+
+  <%# ---------- COLORS ---------- %>
+  <h2 class="mb-3">Colors</h2>
+  <div class="d-flex flex-wrap gap-2 mb-5">
+    <% {
+      "primary" => "#614CEA", "secondary" => "#C5BFFF", "text" => "#190E61",
+      "grey" => "#F6F4FC", "bg-light" => "#FCFBFC", "success" => "#ADD097",
+      "warning" => "#F5CC6C", "danger" => "#FF4A5F", "tag-bg" => "#EDE7FF"
+    }.each do |name, hex| %>
+      <div class="text-center" style="width: 80px; font-size: 12px;">
+        <div style="height: 48px; background: <%= hex %>; border: 1px solid #ddd; border-radius: 10px;"></div>
+        <%= name %><br><%= hex %>
+      </div>
+    <% end %>
+  </div>
+
+  <%# ---------- TAG ---------- %>
+  <h2 class="mb-3">Tag</h2>
+  <div class="mb-5">
+    <span class="tag"><i class="fa-solid fa-person-walking"></i> 15 min</span>
+  </div>
+
+  <%# ---------- CHECKBOX ---------- %>
+  <h2 class="mb-3">Checkbox</h2>
+  <div class="d-flex gap-3 mb-5">
+    <input type="checkbox" class="checkbox">
+    <input type="checkbox" class="checkbox" checked>
+  </div>
+
+  <%# ---------- HIGHLIGHT CARD (big) ---------- %>
+  <h2 class="mb-3">Highlight card</h2>
+  <div class="highlight-card mb-5">
+    <img src="https://picsum.photos/600/400" alt="">
+    <h3>Highlight name</h3>
+    <p>Short description of the highlight, on two or three lines.</p>
+    <a href="#">More information</a>
+  </div>
+
+  <%# ---------- HIGHLIGHT SMALL ---------- %>
+  <h2 class="mb-3">Highlight small</h2>
+  <div class="highlight-small mb-5">
+    <img src="https://picsum.photos/400/300" alt="">
+    <h4>Highlight name</h4>
+    <p>Short description of the highlight, limited to two lines.</p>
+  </div>
+
+  <%# ---------- HIGHLIGHT SELECT ---------- %>
+  <h2 class="mb-3">Highlight selected</h2>
+  <div class="highlight-selected mb-4">
+    <img src="https://picsum.photos/160/106" alt="">
+    <div>
+      <h5>Highlight name</h5>
+      <p>Highlight category</p>
+    </div>
+    <input type="checkbox" class="checkbox" checked>
+  </div>
+
+  <h2 class="mb-3">Highlight unselected</h2>
+  <div class="highlight-selected mb-5">
+    <img src="https://picsum.photos/160/107" alt="">
+    <div>
+      <h5>Highlight name</h5>
+      <p>Highlight category</p>
+    </div>
+    <input type="checkbox" class="checkbox">
+  </div>
+
+  <%# ---------- NEXT HIGHLIGHT ---------- %>
+  <h2 class="mb-3">Next highlight</h2>
+  <a href="#" class="next-highlight mb-4">
+    <img src="https://picsum.photos/160/108" alt="">
+    <div>
+      <small>Next highlight</small>
+      <strong>Porte Saint-Denis</strong>
+      <span>≈ 6 min · 450 m</span>
+    </div>
+    <i class="fa-solid fa-chevron-right"></i>
+  </a>
+
+  <h2 class="mb-3">Next highlight (hover)</h2>
+  <a href="#" class="next-highlight next-highlight--hover mb-5">
+    <img src="https://picsum.photos/160/109" alt="">
+    <div>
+      <small>Next highlight</small>
+      <strong>Porte Saint-Denis</strong>
+      <span>≈ 6 min · 450 m</span>
+    </div>
+    <i class="fa-solid fa-chevron-right"></i>
+  </a>
+
+</div>
