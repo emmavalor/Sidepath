@@ -6,7 +6,7 @@ class Point < ApplicationRecord
   validates :name, :description, :latitude, :longitude, :kind, presence: true
   validates :address, presence: true, if: :highlight?
   validates :image_url, presence: true, unless: :secret?
-  validates :latitude, :longitude, :kind, numericality: true
+  validates :latitude, :longitude, :rating, numericality: true
   validates :kind, inclusion: { in: ["highlight", "secret"],
                                 message: "%<value> is not a valid point type, please enter highlight or secret" }
 
