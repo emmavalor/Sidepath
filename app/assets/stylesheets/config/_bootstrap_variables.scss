@@ -7,22 +7,25 @@
 // General style
 $font-family-sans-serif: $body-font;
 $headings-font-family:   $headers-font;
-$body-bg:                $light-gray;
-$font-size-base:         1rem;
+$body-bg:                $bg-light;
+$body-color:             $text;
+$headings-color:         $text;
+$headings-font-weight:   700;
+$font-size-base:         1rem;      // 16px
+$link-color:             $primary;
+$link-hover-color:       $text;
 
-// Colors
-$body-color: $gray;
-$primary:    $blue;
-$success:    $green;
-$info:       $yellow;
-$danger:     $red;
-$warning:    $orange;
+// Headings (Figma sizes)
+$h1-font-size: 3rem;      // 48px
+$h2-font-size: 2.5rem;    // 40px
+$h3-font-size: 2rem;      // 32px
+$h4-font-size: 1.5rem;    // 24px
+$h5-font-size: 1.25rem;   // 20px
+$h6-font-size: 1.125rem;  // 18px
 
-// Buttons & inputs' radius
-$border-radius-sm:            .0625rem;
-$border-radius:               .125rem;
-$border-radius-lg:            .25rem;
-$border-radius-xl:            .5rem;
-$border-radius-xxl:           1rem;
+// Radius
+$border-radius-sm: .25rem;    // 4px  (checkbox)
+$border-radius:    .625rem;   // 10px (buttons, inputs, cards)
+$border-radius-lg: 1.25rem;   // 20px (gem card)
 
 // Override other variables below!
