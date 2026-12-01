@@ -16,3 +16,16 @@
 .tag i {
   font-size: 20px;
 }
+
+// Highlight categories and Font Awesome icons
+$highlight-categories: (
+  "history": "fa-landmark",
+  "architecture": "fa-building",
+  "art": "fa-palette",
+  "nature": "fa-leaf",
+  "religion": "fa-church",
+  "monument": "fa-monument",
+  "viewpoint": "fa-binoculars",
+  "culture": "fa-masks-theater",
+  "other": "fa-location-dot"
+);
