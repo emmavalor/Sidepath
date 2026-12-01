@@ -8,24 +8,6 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-Point.destroy_all
-
-POINTS_OF_INTEREST_PARIS_10.each do |poi|
-  highlight = Point.new(poi)
-  highlight.save
-end
-
-POINTS_OF_INTEREST_PARIS_11.each do |poi|
-  highlight = Point.new(poi)
-  highlight.save
-end
-
-POINTS_OF_INTEREST_PARIS_12.each do |poi|
-  highlight = Point.new(poi)
-  highlight.save
-end
-
-
 POINTS_OF_INTEREST_PARIS_10 = [
   {
     name: "Canal Saint-Martin (et ses passerelles)",
@@ -497,3 +479,27 @@ POINTS_OF_INTEREST_PARIS_12 = [
     image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Lac%20Daumesnil%20et%20temple%20romantique.jpg"
   }
 ]
+
+
+
+Point.destroy_all
+
+POINTS_OF_INTEREST_PARIS_10.each do |poi|
+  highlight = Point.new(name: poi[:name], description: poi[:description], address: poi[:address], latitude: poi[:latitude], longitude: poi[:longitude], image_url: poi[:image_url], kind: "highlight")
+  highlight.save!
+end
+
+POINTS_OF_INTEREST_PARIS_11.each do |poi|
+  highlight = Point.new(name: poi[:name], description: poi[:description], address: poi[:address], latitude: poi[:latitude], longitude: poi[:longitude], image_url: poi[:image_url], kind: "highlight")
+  highlight.save!
+end
+
+POINTS_OF_INTEREST_PARIS_12.each do |poi|
+  highlight = Point.new(name: poi[:name], description: poi[:description], address: poi[:address], latitude: poi[:latitude], longitude: poi[:longitude], image_url: poi[:image_url], kind: "highlight")
+  highlight.save!
+end
+
+
+
+# highlight = Point.new(name: poi[name], description: poi[description], address: poi[address], latitude: poi[latitude], longitude: poi[longitude], image_url: poi[image_url])
+#  highlight = Point.new(name: poi.name, description: poi.description, address: poi.address, latitude: poi.latitude, longitude: poi.longitude, image_url: poi.image_url)
