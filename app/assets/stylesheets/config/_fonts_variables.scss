@@ -12,7 +12,7 @@ $body-color:             $text;
 $headings-color:         $text;
 $headings-font-weight:   700;
 $font-size-base:         1rem;      // 16px
-$link-color:             $primary;
+$link-color:             $text;
 $link-hover-color:       $text;
 
 // Headings (Figma sizes)
@@ -27,5 +27,6 @@ $h6-font-size: 1.125rem;  // 18px
 $border-radius-sm: .25rem;    // 4px  (checkbox)
 $border-radius:    .625rem;   // 10px (buttons, inputs, cards)
 $border-radius-lg: 1.25rem;   // 20px (gem card)
+$btn-border-radius: 100px;
 
 // Override other variables below!
