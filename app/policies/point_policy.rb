@@ -5,6 +5,10 @@ class PointPolicy < ApplicationPolicy
   # code, beware of possible changes to the ancestors:
   # https://gist.github.com/Burgestrand/4b4bc22f31c8a95c425fc0e30d7ef1f5
 
+  def index?
+    true #IL FAUDRA SÛREMENT CHANGER CA POUR QUE SEULS LES ADMINS Y AIENT ACCES
+  end
+
   def show?
     true
   end
