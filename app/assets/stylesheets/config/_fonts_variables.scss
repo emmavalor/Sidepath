@@ -1,0 +1,32 @@
+// This is where you override default Bootstrap variables
+// 1. Find all Bootstrap variables that you can override at the end of each component's documentation under the `Sass variables` anchor
+// e.g. here are the ones you can override for the navbar https://getbootstrap.com/docs/5.3/components/navbar/#sass-variables
+// 2. These variables are defined with default value (see https://robots.thoughtbot.com/sass-default)
+// 3. You can override them below!
+
+// General style
+$font-family-sans-serif: $body-font;
+$headings-font-family:   $headers-font;
+$body-bg:                $bg-light;
+$body-color:             $text;
+$headings-color:         $text;
+$headings-font-weight:   700;
+$font-size-base:         1rem;      // 16px
+$link-color:             $text;
+$link-hover-color:       $text;
+
+// Headings (Figma sizes)
+$h1-font-size: 3rem;      // 48px
+$h2-font-size: 2.5rem;    // 40px
+$h3-font-size: 2rem;      // 32px
+$h4-font-size: 1.5rem;    // 24px
+$h5-font-size: 1.25rem;   // 20px
+$h6-font-size: 1.125rem;  // 18px
+
+// Radius
+$border-radius-sm: .25rem;    // 4px  (checkbox)
+$border-radius:    .625rem;   // 10px (buttons, inputs, cards)
+$border-radius-lg: 1.25rem;   // 20px (gem card)
+$btn-border-radius: 100px;
+
+// Override other variables below!
