@@ -1,81 +1,141 @@
 
 <div class="home-page">
 
-  <div class="home-content">
+  <main class="home-content">
 
+    <%# HEADER %>
     <header class="home-header">
       <h1>SidePath</h1>
-      <h2>The greatest journeys start with a little detour.</h2>
+
+      <h2>
+        The greatest<br>
+        journeys start<br>
+        with a little detour.
+      </h2>
     </header>
 
-    <div class="home-form">
+    <%# PARIS ILLUSTRATION %>
+    <section class="home-hero">
+      <div class="home-illustration">
+        <%# Paris illustration will be added here %>
+      </div>
+    </section>
 
-      <%# Starting point %>
-      <div
-        class="location-field"
-        data-controller="geolocation autocomplete"
-      >
-        <label for="start-location">From</label>
+    <%# LOCATION SEARCH %>
+    <section class="home-search">
 
-        <input
-          type="text"
-          id="start-location"
-          placeholder="Current location"
-          autocomplete="off"
-          data-geolocation-target="input"
-          data-autocomplete-target="input"
-          data-action="input->autocomplete#search"
+      <div class="home-form">
+
+        <%# STARTING POINT %>
+        <div
+          class="location-field location-field-start"
+          data-controller="geolocation autocomplete"
         >
 
-        <input type="hidden" data-geolocation-target="latitude">
-        <input type="hidden" data-geolocation-target="longitude">
+          <div class="location-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
 
-        <input type="hidden" data-autocomplete-target="latitude">
-        <input type="hidden" data-autocomplete-target="longitude">
+          <div class="location-input">
+            <label for="start-location">From</label>
 
-        <div data-autocomplete-target="suggestions"></div>
+            <input
+              type="text"
+              id="start-location"
+              placeholder="Current location"
+              autocomplete="off"
+              data-geolocation-target="input"
+              data-autocomplete-target="input"
+              data-action="input->autocomplete#search"
+            >
+          </div>
 
-        <button
-          type="button"
-          aria-label="Use my current location"
-          data-action="click->geolocation#getCurrentPosition"
+          <%# Coordinates shared by both controllers %>
+          <input
+            type="hidden"
+            data-geolocation-target="latitude"
+            data-autocomplete-target="latitude"
+          >
+
+          <input
+            type="hidden"
+            data-geolocation-target="longitude"
+            data-autocomplete-target="longitude"
+          >
+
+          <%# Autocomplete suggestions %>
+          <div
+            class="autocomplete-suggestions"
+            data-autocomplete-target="suggestions"
+          ></div>
+
+          <%# GPS BUTTON %>
+          <button
+            type="button"
+            class="location-button"
+            aria-label="Use my current location"
+            data-action="click->geolocation#getCurrentPosition"
+          >
+            <i class="fa-solid fa-crosshairs"></i>
+          </button>
+
+          <p data-geolocation-target="status"></p>
+
+        </div>
+
+        <%# DESTINATION %>
+        <div
+          class="location-field location-field-destination"
+          data-controller="autocomplete"
         >
-          <i class="fa-solid fa-crosshairs"></i>
+
+          <div class="location-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+
+          <div class="location-input">
+            <label for="destination">To</label>
+
+            <input
+              type="text"
+              id="destination"
+              placeholder="Where do you want to go?"
+              autocomplete="off"
+              data-autocomplete-target="input"
+              data-action="input->autocomplete#search"
+            >
+          </div>
+
+          <%# Destination coordinates %>
+          <input
+            type="hidden"
+            data-autocomplete-target="latitude"
+          >
+
+          <input
+            type="hidden"
+            data-autocomplete-target="longitude"
+          >
+
+          <%# Autocomplete suggestions %>
+          <div
+            class="autocomplete-suggestions"
+            data-autocomplete-target="suggestions"
+          ></div>
+
+        </div>
+
+      </div>
+
+      <%# MAIN ACTION %>
+      <div class="home-actions">
+        <button type="button" class="btn-primary">
+          Find my path
         </button>
-
-        <p data-geolocation-target="status"></p>
       </div>
 
-      <%# Destination %>
-      <div
-        class="location-field"
-        data-controller="autocomplete"
-      >
-        <label for="destination">To</label>
+    </section>
 
-        <input
-          type="text"
-          id="destination"
-          placeholder="Where do you want to go?"
-          autocomplete="off"
-          data-autocomplete-target="input"
-          data-action="input->autocomplete#search"
-        >
-
-        <input type="hidden" data-autocomplete-target="latitude">
-        <input type="hidden" data-autocomplete-target="longitude">
-
-        <div data-autocomplete-target="suggestions"></div>
-      </div>
-
-    </div>
-
-    <div class="home-actions">
-      <button type="button" class="btn-primary" disabled>
-        Find my path
-      </button>
-    </div>
-
-  </div>
+  </main>
 
 </div>
