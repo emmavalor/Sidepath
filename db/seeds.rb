@@ -10,18 +10,18 @@
 
 Point.destroy_all
 
-POINTS_OF_INTEREST_PARIS_10.each do |POI|
-  highlight = Point.new(POI)
+POINTS_OF_INTEREST_PARIS_10.each do |poi|
+  highlight = Point.new(poi)
   highlight.save
 end
 
-POINTS_OF_INTEREST_PARIS_11.each do |POI|
-  highlight = Point.new(POI)
+POINTS_OF_INTEREST_PARIS_11.each do |poi|
+  highlight = Point.new(poi)
   highlight.save
 end
 
-POINTS_OF_INTEREST_PARIS_12.each do |POI|
-  highlight = Point.new(POI)
+POINTS_OF_INTEREST_PARIS_12.each do |poi|
+  highlight = Point.new(poi)
   highlight.save
 end
 
@@ -37,10 +37,10 @@ POINTS_OF_INTEREST_PARIS_10 = [
       De là-haut, vous profiterez d'une vue plongeante sur les péniches colorées, les reflets de l'eau et les Parisiens assis sur les rebords en pierre à partager un verre au soleil.
       Ce décor cinématographique offre une atmosphère villageoise et décontractée unique dans la capitale, à savourer gratuitement à toute heure du jour.
     DESC
-    Address: "Quai de Valmy / Quai de Jemmapes, 75010 Paris",
-    Latitude: 48.8722,
-    Longitude: 2.3647,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Canal%20Saint-Martin,%20Paris%2010e.jpg"
+    address: "Quai de Valmy / Quai de Jemmapes, 75010 Paris",
+    latitude: 48.8722,
+    longitude: 2.3647,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Canal%20Saint-Martin,%20Paris%2010e.jpg"
   },
   {
     name: "Gare du Nord",
@@ -52,10 +52,10 @@ POINTS_OF_INTEREST_PARIS_10 = [
       Prenez le temps d'admirer les immenses verrières cintrées et les colonnes ioniques en pierre de taille qui rythment cet édifice grandiose.
       Même depuis le parvis de la rue de Dunkerque, ce palais du voyage témoigne avec panache de l'âge d'or du chemin de fer au XIXe siècle.
     DESC
-    Address: "18 Rue de Dunkerque, 75010 Paris",
-    Latitude: 48.8809,
-    Longitude: 2.3553,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gare%20du%20Nord,%20Paris%2010e.jpg"
+    address: "18 Rue de Dunkerque, 75010 Paris",
+    latitude: 48.8809,
+    longitude: 2.3553,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gare%20du%20Nord,%20Paris%2010e.jpg"
   },
   {
     name: "Gare de l'Est",
@@ -67,10 +67,10 @@ POINTS_OF_INTEREST_PARIS_10 = [
       La perspective dégagée depuis le boulevard permet d'embrasser d'un seul regard l'harmonie de ses arcades, de ses horloges monumentales et de ses pavillons en pierre blonde.
       Une étape architecturale et historique incontournable en plein cœur du 10ème arrondissement.
     DESC
-    Address: "Place du 11 Novembre 1918, 75010 Paris",
-    Latitude: 48.8768,
-    Longitude: 2.3592,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gare%20de%20l'Est,%20Paris%2010e.jpg"
+    address: "Place du 11 Novembre 1918, 75010 Paris",
+    latitude: 48.8768,
+    longitude: 2.3592,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gare%20de%20l'Est,%20Paris%2010e.jpg"
   },
   {
     name: "Porte Saint-Denis",
@@ -82,10 +82,10 @@ POINTS_OF_INTEREST_PARIS_10 = [
       Ce monument marque l'entrée historique de la rue Saint-Denis, la voie royale que les souverains empruntaient lors de leur entrée solennelle dans Paris ou de leurs funérailles vers la basilique de Saint-Denis.
       Accessible librement au milieu de l'animation urbaine, elle offre une plongée spectaculaire dans le Grand Siècle français.
     DESC
-    Address: "Boulevard Saint-Denis, 75010 Paris",
-    Latitude: 48.8698,
-    Longitude: 2.3526,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Porte%20Saint-Denis,%20Paris%2010e.jpg"
+    address: "Boulevard Saint-Denis, 75010 Paris",
+    latitude: 48.8698,
+    longitude: 2.3526,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Porte%20Saint-Denis,%20Paris%2010e.jpg"
   },
   {
     name: "Porte Saint-Martin",
@@ -96,10 +96,10 @@ POINTS_OF_INTEREST_PARIS_10 = [
       Tout autour de l'arche vibre l'un des quartiers théâtraux les plus vivants de Paris, bordé de salles historiques comme le théâtre de la Renaissance et le théâtre de la Porte Saint-Martin.
       En passant sous cette arche classée monument historique, vous marchez littéralement sur les traces de l'histoire royale et populaire de Paris.
     DESC
-    Address: "Boulevard Saint-Martin, 75010 Paris",
-    Latitude: 48.8692,
-    Longitude: 2.3556,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Porte%20Saint-Martin,%20Paris%2010e.jpg"
+    address: "Boulevard Saint-Martin, 75010 Paris",
+    latitude: 48.8692,
+    longitude: 2.3556,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Porte%20Saint-Martin,%20Paris%2010e.jpg"
   },
   {
     name: "Passage Brady",
@@ -111,10 +111,10 @@ POINTS_OF_INTEREST_PARIS_10 = [
       Regardez en l'air pour admirer les anciennes ferronneries et les devantures traditionnelles en bois qui témoignent de l'architecture commerçante parisienne de la Restauration.
       Libre d'accès en journée et en soirée, cette traversée dépaysante est un concentré vivant du Paris cosmopolite et populaire.
     DESC
-    Address: "46 Rue du Faubourg Saint-Denis, 75010 Paris",
-    Latitude: 48.8712,
-    Longitude: 2.3551,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Passage%20Brady,%20Paris%2010e.jpg"
+    address: "46 Rue du Faubourg Saint-Denis, 75010 Paris",
+    latitude: 48.8712,
+    longitude: 2.3551,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Passage%20Brady,%20Paris%2010e.jpg"
   },
   {
     name: "Hôtel du Nord",
@@ -125,10 +125,10 @@ POINTS_OF_INTEREST_PARIS_10 = [
       Admirez son enseigne vintage d'époque, ses volets en bois et sa devanture typique des bistrots parisiens de l'entre-deux-guerres face aux eaux calmes du canal.
       Même sans pousser la porte du restaurant, contempler ce monument de la culture populaire française face aux écluses offre un véritable voyage dans le Paris du réalisme poétique.
     DESC
-    Address: "102 Quai de Jemmapes, 75010 Paris",
-    Latitude: 48.8732,
-    Longitude: 2.3639,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%B4tel%20du%20Nord,%20102%20quai%20de%20Jemmapes,%20Paris%2010e.jpg"
+    address: "102 Quai de Jemmapes, 75010 Paris",
+    latitude: 48.8732,
+    longitude: 2.3639,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%B4tel%20du%20Nord,%20102%20quai%20de%20Jemmapes,%20Paris%2010e.jpg"
   },
   {
     name: "Église Saint-Vincent-de-Paul",
@@ -140,10 +140,10 @@ POINTS_OF_INTEREST_PARIS_10 = [
       Depuis le parvis surélevé, vous profitez d'une belle perspective dégagée sur la rue d'Hauteville et les immeubles bourgeois du quartier.
       Un joyau néoclassique majeur du début du XIXe siècle, à admirer librement depuis l'esplanade ou en poussant ses portes en bronze.
     DESC
-    Address: "Place Franz-Liszt, 75010 Paris",
-    Latitude: 48.8789,
-    Longitude: 2.3519,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Vincent-de-Paul,%20Paris%2010e.jpg"
+    address: "Place Franz-Liszt, 75010 Paris",
+    latitude: 48.8789,
+    longitude: 2.3519,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Vincent-de-Paul,%20Paris%2010e.jpg"
   },
   {
     name: "Hôpital Saint-Louis (Cour Henri IV)",
@@ -155,10 +155,10 @@ POINTS_OF_INTEREST_PARIS_10 = [
       Au centre de cette vaste cour arborée, le calme règne en maître, offrant un contraste saisissant avec l'effervescence des rues voisines.
       Classé monument historique, ce lieu accessible librement aux promeneurs respectueux permet d'admirer un chef-d'œuvre préservé du Paris d'Henri IV loin des foules touristiques.
     DESC
-    Address: "1 Avenue Claude Vellefaux, 75010 Paris",
-    Latitude: 48.8736,
-    Longitude: 2.3686,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%B4pital%20Saint-Louis,%20Paris%2010e.jpg"
+    address: "1 Avenue Claude Vellefaux, 75010 Paris",
+    latitude: 48.8736,
+    longitude: 2.3686,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%B4pital%20Saint-Louis,%20Paris%2010e.jpg"
   },
   {
     name: "Marché couvert Saint-Quentin",
@@ -169,10 +169,10 @@ POINTS_OF_INTEREST_PARIS_10 = [
       À l'intérieur comme sur ses abords immédiats, l'atmosphère est chaleureuse et gourmande : étals de fromagers, poissonniers, primeurs et traiteurs du monde entier composent un tableau vivant et coloré.
       L'entrée sous la halle est libre et gratuite, permettant d'admirer la charpente métallique aérienne tout en s'imprégnant de la vie quotidienne authentique des habitants du 10ème arrondissement.
     DESC
-    Address: "85 bis Boulevard de Magenta, 75010 Paris",
-    Latitude: 48.8765,
-    Longitude: 2.3547,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/March%C3%A9%20Saint-Quentin,%20Paris%2010e.jpg"
+    address: "85 bis Boulevard de Magenta, 75010 Paris",
+    latitude: 48.8765,
+    longitude: 2.3547,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/March%C3%A9%20Saint-Quentin,%20Paris%2010e.jpg"
   }
 ]
 
@@ -191,10 +191,10 @@ POINTS_OF_INTEREST_PARIS_11 = [
       Prenez le temps d'observer les bas-reliefs de la colonne, notamment le lion sculpté par Antoine-Louis Barye, véritable chef-d'œuvre animalier.
       Flâner autour de cette place, c'est ressentir le pouls politique et populaire de Paris à ciel ouvert, sans avoir besoin de franchir la moindre porte.
     DESC
-    Address: "Place de la Bastille, 75011 Paris",
-    Latitude: 48.8531,
-    Longitude: 2.3691,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Place%20de%20la%20Bastille,%20Paris,%20mai%202023.jpg"
+    address: "Place de la Bastille, 75011 Paris",
+    latitude: 48.8531,
+    longitude: 2.3691,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Place%20de%20la%20Bastille,%20Paris,%20mai%202023.jpg"
   },
   {
     name: "Atelier des Lumières",
@@ -208,10 +208,10 @@ POINTS_OF_INTEREST_PARIS_11 = [
       La rue Saint-Maur autour de vous a su conserver cet esprit d'atelier, mêlant aujourd'hui artisans contemporains, galeries indépendantes et adresses gourmandes.
       C'est une étape incontournable pour comprendre comment Paris réinvente son patrimoine industriel sans jamais en effacer la mémoire architecturale.
     DESC
-    Address: "38 Rue Saint-Maur, 75011 Paris",
-    Latitude: 48.8616,
-    Longitude: 2.3808,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Atelier%20des%20Lumi%C3%A8res%20%E2%80%93%20int%C3%A9rieur.jpg"
+    address: "38 Rue Saint-Maur, 75011 Paris",
+    latitude: 48.8616,
+    longitude: 2.3808,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Atelier%20des%20Lumi%C3%A8res%20%E2%80%93%20int%C3%A9rieur.jpg"
   },
   {
     name: "Cirque d'Hiver Bouglione",
@@ -225,10 +225,10 @@ POINTS_OF_INTEREST_PARIS_11 = [
       Depuis 1934, la légendaire famille Bouglione veille sur ce temple du spectacle vivant, classé monument historique.
       Rien que la contemplation de sa rotonde majestueuse depuis la rue Amelot ou le boulevard des Filles-du-Calvaire vaut largement le détour.
     DESC
-    Address: "110 Rue Amelot, 75011 Paris",
-    Latitude: 48.8632,
-    Longitude: 2.3674,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cirque%20d'hiver,%20Paris%2011e,%20Southwest%20view%2020140316%201.jpg"
+    address: "110 Rue Amelot, 75011 Paris",
+    latitude: 48.8632,
+    longitude: 2.3674,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cirque%20d'hiver,%20Paris%2011e,%20Southwest%20view%2020140316%201.jpg"
   },
   {
     name: "Place de la République",
@@ -241,10 +241,10 @@ POINTS_OF_INTEREST_PARIS_11 = [
       Transformée en un vaste espace piétonnier agrémenté de miroirs d'eau et d'arbres, la place est aujourd'hui un lieu de rencontre prisé des skateurs, des promeneurs et des artistes de rue.
       Elle incarne le forum moderne de Paris, un lieu ouvert où les Parisiens se rassemblent spontanément pour célébrer, débattre ou simplement profiter du soleil.
     DESC
-    Address: "Place de la République, 75011 Paris",
-    Latitude: 48.8676,
-    Longitude: 2.3638,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Place%20de%20la%20R%C3%A9publique%20(Paris).jpg"
+    address: "Place de la République, 75011 Paris",
+    latitude: 48.8676,
+    longitude: 2.3638,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Place%20de%20la%20R%C3%A9publique%20(Paris).jpg"
   },
   {
     name: "Église Saint-Ambroise",
@@ -256,10 +256,10 @@ POINTS_OF_INTEREST_PARIS_11 = [
       Le square verdoyant qui borde l'édifice offre un recul idéal pour apprécier l'équilibre de ses proportions et la finesse de ses clochers octogonaux.
       Que vous choisissiez de pousser ses lourdes portes pour admirer ses vitraux ou simplement de la contempler depuis le parvis, elle constitue un repère architectural majeur du quartier.
     DESC
-    Address: "71 bis Boulevard Voltaire, 75011 Paris",
-    Latitude: 48.8614,
-    Longitude: 2.3758,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20Saint-Ambroise%20@%20Paris%20(32341969201).jpg"
+    address: "71 bis Boulevard Voltaire, 75011 Paris",
+    latitude: 48.8614,
+    longitude: 2.3758,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20Saint-Ambroise%20@%20Paris%20(32341969201).jpg"
   },
   {
     name: "Cour Damoye",
@@ -272,10 +272,10 @@ POINTS_OF_INTEREST_PARIS_11 = [
       Le silence qui y règne contraste de manière saisissante avec le vacarme des boulevards voisins.
       C'est l'endroit rêvé pour une flânerie contemplative au cœur du Paris artisanal et bucolique, libre d'accès en journée.
     DESC
-    Address: "14 Cour Damoye, 75011 Paris",
-    Latitude: 48.8548,
-    Longitude: 2.3708,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cour%20Damoye%20-%20Paris%20XI%20(FR75)%20-%202021-06-21%20-%202.jpg"
+    address: "14 Cour Damoye, 75011 Paris",
+    latitude: 48.8548,
+    longitude: 2.3708,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cour%20Damoye%20-%20Paris%20XI%20(FR75)%20-%202021-06-21%20-%202.jpg"
   },
   {
     name: "Passage Lhomme",
@@ -287,10 +287,10 @@ POINTS_OF_INTEREST_PARIS_11 = [
       Aujourd'hui encore, plusieurs artisans d'art, restaurateurs de meubles, doreurs et créateurs perpétuent ce savoir-faire derrière les vitrines patinées par le temps.
       Baigné de calme et ponctué de jardinières fleuries installées par les habitants, ce passage offre une parenthèse authentique et poétique loin des circuits touristiques classiques.
     DESC
-    Address: "26 Rue de Charonne, 75011 Paris",
-    Latitude: 48.8531,
-    Longitude: 2.3754,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Passage%20Lhomme%20-%20Paris%20XI%20(FR75)%20-%202021-05-25%20-%201.jpg"
+    address: "26 Rue de Charonne, 75011 Paris",
+    latitude: 48.8531,
+    longitude: 2.3754,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Passage%20Lhomme%20-%20Paris%20XI%20(FR75)%20-%202021-05-25%20-%201.jpg"
   },
   {
     name: "Bataclan",
@@ -302,10 +302,10 @@ POINTS_OF_INTEREST_PARIS_11 = [
       De Maurice Chevalier à Edith Piaf, en passant par les plus grandes légendes du rock international comme Lou Reed ou Jeff Buckley, toutes les générations d'artistes ont foulé ses planches.
       Classé monument historique, le Bataclan demeure aussi un lieu de mémoire et de résilience profondément ancré dans le cœur des Parisiens et des amoureux de musique.
     DESC
-    Address: "50 Boulevard Voltaire, 75011 Paris",
-    Latitude: 48.8630,
-    Longitude: 2.3708,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Salle%20Spectacle%20Bataclan%20-%20Paris%20XI%20(FR75)%20-%202022-01-28%20-%203.jpg"
+    address: "50 Boulevard Voltaire, 75011 Paris",
+    latitude: 48.8630,
+    longitude: 2.3708,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Salle%20Spectacle%20Bataclan%20-%20Paris%20XI%20(FR75)%20-%202022-01-28%20-%203.jpg"
   },
   {
     name: "Café Charbon",
@@ -317,10 +317,10 @@ POINTS_OF_INTEREST_PARIS_11 = [
       C'est ce lieu qui a lancé dans les années 1990 le renouveau festif et branché de la rue Oberkampf, attirant artistes, musiciens et noctambules du monde entier.
       Sa terrasse animée à toute heure du jour et de la nuit offre un poste d'observation privilégié sur la vie parisienne authentique, joyeuse et cosmopolite.
     DESC
-    Address: "109 Rue Oberkampf, 75011 Paris",
-    Latitude: 48.8648,
-    Longitude: 2.3782,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Rue%20Oberkampf,%20Paris%2011e.jpg"
+    address: "109 Rue Oberkampf, 75011 Paris",
+    latitude: 48.8648,
+    longitude: 2.3782,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Rue%20Oberkampf,%20Paris%2011e.jpg"
   },
   {
     name: "Cité Industrielle",
@@ -332,10 +332,10 @@ POINTS_OF_INTEREST_PARIS_11 = [
       Aujourd'hui reconvertis en ateliers d'artistes, studios de création et logements atypiques, ces édifices ont conservé tout leur cachet brut et authentique.
       Loin des grands monuments touristiques, la Cité Industrielle révèle le visage secret du 11ème arrondissement : celui d'un Paris populaire, créatif et résolument tourné vers le savoir-faire.
     DESC
-    Address: "Cité Industrielle, 75011 Paris",
-    Latitude: 48.8587,
-    Longitude: 2.3789,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cit%C3%A9%20industrielle.JPG"
+    address: "Cité Industrielle, 75011 Paris",
+    latitude: 48.8587,
+    longitude: 2.3789,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cit%C3%A9%20industrielle.JPG"
   }
 ]
 
@@ -352,10 +352,10 @@ POINTS_OF_INTEREST_PARIS_12 = [
       Prenez le temps d'observer les détails de la maçonnerie, notamment les bossages en pierre qui rythment la façade sur plus d'un kilomètre.
       C'est une promenade architecturale et culturelle à ciel ouvert, idéale pour découvrir les métiers d'art parisiens sans avoir à pousser la porte des ateliers.
     DESC
-    Address: "1-129 Avenue Daumesnil, 75012 Paris",
-    Latitude: 48.8473,
-    Longitude: 2.3755,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Viaduc%20des%20Arts,%20Paris%2012e.jpg"
+    address: "1-129 Avenue Daumesnil, 75012 Paris",
+    latitude: 48.8473,
+    longitude: 2.3755,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Viaduc%20des%20Arts,%20Paris%2012e.jpg"
   },
   {
     name: "Coulée verte René-Dumont",
@@ -368,10 +368,10 @@ POINTS_OF_INTEREST_PARIS_12 = [
       Après le jardin de Reuilly, le chemin s'enfonce dans des tranchées verdoyantes et des tunnels pittoresques au calme absolu.
       C'est une échappée bucolique incontournable et entièrement gratuite pour traverser l'est parisien au niveau de la cime des arbres.
     DESC
-    Address: "1 Coulée Verte René-Dumont, 75012 Paris",
-    Latitude: 48.8469,
-    Longitude: 2.3765,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Coul%C3%A9e%20verte%20Ren%C3%A9-Dumont,%20Paris%2012e.jpg"
+    address: "1 Coulée Verte René-Dumont, 75012 Paris",
+    latitude: 48.8469,
+    longitude: 2.3765,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Coul%C3%A9e%20verte%20Ren%C3%A9-Dumont,%20Paris%2012e.jpg"
   },
   {
     name: "Gare de Lyon (et sa Tour de l'Horloge)",
@@ -384,10 +384,10 @@ POINTS_OF_INTEREST_PARIS_12 = [
       À l'étage, derrière les hautes fenêtres cintrées, se cache le mythique restaurant Le Train Bleu, classé monument historique.
       Même sans prendre de billet de train, le parvis offre un spectacle architectural grandiose digne d'un palais.
     DESC
-    Address: "Place Louis-Armand, 75012 Paris",
-    Latitude: 48.8448,
-    Longitude: 2.3735,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Paris%20Gare%20de%20Lyon%20Clock%20Tower.jpg"
+    address: "Place Louis-Armand, 75012 Paris",
+    latitude: 48.8448,
+    longitude: 2.3735,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Paris%20Gare%20de%20Lyon%20Clock%20Tower.jpg"
   },
   {
     name: "Bercy Village (Cour Saint-Émilion)",
@@ -400,10 +400,10 @@ POINTS_OF_INTEREST_PARIS_12 = [
       Aujourd'hui animés par des boutiques, des terrasses animées et un cinéma, ces pavillons conservent intacte la mémoire ouvrière et viticole du quartier.
       Une flânerie libre et dépaysante où le patrimoine industriel se savoure à ciel ouvert.
     DESC
-    Address: "Cour Saint-Émilion, 75012 Paris",
-    Latitude: 48.8335,
-    Longitude: 2.3863,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bercy%20Village%20-%20Cour%20Saint-%C3%89milion.jpg"
+    address: "Cour Saint-Émilion, 75012 Paris",
+    latitude: 48.8335,
+    longitude: 2.3863,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bercy%20Village%20-%20Cour%20Saint-%C3%89milion.jpg"
   },
   {
     name: "Cinémathèque française",
@@ -415,10 +415,10 @@ POINTS_OF_INTEREST_PARIS_12 = [
       Depuis 2005, ce chef-d'œuvre postmoderne abrite les collections légendaires d'Henri Langlois, dédiées au septième art.
       Sans même entrer voir une projection ou une exposition, la contemplation extérieure de ce manifeste architectural vaut à elle seule le déplacement dans le quartier de Bercy.
     DESC
-    Address: "51 Rue de Bercy, 75012 Paris",
-    Latitude: 48.8373,
-    Longitude: 2.3824,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cin%C3%A9math%C3%A8que%20fran%C3%A7aise,%20Paris%2012e.jpg"
+    address: "51 Rue de Bercy, 75012 Paris",
+    latitude: 48.8373,
+    longitude: 2.3824,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Cin%C3%A9math%C3%A8que%20fran%C3%A7aise,%20Paris%2012e.jpg"
   },
   {
     name: "Rue Crémieux",
@@ -430,10 +430,10 @@ POINTS_OF_INTEREST_PARIS_12 = [
       En la parcourant, gardez à l'esprit qu'il s'agit d'une rue résidentielle paisible : prenez le temps d'admirer ce décor enchanteur dans le calme et le respect de ses habitants.
       C'est une parenthèse hors du temps, libre d'accès, qui tranche radicalement avec la pierre haussmannienne traditionnelle de Paris.
     DESC
-    Address: "Rue Crémieux, 75012 Paris",
-    Latitude: 48.8467,
-    Longitude: 2.3711,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Rue%20Cr%C3%A9mieux,%20Paris%2012e.jpg"
+    address: "Rue Crémieux, 75012 Paris",
+    latitude: 48.8467,
+    longitude: 2.3711,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Rue%20Cr%C3%A9mieux,%20Paris%2012e.jpg"
   },
   {
     name: "Marché d'Aligre (et la Place d'Aligre)",
@@ -446,10 +446,10 @@ POINTS_OF_INTEREST_PARIS_12 = [
       C'est un spectacle permanent, authentique et bruyant, où se croisent chefs étoilés, habitants du quartier et curieux de passage.
       Vous n'avez rien besoin d'acheter pour profiter de cette atmosphère unique qui incarne l'âme populaire du faubourg Saint-Antoine.
     DESC
-    Address: "Place d'Aligre, 75012 Paris",
-    Latitude: 48.8491,
-    Longitude: 2.3782,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/March%C3%A9%20Beauvau,%20place%20d'Aligre,%20Paris%2012e.jpg"
+    address: "Place d'Aligre, 75012 Paris",
+    latitude: 48.8491,
+    longitude: 2.3782,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/March%C3%A9%20Beauvau,%20place%20d'Aligre,%20Paris%2012e.jpg"
   },
   {
     name: "Palais de la Porte Dorée",
@@ -461,10 +461,10 @@ POINTS_OF_INTEREST_PARIS_12 = [
       Aujourd'hui siège du Musée national de l'histoire de l'immigration et de l'Aquarium tropical, le palais offre dès l'extérieur une leçon magistrale d'histoire et de sculpture monumentale.
       La contemplation de sa façade dorée au soleil couchant est un spectacle gratuit et inoubliable.
     DESC
-    Address: "293 Avenue Daumesnil, 75012 Paris",
-    Latitude: 48.8351,
-    Longitude: 2.4093,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Palais%20de%20la%20Porte%20Dor%C3%A9e,%20Paris%2012e.jpg"
+    address: "293 Avenue Daumesnil, 75012 Paris",
+    latitude: 48.8351,
+    longitude: 2.4093,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Palais%20de%20la%20Porte%20Dor%C3%A9e,%20Paris%2012e.jpg"
   },
   {
     name: "Château de Vincennes (et la Sainte-Chapelle)",
@@ -476,10 +476,10 @@ POINTS_OF_INTEREST_PARIS_12 = [
       De l'autre côté de la cour se dressent les pavillons classiques du Roi et de la Reine, dessinés par Louis Le Vau au XVIIe siècle pour le jeune Louis XIV.
       Résidence royale avant Versailles, puis prison d'État où furent enfermés Diderot, Mirabeau et le marquis de Sade, ce site offre un condensé saisissant de mille ans d'histoire de France à ciel ouvert.
     DESC
-    Address: "Avenue de Paris, 94300 Vincennes (Accès Paris 12e)",
-    Latitude: 48.8427,
-    Longitude: 2.4358,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Vincennes%20-%20Donjon.jpg"
+    address: "Avenue de Paris, 94300 Vincennes (Accès Paris 12e)",
+    latitude: 48.8427,
+    longitude: 2.4358,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Vincennes%20-%20Donjon.jpg"
   },
   {
     name: "Lac Daumesnil (Bois de Vincennes)",
@@ -491,9 +491,9 @@ POINTS_OF_INTEREST_PARIS_12 = [
       Au fil de votre promenade le long des berges, vous croiserez cygnes, canards, oies bernaches et barques glissant doucement sur l'eau.
       C'est un havre de paix champêtre et entièrement gratuit, idéal pour respirer loin du tumulte urbain tout en admirant l'art des jardins paysagers parisiens du XIXe siècle.
     DESC
-    Address: "Route de Ceinture du Lac Daumesnil, 75012 Paris",
-    Latitude: 48.8317,
-    Longitude: 2.4139,
-    Image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Lac%20Daumesnil%20et%20temple%20romantique.jpg"
+    address: "Route de Ceinture du Lac Daumesnil, 75012 Paris",
+    latitude: 48.8317,
+    longitude: 2.4139,
+    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Lac%20Daumesnil%20et%20temple%20romantique.jpg"
   }
 ]
