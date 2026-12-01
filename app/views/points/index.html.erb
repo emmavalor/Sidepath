@@ -73,6 +73,11 @@
       .addTo(map);
 
     markers.push({ marker: marker, point: point });
+
+    marker.getElement().addEventListener("click", () => {
+        console.log("marker clicked")
+        scrollToCard(point.id);
+      });
   });
 
   function filterMarkers(selectedKind) {
@@ -87,7 +92,9 @@
     });
   }
 
-  window.addEventListener('load', () => {});
+  window.addEventListener('DOMContentLoaded', () => {
+    filterMarkers("highlight");
+  });
 
   const filters = document.getElementById("filters-bar");
   const highlightRadio = document.getElementById("kind-highlight");
@@ -112,10 +119,13 @@
       card.classList.remove("d-none");})
     filterMarkers("secret");
   }
-});
+  });
+
+  function scrollToCard(pointId) {
+    const targetCard = document.getElementById(`point-${pointId}`);
+    if (targetCard) {
+      targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
 
 </script>
-
-
-<!-- { color: point.kind === "secret" ? "#429bc1" : "#e6ab22" } -->
-<!-- { className: point.kind === "secret" ? "marker marker-secret" : "marker marker-highlight" } -->
