@@ -1,0 +1,49 @@
+// Highlight card: one selectable row in the customise list
+.highlight-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  background: $bg-light;
+  border: 1px solid $secondary;
+  border-radius: $border-radius;
+}
+
+// Selected state: only the background changes
+.highlight-card--selected {
+  background: $grey;
+}
+
+.highlight-card__image {
+  width: 80px;
+  height: 53px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.highlight-card__body {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.highlight-card__name {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  color: $text;
+}
+
+.highlight-card__category {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: $primary;
+}
+
+.highlight-card__check {
+  flex-shrink: 0;
+  margin-right: 18px;
+}
