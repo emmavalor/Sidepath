@@ -1,2 +1,164 @@
 <h1>Points#new</h1>
 <p>Find me in app/views/points/new.html.erb</p>
+
+
+<div class="container my-5" style="max-width: 700px;">
+  <h1 class="mb-4">Ajouter un nouveau point</h1>
+
+  <%= simple_form_for @point do |f| %>
+    <%# Affiche une bannière générale s'il y a des erreurs de validation %>
+    <%= f.error_notification %>
+
+    <%# 1. Kind (un seul choix possible : highlight ou secret) %>
+    <%= f.input :kind,
+                as: :radio_buttons,
+                label: "Type de point",
+                collection: [["Highlight", "highlight"], ["Secret", "secret"]],
+                checked: @point.kind.presence || "highlight",
+                wrapper_html: { class: "mb-3" } %>
+
+    <%# 2. Name %>
+    <%= f.input :name,
+                label: "Nom du lieu",
+                placeholder: "ex : Canal Saint-Martin" %>
+
+    <%# 3. Description %>
+    <%= f.input :description,
+                as: :text,
+                label: "Description",
+                input_html: { rows: 4 },
+                placeholder: "Décris ce lieu et pourquoi il vaut le détour..." %>
+
+    <%# 4. Address %>
+    <%= f.input :address,
+                label: "Adresse",
+                placeholder: "ex : 12 Quai de Jemmapes, 75010 Paris" %>
+
+    <%# 5. Latitude & Longitude côte à côte %>
+    <div class="row">
+      <div class="col-md-6">
+        <%= f.input :latitude,
+                    label: "Latitude",
+                    input_html: { step: :any },
+                    placeholder: "ex : 48.8719" %>
+      </div>
+      <div class="col-md-6">
+        <%= f.input :longitude,
+                    label: "Longitude",
+                    input_html: { step: :any },
+                    placeholder: "ex : 2.3653" %>
+      </div>
+    </div>
+
+    <%# 6. Categories (plusieurs choix possibles) %>
+    <%= f.input :categories,
+                as: :check_boxes,
+                label: "Catégories",
+                collection: ["Architecture", "Street Art", "Gastronomie", "Nature", "Histoire", "Insolite"],
+                include_hidden: false %>
+
+    <%# 7. Image URL %>
+    <%= f.input :image_url,
+                as: :url,
+                label: "URL de l'image",
+                placeholder: "https://..." %>
+
+    <%# Boutons d'action %>
+    <div class="d-flex gap-2 mt-4">
+      <%= f.button :submit, "Créer le point", class: "btn btn-primary" %>
+      <%= link_to "Annuler", points_path, class: "btn btn-outline-secondary" %>
+    </div>
+  <% end %>
+</div>
+
+
+<!-- <div class="container my-5" style="max-width: 700px;"> -->
+  <!-- <h1 class="mb-4">Ajouter un nouveau point</h1> -->
+
+  <%#= form_with model: @point, local: true do |f| %>
+    <%# Affichage des erreurs de validation éventuelles %>
+    <%# if @point.errors.any? %>
+      <!-- <div class="alert alert-danger"> -->
+        <!-- <h5><%#= pluralize(@point.errors.count, "erreur") %> empêche(nt) la création :</h5> -->
+        <!-- <ul class="mb-0"> -->
+          <%# @point.errors.full_messages.each do |message| %>
+            <!-- <li><%#= message %></li> -->
+          <%# end %>
+        <!-- </ul> -->
+      <!-- </div> -->
+    <%# end %>
+
+    <%# 1. Kind (un seul choix possible : highlight ou secret, "highlight" coché par défaut) %>
+    <!-- <div class="mb-3"> -->
+      <%#= f.label :kind, "Type de point", class: "form-label fw-bold d-block" %>
+      <!-- <div class="btn-group" role="group"> -->
+        <%#= f.radio_button :kind, "highlight", class: "btn-check", id: "kind_highlight", checked: (@point.kind.blank? || @point.kind == "highlight") %>
+        <%#= f.label :kind_highlight, "Highlight", class: "btn btn-outline-warning", for: "kind_highlight" %>
+
+        <%#= f.radio_button :kind, "secret", class: "btn-check", id: "kind_secret", checked: (@point.kind == "secret") %>
+        <%#= f.label :kind_secret, "Secret", class: "btn btn-outline-primary", for: "kind_secret" %>
+      <!-- </div> -->
+    <!-- </div> -->
+
+    <%# 2. Name %>
+    <!-- <div class="mb-3"> -->
+      <%#= f.label :name, "Nom du lieu", class: "form-label fw-bold" %>
+      <%#= f.text_field :name, class: "form-control", placeholder: "ex : Canal Saint-Martin", required: true %>
+    <!-- </div> -->
+
+    <%# 3. Description %>
+    <!-- <div class="mb-3"> -->
+      <%#= f.label :description, "Description", class: "form-label fw-bold" %>
+      <%#= f.text_area :description, rows: 4, class: "form-control", placeholder: "Décris ce lieu et pourquoi il vaut le détour..." %>
+    <!-- </div> -->
+
+    <%# 4. Address %>
+    <!-- <div class="mb-3"> -->
+      <%#= f.label :address, "Adresse", class: "form-label fw-bold" %>
+      <%#= f.text_field :address, class: "form-control", placeholder: "ex : 12 Quai de Jemmapes, 75010 Paris" %>
+    <!-- </div> -->
+
+    <%# 5. Latitude & Longitude côte à côte %>
+    <!-- <div class="row mb-3"> -->
+      <!-- <div class="col-md-6"> -->
+        <%#= f.label :latitude, "Latitude", class: "form-label fw-bold" %>
+        <%#= f.number_field :latitude, step: :any, class: "form-control", placeholder: "ex : 48.8719" %>
+      <!-- </div> -->
+      <!-- <div class="col-md-6"> -->
+        <%#= f.label :longitude, "Longitude", class: "form-label fw-bold" %>
+        <%#= f.number_field :longitude, step: :any, class: "form-control", placeholder: "ex : 2.3653" %>
+      <!-- </div> -->
+    <!-- </div> -->
+
+    <%# 6. Categories (plusieurs choix possibles) %>
+    <!-- <div class="mb-3"> -->
+      <%#= f.label :categories, "Catégories", class: "form-label fw-bold d-block" %>
+      <%# available_categories = ["Architecture", "Street Art", "Gastronomie", "Nature", "Histoire", "Insolite"] %>
+
+      <!-- <div class="d-flex flex-wrap gap-3"> -->
+        <%# available_categories.each do |category| %>
+          <!-- <div class="form-check"> -->
+            <%#= check_box_tag "point[categories][]",
+                              # category,
+                              # @point.categories&.include?(category),
+                              # id: "category_#{category.parameterize}",
+                              # class: "form-check-input" %>
+            <%#= label_tag "category_#{category.parameterize}", category, class: "form-check-label" %>
+          <!-- </div> -->
+        <%# end %>
+      <!-- </div> -->
+    <!-- </div> -->
+
+    <%# 7. Image URL %>
+    <!-- <div class="mb-4"> -->
+      <%#= f.label :image_url, "URL de l'image", class: "form-label fw-bold" %>
+      <%#= f.url_field :image_url, class: "form-control", placeholder: "https://..." %>
+    <!-- </div> -->
+
+    <%# Boutons d'action %>
+    <!-- <div class="d-flex gap-2"> -->
+      <%#= f.submit "Créer le point", class: "btn btn-primary" %>
+      <%#= link_to "Annuler", points_path, class: "btn btn-outline-secondary" %>
+    <!-- </div> -->
+  <%# end %>
+<!-- </div> -->

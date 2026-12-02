@@ -45,6 +45,7 @@ export default class extends Controller {
       url.searchParams.set("language", "fr")
       url.searchParams.set("limit", "5")
       url.searchParams.set("types", "address,poi,place,locality")
+      url.searchParams.set("proximity", "2.3522,48.8566")
 
       const response = await fetch(url)
 

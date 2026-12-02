@@ -6,7 +6,7 @@ class PointPolicy < ApplicationPolicy
   # https://gist.github.com/Burgestrand/4b4bc22f31c8a95c425fc0e30d7ef1f5
 
   def index?
-    true #IL FAUDRA SÛREMENT CHANGER CA POUR QUE SEULS LES ADMINS Y AIENT ACCES
+    user&.admin?
   end
 
   def show?
@@ -18,7 +18,7 @@ class PointPolicy < ApplicationPolicy
   end
 
   def create?
-    true
+    user&.admin?
   end
 
   def edit?
@@ -26,11 +26,11 @@ class PointPolicy < ApplicationPolicy
   end
 
   def update?
-    record.user == user
+    user&.admin?
   end
 
   def destroy?
-    record.user == user || user.admin?
+    user&.admin?
   end
 
   class Scope < ApplicationPolicy::Scope

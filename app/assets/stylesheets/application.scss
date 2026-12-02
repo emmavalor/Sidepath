@@ -10,6 +10,8 @@
 // Your CSS partials
 @import "components/index";
 @import "pages/index";
+@import "pages/points_index";
+@import "pages/point_show";
 
 body {
   background-color: $grey;

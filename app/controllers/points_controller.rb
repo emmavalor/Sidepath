@@ -6,6 +6,7 @@ class PointsController < ApplicationController
   end
 
   def show
+    @point = Point.find(params[:id])
     authorize @point
   end
 
@@ -17,21 +18,27 @@ class PointsController < ApplicationController
   def create
     @point = Point.new(point_params)
     authorize @point
+    if @point.save
+        redirect_to point_path(@point)
+    else
+        render :new, status: :unprocessable_entity
+    end
+
   end
 
   def edit
-    @point.user = current_user
     authorize @point
   end
 
   def update
-    @point.user = current_user
     authorize @point
   end
 
   def destroy
-    @point.user = current_user
+    @point = Point.find(params[:id])
     authorize @point
+    @point.destroy
+    redirect_to points_path
   end
 
   private
