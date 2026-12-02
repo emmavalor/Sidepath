@@ -4,6 +4,7 @@ class PathsController < ApplicationController
   def show
     @page_name = "Your path"
     authorize @path
+    @itinerary_points = ["10 rue des petites écuries 75010 paris", "Opera Comique, 1 place Boieldieu 75002 Paris"]
   end
 
   def new
