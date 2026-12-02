@@ -1,0 +1,50 @@
+.gem-card {
+  padding: 24px;
+  background: $text;
+  border-radius: 30px;
+  box-shadow: $shadow-card;
+  color: $bg-light;
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  header > i {
+    font-size: 28px;
+  }
+
+  h4 {
+    flex-grow: 1;
+    margin: 0;
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 600;
+    color: $bg-light;
+  }
+
+  button {
+    padding: 0;
+    background: none;
+    border: 0;
+    font-size: 24px;
+    color: $grey;
+    cursor: pointer;
+  }
+
+  p {
+    margin: 0 0 20px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+}
