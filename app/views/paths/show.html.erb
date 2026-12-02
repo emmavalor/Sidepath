@@ -1,7 +1,7 @@
 <div class="your-path-page">
   <%= render "shared/breadcrumb" %>
-  
-  <div class="path path-address" data-controller="map">
+
+  <div class="path path-address" data-controller="map" data-map-points-value="<%= @itinerary_points.to_json %>">
     <h4 id="start-address"
         class="address"
         data-address="<%= @path.start_address %>"
