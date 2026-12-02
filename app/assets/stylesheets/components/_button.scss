@@ -9,10 +9,16 @@
   font-size: $font-size-base;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
 
   &:active {
+    box-shadow: $box-shadow;
     transform: scale(0.98);
+  }
+
+  &:hover {
+    box-shadow: $box-shadow;
+    transform: scale(1.02);
   }
 
   &:disabled {
@@ -53,5 +59,6 @@
 
   &:hover {
     background: $tag-bg;
+    border: 1px solid $primary;
   }
 }

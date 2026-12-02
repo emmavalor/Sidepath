@@ -1,2 +1,32 @@
-<h1>Paths#show</h1>
-<p>Find me in app/views/paths/show.html.erb</p>
+<div class="your-path-page">
+  <%= render "shared/breadcrumb" %>
+
+  <div class="path path-address" data-controller="map">
+    <h4 id="start-address"
+        class="address"
+        data-address="<%= @path.start_address %>"
+        data-map-target="startAddress">
+        <%= @path.start_address.split(",").first %>
+    </h4>
+
+    <i class="fa-solid fa-arrow-right-long"></i>
+
+    <h4 id="end-address"
+        class="address"
+        data-address="<%= @path.end_address %>"
+        data-map-target="endAddress">
+        <%= @path.end_address.split(",").first %>
+    </h4>
+  </div>
+
+  <div class="path path-data">
+    <p data-map-target="pathData">45 min - 3,5km</p>
+  </div>
+
+  <div id="map"></div>
+
+  <div class="path path-btn">
+    <button class="btn btn-primary">Start journey</button>
+    <button class="btn btn-outline">Customise</button>
+  </div>
+</div>

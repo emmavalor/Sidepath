@@ -12,7 +12,18 @@ class PathsController < ApplicationController
 
   def create
     @path = Path.new(path_params)
+    @path.user = current_user
+
     authorize @path
+
+    if @path.save
+      @page_name = "Your path"
+      render json: { redirect_url: path_path(@path, @page_name) },
+             status: :created
+    else
+      render json: { errors: @path.errors.full_messages },
+             status: :unprocessable_entity
+    end
   end
 
   def edit
@@ -50,7 +61,7 @@ class PathsController < ApplicationController
   private
 
   def path_params
-    param.require(:path).permit(:id)
+    params.require(:path).permit(:start_address, :end_address)
   end
 
   def find_path
