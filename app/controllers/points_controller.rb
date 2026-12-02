@@ -27,11 +27,16 @@ class PointsController < ApplicationController
   end
 
   def edit
+    @point = Point.find(params[:id])
     authorize @point
   end
 
   def update
+    @point = Point.find(params[:id])
     authorize @point
+    @point.update(point_params)
+    redirect_to point_path(@point)
+
   end
 
   def destroy
