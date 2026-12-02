@@ -1,0 +1,30 @@
+h1, h2, h3, h4, h5, h6, p, a, span {
+  margin: 0;
+}
+
+.your-path-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.path {
+  padding: 0 $page-padding-side;
+}
+
+.path-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+
+  h4 {
+    font-weight: 500;
+  }
+}
+
+.path-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
