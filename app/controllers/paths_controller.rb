@@ -17,8 +17,7 @@ class PathsController < ApplicationController
     authorize @path
 
     if @path.save
-      @page_name = "Your path"
-      render json: { redirect_url: path_path(@path, @page_name) },
+      render json: { redirect_url: path_path(@path) },
              status: :created
     else
       render json: { errors: @path.errors.full_messages },
