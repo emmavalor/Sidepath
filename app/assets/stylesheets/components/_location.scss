@@ -33,8 +33,15 @@
   .location-input {
     display: flex;
     flex-direction: column;
+    justify-content: center;
+
     flex: 1;
     min-width: 0;
+    align-self: stretch;
+
+    .mb-3 {
+    margin-bottom: 0 !important;
+    }
 
     label {
       margin: 0;
@@ -144,4 +151,27 @@
   .location-field {
     min-height: 76px;
   }
+}
+
+
+// Simple form
+
+.location-input .form-control {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  padding: 0;
+  width: 100%;
+}
+
+.location-input .form-control:focus {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+.location-input label abbr {
+  display: none;
 }
