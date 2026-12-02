@@ -11,6 +11,8 @@
 POINTS_OF_INTEREST_PARIS_1 = [
   {
     name: "Pyramide du Louvre (et Cour Napoléon)",
+    rating: 4.9,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue au cœur historique des rois de France, dans l'immense Cour Napoléon du palais du Louvre, dominée par l'iconique Pyramide de verre et de métal !
       Inaugurée en 1989 et conçue par l'architecte sino-américain Ieoh Ming Pei, cette structure audacieuse de 21 mètres de haut est composée de 603 losanges et 70 triangles de verre parfaitement transparents.
@@ -26,6 +28,8 @@ POINTS_OF_INTEREST_PARIS_1 = [
   },
   {
     name: "Jardin du Palais-Royal (et Colonnes de Buren)",
+    rating: 4.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À deux pas de l'agitation de la rue de Rivoli, franchissez les arcades discrètes du Palais-Royal pour découvrir un havre de paix royal chargé d'histoire et d'audace contemporaine !
       Construit au XVIIe siècle pour le cardinal de Richelieu, ce vaste quadrilatère bordé de galeries élégantes abrite dans sa cour d'honneur la célèbre installation « Les Deux Plateaux » de Daniel Buren, réalisée en 1986.
@@ -41,6 +45,8 @@ POINTS_OF_INTEREST_PARIS_1 = [
   },
   {
     name: "Jardin des Tuileries",
+    rating: 4.5,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Déambulez dans le plus ancien et le plus prestigieux jardin à la française de Paris : le majestueux Jardin des Tuileries, dessiné au XVIIe siècle par André Le Nôtre, le célèbre jardinier de Louis XIV !
       Tenant son nom des fabriques de tuiles qui occupaient autrefois le terrain, il relie le palais du Louvre à la place de la Concorde sur près d'un kilomètre de perspectives géométriques.
@@ -56,6 +62,8 @@ POINTS_OF_INTEREST_PARIS_1 = [
   },
   {
     name: "Place Vendôme",
+    rating: 4.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Pénétrez sur l'une des places les plus somptueuses et harmonieuses d'Europe : la célèbre Place Vendôme, chef-d'œuvre absolu de l'urbanisme classique français !
       Conçue à la fin du XVIIe siècle par Jules Hardouin-Mansart pour glorifier les armées de Louis XIV, elle se distingue par sa forme octogonale parfaite et l'unité rigoureuse de ses façades en pierre de taille.
@@ -71,6 +79,8 @@ POINTS_OF_INTEREST_PARIS_1 = [
   },
   {
     name: "La Sainte-Chapelle (vue extérieure et Palais de la Cité)",
+    rating: 4.8,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au cœur de l'île de la Cité, dans l'enceinte historique du Palais de la Cité, se dresse l'un des plus purs chefs-d'œuvre de l'architecture gothique rayonnante : la Sainte-Chapelle !
       Commandée par le roi Saint Louis et achevée en un temps record en 1248 pour abriter les précieuses reliques de la Passion du Christ, dont la Couronne d'épines, elle ressemble à un véritable reliquaire de pierre.
@@ -86,6 +96,8 @@ POINTS_OF_INTEREST_PARIS_1 = [
   },
   {
     name: "La Conciergerie (façade sur le Quai de l'Horloge)",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Longez le quai de l'Horloge le long de la Seine pour contempler la silhouette médiévale impressionnante de la Conciergerie, vestige majeur du premier palais royal de Paris !
       Bâtie au XIVe siècle sous Philippe le Bel, cette forteresse gothique aligne ses tours massives aux toits en poivrière — la tour César, la tour d'Argent et la tour Bonbec — directement au bord du fleuve.
@@ -101,6 +113,8 @@ POINTS_OF_INTEREST_PARIS_1 = [
   },
   {
     name: "Le Pont Neuf (et le Square du Vert-Galant)",
+    rating: 4.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Malgré son nom trompeur, le Pont Neuf est bel et bien le plus ancien pont de pierre encore debout à Paris, inauguré en 1607 par le roi Henri IV !
       Reliant les deux rives de la Seine en s'appuyant sur la pointe occidentale de l'île de la Cité, il fut révolutionnaire pour son époque : c'était le premier pont parisien dépourvu de maisons, offrant ainsi une vue dégagée sur le fleuve et doté de trottoirs pour protéger les piétons de la boue.
@@ -115,6 +129,8 @@ POINTS_OF_INTEREST_PARIS_1 = [
   },
   {
     name: "Église Saint-Eustache",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Face aux jardins des Halles se dresse la colossale et fascinante Église Saint-Eustache, l'un des édifices religieux les plus impressionnants de Paris par ses dimensions dignes d'une cathédrale !
       Construite entre 1532 et 1637, elle offre une alliance architecturale unique : sa structure générale est résolument gothique, avec d'immenses arcs-boutants et des voûtes vertigineuses, tandis que tout son décor sculpté appartient à la Renaissance.
@@ -130,6 +146,8 @@ POINTS_OF_INTEREST_PARIS_1 = [
   },
   {
     name: "Bourse de Commerce (Collection Pinault)",
+    rating: 4.5,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À l'extrémité ouest du quartier des Halles se dévoile l'élégante rotonde circulaire de la Bourse de Commerce, un monument emblématique qui réunit quatre siècles d'architecture parisienne !
       Édifiée au XVIIIe siècle à l'emplacement de l'ancien hôtel de la reine Catherine de Médicis pour abriter la Halle aux blés, elle fut coiffée en 1811 d'une spectaculaire coupole en fer et en verre, véritable prouesse technique pour l'époque.
@@ -144,6 +162,8 @@ POINTS_OF_INTEREST_PARIS_1 = [
   },
   {
     name: "Galerie Véro-Dodat",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Poussez la porte discrète située rue Jean-Jacques-Rousseau ou rue du Bouloi pour pénétrer dans l'un des passages couverts les plus raffinés et secrets de Paris : la Galerie Véro-Dodat !
       Inaugurée en 1826 sous la Restauration par deux charcutiers entreprenants, MM. Véro et Dodat, cette galerie fut l'une des toutes premières de la capitale à être éclairée au gaz.
@@ -162,6 +182,8 @@ POINTS_OF_INTEREST_PARIS_1 = [
 POINTS_OF_INTEREST_PARIS_2 = [
   {
     name: "Palais Brongniart (Ancienne Bourse de Paris)",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue place de la Bourse devant ce monument imposant aux allures de temple antique gréco-romain : le célèbre Palais Brongniart !
       Commandé par Napoléon Ier en 1807 et dessiné par l'architecte Alexandre-Théodore Brongniart, cet édifice fut inauguré en 1826 pour abriter la Bourse de Paris.
@@ -177,6 +199,8 @@ POINTS_OF_INTEREST_PARIS_2 = [
   },
   {
     name: "Galerie Vivienne",
+    rating: 4.5,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Poussez les grilles de la Galerie Vivienne et entrez dans l'un des passages couverts les plus somptueux et emblématiques de la capitale !
       Inaugurée en 1826 en pleine Restauration, elle se distingue par son élégance néoclassique pompéienne et sa luminosité exceptionnelle sous une haute verrière en berceau.
@@ -192,6 +216,8 @@ POINTS_OF_INTEREST_PARIS_2 = [
   },
   {
     name: "Passage des Panoramas",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue dans le tout premier passage couvert de Paris, ouvert en 1799 sous le Directoire : le mythique Passage des Panoramas !
       Il doit son nom aux deux rotondes aujourd'hui disparues qui présentaient à l'époque des tableaux panoramiques circulaires de grandes villes, ancêtres du cinéma qui fascinaient les Parisiens.
@@ -207,6 +233,8 @@ POINTS_OF_INTEREST_PARIS_2 = [
   },
   {
     name: "Rue Montorgueil",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Plongez dans l'une des rues piétonnes les plus vivantes, gourmandes et authentiques de Paris : la célèbre rue Montorgueil !
       Située au cœur de l'ancien quartier du ventre de Paris tout près des Halles, cette artère historique conserve l'esprit d'un véritable village parisien à ciel ouvert.
@@ -222,6 +250,8 @@ POINTS_OF_INTEREST_PARIS_2 = [
   },
   {
     name: "Tour Jean-sans-Peur",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Nichée au 20 rue Étienne-Marcel se dresse un vestige médiéval spectaculaire et insoupçonné en plein centre de Paris : la Tour Jean-sans-Peur !
       Érigée entre 1409 et 1411 par le duc de Bourgogne Jean sans Peur en pleine guerre civile entre Armagnacs et Bourguignons, cette tour fortifiée haute de 27 mètres est le dernier témoin intact de l'ancien hôtel de Bourgogne.
@@ -237,6 +267,8 @@ POINTS_OF_INTEREST_PARIS_2 = [
   },
   {
     name: "Place des Victoires",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Découvrez l'une des cinq places royales de Paris, chef-d'œuvre d'harmonie circulaire conçu à la fin du XVIIe siècle : la Place des Victoires !
       Aménagée à partir de 1685 par Jules Hardouin-Mansart à l'initiative du maréchal de La Feuillade pour célébrer les victoires militaires de Louis XIV, elle fut la toute première place circulaire de la capitale.
@@ -251,6 +283,8 @@ POINTS_OF_INTEREST_PARIS_2 = [
   },
   {
     name: "Bibliothèque nationale de France – Site Richelieu (Cour d'Honneur)",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Berceau historique de la Bibliothèque nationale de France depuis 1721, le quadrilatère Richelieu dévoile une architecture majestueuse issue de l'ancien palais du cardinal Mazarin !
       Franchissez la grille d'entrée située rue de Richelieu ou rue Vivienne pour accéder librement à la cour d'honneur et aux jardins magnifiquement restaurés.
@@ -266,6 +300,8 @@ POINTS_OF_INTEREST_PARIS_2 = [
   },
   {
     name: "Opéra-Comique (Salle Favart)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au fond de la charmante place Boieldieu se dresse la façade richement sculptée de l'Opéra-Comique, l'une des institutions théâtrales et musicales les plus prestigieuses de France !
       Fondé sous le règne de Louis XIV en 1714, le bâtiment actuel — la troisième salle Favart — fut inauguré en 1898 dans un style néobaroque fastueux typique de la Belle Époque.
@@ -281,6 +317,8 @@ POINTS_OF_INTEREST_PARIS_2 = [
   },
   {
     name: "Galerie Colbert",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Juste à côté de la galerie Vivienne se cache sa grande rivale historique de la Restauration : l'élégante et paisible Galerie Colbert !
       Construite en 1826 à l'emplacement de l'ancien hôtel particulier du ministre Jean-Baptiste Colbert, elle fut pensée pour surpasser sa voisine par l'ampleur de ses volumes.
@@ -296,6 +334,8 @@ POINTS_OF_INTEREST_PARIS_2 = [
   },
   {
     name: "Passage du Grand-Cerf",
+    rating: 4.5,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Pour terminer cette balade dans le 2ème arrondissement, engouffrez-vous dans le Passage du Grand-Cerf, qui possède la plus haute verrière de tous les passages couverts parisiens !
       Inauguré en 1825, ce passage impressionne dès le premier regard par sa hauteur sous plafond vertigineuse de près de douze mètres, soutenue par une fine structure en fer forgé et en fonte.
@@ -315,6 +355,8 @@ POINTS_OF_INTEREST_PARIS_2 = [
 POINTS_OF_INTEREST_PARIS_3 = [
   {
     name: "Musée Carnavalet (Cour d'Honneur et Jardin)",
+    rating: 4.5,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue devant l'un des plus beaux ensembles Renaissance de Paris : le Musée Carnavalet, consacré à l'histoire de la capitale et niché dans deux hôtels particuliers contigus, l'hôtel Carnavalet et l'hôtel Le Peletier de Saint-Fargeau !
       Édifié au XVIe siècle et remanié au XVIIe siècle par le célèbre architecte François Mansart, cet édifice fut notamment la résidence de la marquise de Sévigné pendant près de vingt ans.
@@ -330,6 +372,8 @@ POINTS_OF_INTEREST_PARIS_3 = [
   },
   {
     name: "Musée des Arts et Métiers (et l'Église Saint-Martin-des-Champs)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au croisement des rues Réaumur et Saint-Martin s'élève l'ancienne abbaye royale de Saint-Martin-des-Champs, qui abrite aujourd'hui le fascinant Musée des Arts et Métiers fondé en 1794 !
       Même depuis l'extérieur sans acheter de billet, contemplez l'alliance architecturale remarquable entre les bâtiments conventuels classiques du XVIIIe siècle et l'ancienne église abbatiale médiévale.
@@ -345,6 +389,8 @@ POINTS_OF_INTEREST_PARIS_3 = [
   },
   {
     name: "Archives Nationales (Hôtel de Soubise et Jardins)",
+    rating: 4.5,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Poussez les lourdes grilles situées au 60 rue des Francs-Bourgeois pour pénétrer dans la cour d'honneur absolument grandiose de l'Hôtel de Soubise, siège historique des Archives nationales !
       Construit au début du XVIIIe siècle pour le prince de Soubise par l'architecte Pierre-Alexis Delamair, ce palais aristocratique vous accueille par une spectaculaire colonnade en fer à cheval composée de cinquante-six colonnes jumelées.
@@ -359,6 +405,8 @@ POINTS_OF_INTEREST_PARIS_3 = [
   },
   {
     name: "Musée Picasso-Paris (Hôtel Salé)",
+    rating: 4.5,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtez-vous au 5 rue de Thorigny devant l'un des hôtels particuliers les plus somptueux et théâtraux du XVIIe siècle parisien : le célèbre Hôtel Salé, qui abrite aujourd'hui le Musée Picasso !
       Édifié entre 1656 et 1660 pour Pierre Aubert de Fontenay, riche collecteur de la gabelle — l'impôt sur le sel qui valut au palais son surnom malicieux — il incarne le triomphe de l'architecture baroque française.
@@ -373,6 +421,8 @@ POINTS_OF_INTEREST_PARIS_3 = [
   },
   {
     name: "Marché des Enfants Rouges",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Glissez-vous sous le porche discret du 39 rue de Bretagne pour découvrir le plus ancien marché couvert de Paris encore en activité : le légendaire Marché des Enfants Rouges !
       Créé en 1615 sous le règne de Louis XIII, il tire son nom insolite d'un ancien hospice voisin dont les orphelins portaient des uniformes de couleur rouge, symbole de la charité chrétienne.
@@ -388,6 +438,8 @@ POINTS_OF_INTEREST_PARIS_3 = [
   },
   {
     name: "Carreau du Temple",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Face au square du Temple s'étend la spectaculaire halle vitrée et métallique du Carreau du Temple, chef-d'œuvre de l'architecture industrielle du Second Empire !
       Inaugurée en 1863 sur les plans de l'architecte Jules de Mérindol, cette structure aérienne de fonte, de fer forgé et de verre occupait autrefois l'emplacement de l'enclos fortifié des chevaliers de l'ordre du Temple.
@@ -402,6 +454,8 @@ POINTS_OF_INTEREST_PARIS_3 = [
   },
   {
     name: "Square du Temple – Elie Wiesel",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Accordez-vous une pause bucolique au cœur du Square du Temple, l'un des parcs les plus romantiques et chargés d'histoire de la capitale !
       Aménagé en 1857 par Jean-Charles Alphand sous le Second Empire, ce jardin à l'anglaise occupe le site exact de l'ancienne tour du Temple, la sinistre forteresse médiévale où fut emprisonnée la famille royale de Louis XVI et Marie-Antoinette durant la Révolution française.
@@ -416,6 +470,8 @@ POINTS_OF_INTEREST_PARIS_3 = [
   },
   {
     name: "Maison de Nicolas Flamel",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtez-vous au 51 rue de Montmorency devant un trésor médiéval exceptionnel : la plus ancienne maison en pierre datée de Paris encore debout, construite en 1407 !
       Cette demeure fut commandée par le célèbre bourgeois parisien Nicolas Flamel — auquel la légende attribua longtemps le secret de la pierre philosophale et de l'immortalité — dans un but purement charitable.
@@ -431,6 +487,8 @@ POINTS_OF_INTEREST_PARIS_3 = [
   },
   {
     name: "Passage de l'Ancre",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Poussez la porte discrète du 223 rue Saint-Martin ou du 30 rue de Turbigo pour pénétrer dans l'une des ruelles les plus secrètes et bucoliques de Paris : le Passage de l'Ancre !
       Considéré comme l'un des plus anciens passages de la capitale, il tire son nom d'une ancienne enseigne d'auberge représentant une ancre marine qui existait déjà au XVIIe siècle.
@@ -445,6 +503,8 @@ POINTS_OF_INTEREST_PARIS_3 = [
   },
   {
     name: "Jardin Anne-Frank",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au fond de l'impasse Berthaud, à deux pas du Centre Pompidou, se cache un écrin de verdure intime et poignant : le Jardin Anne-Frank !
       Aménagé sur l'ancien jardin privé de l'hôtel Saint-Aignan qui abrite aujourd'hui le musée d'Art et d'Histoire du Judaïsme, ce parc secret se découvre gratuitement en suivant un passage discret.
@@ -463,6 +523,8 @@ POINTS_OF_INTEREST_PARIS_3 = [
 POINTS_OF_INTEREST_PARIS_4 = [
   {
     name: "Cathédrale Notre-Dame de Paris (et son Parvis)",
+    rating: 4.9,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue au kilomètre zéro des routes de France, face à l'icône absolue du gothique français : la majestueuse Cathédrale Notre-Dame de Paris !
       Commencée en 1163 sous l'impulsion de l'évêque Maurice de Sully et achevée deux siècles plus tard, sa façade occidentale impressionne par son équilibre parfait entre puissance et dentelle de pierre.
@@ -478,6 +540,8 @@ POINTS_OF_INTEREST_PARIS_4 = [
   },
   {
     name: "Place des Vosges",
+    rating: 4.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Pénétrez sous les arcades de la Place des Vosges pour découvrir la plus ancienne place royale de Paris et l'un des ensembles architecturaux les plus harmonieux au monde !
       Inaugurée en 1612 sous le règne de Louis XIII à l'emplacement de l'ancien hôtel des Tournelles, elle dessine un carré parfait bordé de trente-six pavillons strictement symétriques.
@@ -493,6 +557,8 @@ POINTS_OF_INTEREST_PARIS_4 = [
   },
   {
     name: "Centre Pompidou (et la Place Georges-Pompidou)",
+    rating: 4.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au cœur du quartier Beaubourg surgit un manifeste architectural qui fit scandale lors de son inauguration en 1977 avant de devenir une icône mondiale : le Centre Pompidou !
       Conçu par les architectes Renzo Piano et Richard Rogers, ce bâtiment révolutionnaire retourne littéralement l'architecture comme un gant en rejetant toute sa structure porteuse et ses réseaux techniques à l'extérieur.
@@ -507,6 +573,8 @@ POINTS_OF_INTEREST_PARIS_4 = [
   },
   {
     name: "Hôtel de Ville de Paris",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Face à la Seine s'élève la façade monumentale et somptueuse de l'Hôtel de Ville de Paris, cœur politique et administratif de la capitale depuis 1357 !
       Incendié lors de la Commune de Paris en 1871, le palais actuel fut reconstruit à l'identique entre 1874 et 1882 dans un style néo-Renaissance flamboyant inspiré des châteaux de la Loire.
@@ -521,6 +589,8 @@ POINTS_OF_INTEREST_PARIS_4 = [
   },
   {
     name: "Rue des Rosiers (Quartier du Pletzl)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Engagez-vous dans l'étroite et vibrante rue des Rosiers, artère historique et battante du Pletzl — le « petit quartier » en yiddish — cœur de la communauté juive ashkénaze de Paris depuis le XIXe siècle !
       En déambulant sur ses pavés animés, vous plongez dans une atmosphère villageoise et gourmande unique au monde.
@@ -536,6 +606,8 @@ POINTS_OF_INTEREST_PARIS_4 = [
   },
   {
     name: "Île Saint-Louis (Quais et Rue Saint-Louis-en-l'Île)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Traversez le pont Saint-Louis pour poser le pied sur l'île Saint-Louis, véritable havre de paix aristocratique miraculeusement figé dans le XVIIe siècle au milieu de la Seine !
       Ancienne prairie inhabitée où paissaient les vaches et où l'on faisait sécher le linge au Moyen Âge, elle fut lotie d'un seul tenant sous Louis XIII selon un plan géométrique régulier.
@@ -550,6 +622,8 @@ POINTS_OF_INTEREST_PARIS_4 = [
   },
   {
     name: "Hôtel de Sens (Bibliothèque Forney)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À l'angle de la rue du Figuier se dresse l'un des rarissimes témoins de l'architecture civile médiévale à Paris : l'imposant et féerique Hôtel de Sens !
       Construit entre 1475 et 1519 pour les archevêques de Sens dont dépendait alors l'évêché de Paris, ce palais fortifié affiche toutes les caractéristiques du gothique flamboyant.
@@ -565,6 +639,8 @@ POINTS_OF_INTEREST_PARIS_4 = [
   },
   {
     name: "Village Saint-Paul",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Glissez-vous sous les porches discrets situés entre la rue Saint-Paul et les quais de Seine pour explorer un dédale charmant et paisible de cours intérieures reliées entre elles : le Village Saint-Paul !
       Ce quartier historique, qui abritait au XIVe siècle la résidence royale préférée de Charles V — le vaste hôtel Saint-Pol — a été réhabilité dans les années 1970 pour préserver ses immeubles anciens des XVIIe et XVIIIe siècles.
@@ -579,6 +655,8 @@ POINTS_OF_INTEREST_PARIS_4 = [
   },
   {
     name: "Hôtel de Sully (et son Jardin)",
+    rating: 4.5,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au 62 rue Saint-Antoine, franchissez le portail monumental encadré de deux pavillons massifs pour découvrir l'un des plus beaux joyaux Louis XIII de Paris : l'Hôtel de Sully !
       Acquis en 1634 par Maximilien de Béthune, duc de Sully et célèbre ministre d'Henri IV, ce palais aristocratique déploie une cour d'honneur somptueuse entièrement accessible gratuitement aux promeneurs.
@@ -593,6 +671,8 @@ POINTS_OF_INTEREST_PARIS_4 = [
   },
   {
     name: "Tour Saint-Jacques",
+    rating: 4.5,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au centre d'un square verdoyant bordant la rue de Rivoli se dresse seule vers le ciel une tour gothique flamboyante d'une finesse vertigineuse : la Tour Saint-Jacques !
       Érigée entre 1509 et 1523, cette tour haute de 54 mètres est l'unique vestige de l'ancienne église Saint-Jacques-de-la-Boucherie, point de rassemblement historique des pèlerins en route vers Saint-Jacques-de-Compostelle et démolie sous la Révolution.
@@ -611,6 +691,8 @@ POINTS_OF_INTEREST_PARIS_4 = [
 POINTS_OF_INTEREST_PARIS_5 = [
   {
     name: "Le Panthéon (et la Place du Panthéon)",
+    rating: 4.8,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au sommet de la montagne Sainte-Geneviève s'élève l'imposant et solennel Panthéon, temple républicain dominé par une coupole monumentale culminant à 83 mètres de hauteur !
       Commandé par Louis XV au XVIIIe siècle à l'architecte Jacques-Germain Soufflot pour abriter les reliques de sainte Geneviève, la patronne de Paris, ce chef-d'œuvre néoclassique fut transformé dès 1791 en nécropole laïque dédiée aux grands personnages de l'histoire de France.
@@ -626,6 +708,8 @@ POINTS_OF_INTEREST_PARIS_5 = [
   },
   {
     name: "Les Arènes de Lutèce",
+    rating: 4.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Glissez-vous par l'entrée discrète de la rue Monge ou de la rue des Arènes pour découvrir le plus ancien monument encore visible de Paris : les Arènes de Lutèce !
       Édifié au Ier siècle de notre ère sous l'Empire romain, cet amphithéâtre gallo-romain hybride — combinant une scène de théâtre et une arène circulaire pour les combats de gladiateurs — pouvait accueillir jusqu'à quinze mille spectateurs.
@@ -640,6 +724,8 @@ POINTS_OF_INTEREST_PARIS_5 = [
   },
   {
     name: "Jardin des Plantes (et ses Grandes Serres)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Pénétrez dans le poumon vert et scientifique de la Rive gauche : le majestueux Jardin des Plantes, fondé en 1635 sous le règne de Louis XIII comme jardin royal des plantes médicinales !
       Entièrement libre d'accès, ce parc historique s'étend sur vingt-quatre hectares entre la Seine et la montagne Sainte-Geneviève.
@@ -654,6 +740,8 @@ POINTS_OF_INTEREST_PARIS_5 = [
   },
   {
     name: "La Sorbonne (Chapelle Sainte-Ursule et Place de la Sorbonne)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au cœur du Quartier latin se dresse le berceau historique de l'université française : la légendaire Sorbonne, fondée au XIIIe siècle par Robert de Sorbon pour accueillir les étudiants en théologie !
       Si l'accès aux amphithéâtres est réservé aux étudiants et chercheurs, la contempler depuis la charmante place de la Sorbonne offre un spectacle architectural d'une richesse remarquable.
@@ -668,6 +756,8 @@ POINTS_OF_INTEREST_PARIS_5 = [
   },
   {
     name: "Rue Mouffetard (et la Place de la Contrescarpe)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Descendez l'une des rues les plus anciennes, pittoresques et animées de Paris : la célèbre rue Mouffetard, qui suit le tracé d'une ancienne voie romaine menant vers Rome et Lyon !
       Surnommée affectueusement « la Mouffe » par les Parisiens, cette artère étroite et sinueuse au charme médiéval descend en pente douce depuis la place de la Contrescarpe jusqu'à l'église Saint-Médard.
@@ -682,6 +772,8 @@ POINTS_OF_INTEREST_PARIS_5 = [
   },
   {
     name: "Thermes de Cluny (Musée de Cluny – façades et jardin médiéval)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À l'angle des boulevards Saint-Germain et Saint-Michel se dévoile un ensemble architectural unique au monde où l'Antiquité gallo-romaine fusionne directement avec le Moyen Âge : le Musée de Cluny !
       Même depuis l'extérieur sans franchir la billetterie, contemplez les vestiges monumentaux des thermes publics romains de Lutèce, bâtis à la fin du Ier siècle et conservant encore leur impressionnante salle voûtée en pierre et brique appelée le frigidarium.
@@ -696,6 +788,8 @@ POINTS_OF_INTEREST_PARIS_5 = [
   },
   {
     name: "Église Saint-Étienne-du-Mont",
+    rating: 4.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Juste derrière le Panthéon se dresse l'une des églises les plus singulières et fascinantes de Paris : l'Église Saint-Étienne-du-Mont, édifiée entre 1492 et 1626 !
       Observez sa façade asymétrique absolument unique en son genre, qui superpose trois frontons triangulaires dans un mélange audacieux de style gothique flamboyant et de Renaissance italienne.
@@ -710,6 +804,8 @@ POINTS_OF_INTEREST_PARIS_5 = [
   },
   {
     name: "Grande Mosquée de Paris (Entrée monumentale et Jardin extérieur)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Face au Jardin des Plantes s'élève la silhouette blanche et élancée du minaret de la Grande Mosquée de Paris, premier grand édifice musulman construit en France métropolitaine !
       Inaugurée en 1926 pour rendre hommage aux dizaines de milliers de soldats musulmans tombés pour la France durant la Première Guerre mondiale, elle déploie un style hispano-mauresque somptueux inspiré de la mosquée Qarawiyyin de Fès.
@@ -724,6 +820,8 @@ POINTS_OF_INTEREST_PARIS_5 = [
   },
   {
     name: "Librairie Shakespeare and Company (et Square René-Viviani)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Face à la cathédrale Notre-Dame sur la rive gauche de la Seine se niche la plus célèbre librairie anglophone indépendante du monde : la mythique Shakespeare and Company !
       Fondée en 1951 par l'Américain George Whitman, cette devanture verte au charme bohème perpétue l'esprit de la librairie originelle de Sylvia Beach qui publia l'Ulysse de James Joyce dans les années 1920.
@@ -738,6 +836,8 @@ POINTS_OF_INTEREST_PARIS_5 = [
   },
   {
     name: "Institut du Monde Arabe (Façade aux moucharabiehs mécaniques)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À la pointe orientale du 5ème arrondissement, au bord de la Seine, se dresse l'une des créations les plus célèbres et ingénieuses de l'architecture contemporaine : l'Institut du Monde Arabe !
       Inauguré en 1987 et dessiné par l'architecte français Jean Nouvel, cet édifice spectaculaire établit un pont visuel et culturel entre l'architecture occidentale et la tradition ornementale arabe.
@@ -756,6 +856,8 @@ POINTS_OF_INTEREST_PARIS_5 = [
 POINTS_OF_INTEREST_PARIS_6 = [
   {
     name: "Jardin du Luxembourg (et le Palais du Luxembourg)",
+    rating: 4.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue dans le jardin préféré des Parisiens : le somptueux Jardin du Luxembourg, créé en 1612 à la demande de la reine Marie de Médicis en souvenir du palais Pitti de sa Florence natale !
       Entièrement libre d'accès, ce parc de vingt-trois hectares allie harmonieusement jardins à la française géométriques et promenades ombragées à l'anglaise.
@@ -771,6 +873,8 @@ POINTS_OF_INTEREST_PARIS_6 = [
   },
   {
     name: "Église Saint-Germain-des-Prés",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au cœur du quartier mythique qui porte son nom se dresse la plus ancienne église de Paris encore debout : l'Église Saint-Germain-des-Prés !
       Fondée au VIe siècle par le roi mérovingien Childebert Ier pour abriter des reliques rapportées d'Espagne, l'édifice actuel date principalement des XIe et XIIe siècles.
@@ -786,6 +890,8 @@ POINTS_OF_INTEREST_PARIS_6 = [
   },
   {
     name: "Église Saint-Sulpice (et la Fontaine des Quatre-Évêques)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Débouchez sur la vaste place Saint-Sulpice pour contempler la façade monumentale et théâtrale de l'Église Saint-Sulpice, la deuxième plus grande église de Paris après Notre-Dame !
       Édifiée aux XVIIe et XVIIIe siècles, elle fascine par sa façade néoclassique dessinée par l'architecte florentin Giovanni Niccolò Servandoni, composée d'une double colonnade superposée dorique et ionique.
@@ -800,6 +906,8 @@ POINTS_OF_INTEREST_PARIS_6 = [
   },
   {
     name: "Les Cafés littéraires : Les Deux Magots et Café de Flore",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À l'angle du boulevard Saint-Germain et de la place Saint-Germain-des-Prés se font face deux institutions légendaires de la vie culturelle et intellectuelle parisienne : Les Deux Magots et le Café de Flore !
       Sans même avoir besoin de vous asseoir en terrasse, admirez depuis le trottoir leurs devantures iconiques au charme Art déco et Belle Époque, avec leurs auvents verts et rouges et leurs banquettes en moleskine.
@@ -814,6 +922,8 @@ POINTS_OF_INTEREST_PARIS_6 = [
   },
   {
     name: "Le Pont des Arts",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Reliant l'Institut de France au palais du Louvre, le célèbre Pont des Arts est la toute première passerelle métallique construite à Paris, inaugurée en 1804 sous Napoléon Ier !
       Conçu à l'origine comme un véritable jardin suspendu au-dessus de la Seine avec des arbustes en caisse, des bancs et des réverbères, ce pont exclusivement piétonnier offre l'un des panoramas les plus grandioses de la capitale.
@@ -828,6 +938,8 @@ POINTS_OF_INTEREST_PARIS_6 = [
   },
   {
     name: "Institut de France (et sa Coupole)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Face au Pont des Arts se déploie la majestueuse façade incurvée de l'Institut de France, couronnée par sa célèbre coupole dorée qui domine la rive gauche de la Seine !
       Édifié à partir de 1662 selon les volontés testamentaires du cardinal Mazarin par l'architecte Louis Le Vau, cet édifice baroque abritait à l'origine le Collège des Quatre-Nations.
@@ -842,6 +954,8 @@ POINTS_OF_INTEREST_PARIS_6 = [
   },
   {
     name: "Cour du Commerce-Saint-André",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Glissez-vous par le passage discret situé au 59 rue Saint-André-des-Arts ou au 130 boulevard Saint-Germain pour remonter le temps dans la fascinante Cour du Commerce-Saint-André !
       Percée en 1776 à l'emplacement d'un ancien jeu de paume, cette ruelle pavée sinueuse en partie couverte par une verrière est un haut lieu secret de la Révolution française.
@@ -857,6 +971,8 @@ POINTS_OF_INTEREST_PARIS_6 = [
   },
   {
     name: "Théâtre de l'Odéon (et la Place de l'Odéon)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au bout de la perspective élégante de la rue de l'Odéon s'élève le portique monumental du Théâtre de l'Odéon, l'un des six théâtres nationaux français et un chef-d'œuvre de l'architecture néoclassique !
       Inauguré en 1782 par la reine Marie-Antoinette sous le nom de Théâtre-Français, cet édifice conçu par Marie-Joseph Peyre et Charles De Wailly impressionne par son péristyle austère à huit colonnes doriques inspiré des temples grecs antiques.
@@ -871,6 +987,8 @@ POINTS_OF_INTEREST_PARIS_6 = [
   },
   {
     name: "Rue de Furstemberg (Place de Furstemberg)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À quelques pas de l'agitation du boulevard Saint-Germain se cache la place la plus romantique et intime de tout Paris : la minuscule et ravissante place de Furstemberg !
       Aménagée à la fin du XVIIe siècle dans l'ancienne cour d'honneur du palais abbatial de Saint-Germain-des-Prés par le cardinal Guillaume-Egon de Fürstenberg, cette placette pavée semble tout droit sortie d'un décor de cinéma.
@@ -885,6 +1003,8 @@ POINTS_OF_INTEREST_PARIS_6 = [
   },
   {
     name: "Hôtel des Monnaies (La Monnaie de Paris – Cour d'Honneur)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Longez le quai de Conti pour admirer la façade monumentale longue de cent dix-sept mètres de la Monnaie de Paris, la plus ancienne institution française encore en activité, fondée en 864 !
       Édifié entre 1771 et 1775 par l'architecte Jacques-Denis Antoine sous le règne de Louis XV, ce palais néoclassique est un chef-d'œuvre d'équilibre et de sobriété architecturale.
@@ -903,6 +1023,8 @@ POINTS_OF_INTEREST_PARIS_6 = [
 POINTS_OF_INTEREST_PARIS_7 = [
   {
     name: "La Tour Eiffel (et le Champ-de-Mars)",
+    rating: 4.9,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue au pied de l'icône absolue de Paris et de la France : la vertigineuse Tour Eiffel, érigée pour l'Exposition universelle de 1889 par l'ingénieur Gustave Eiffel et ses équipes !
       Culminant aujourd'hui à 330 mètres avec ses antennes, cette « Dame de fer » composée de plus de 18 000 pièces métalliques assemblées par 2,5 millions de rivets fut le monument le plus haut du monde pendant quarante et un ans.
@@ -917,6 +1039,8 @@ POINTS_OF_INTEREST_PARIS_7 = [
   },
   {
     name: "Hôtel des Invalides (et le Dôme des Invalides)",
+    rating: 4.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Face à la Seine s'étend l'un des ensembles architecturaux les plus grandioses et solennels du règne de Louis XIV : l'Hôtel national des Invalides !
       Fondé en 1670 par le Roi-Soleil pour accueillir et soigner ses soldats blessés ou âgés, ce complexe monumental déploie une façade nord longue de 196 mètres percée de centaines de fenêtres et couronnée de lucarnes sculptées de trophées d'armes.
@@ -931,6 +1055,8 @@ POINTS_OF_INTEREST_PARIS_7 = [
   },
   {
     name: "Musée d'Orsay (Façade et Horloges monumentales)",
+    rating: 4.8,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Longez le quai Anatole-France au bord de la Seine pour contempler l'élégante architecture Belle Époque de l'ancienne gare d'Orsay, transformée en 1986 en l'un des musées les plus célèbres au monde : le Musée d'Orsay !
       Inaugurée pour l'Exposition universelle de 1900 par l'architecte Victor Laloux, cette gare monumentale fut pensée comme un véritable palais en pierre de taille afin de s'harmoniser avec le Louvre situé juste en face sur la rive droite.
@@ -945,6 +1071,8 @@ POINTS_OF_INTEREST_PARIS_7 = [
   },
   {
     name: "Palais Bourbon (Assemblée Nationale)",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Face au pont de la Concorde se dresse l'imposant péristyle antique du Palais Bourbon, siège de l'Assemblée nationale française !
       Construit à l'origine au début du XVIIIe siècle comme une résidence de campagne pour la duchesse de Bourbon, fille légitimée de Louis XIV, l'édifice fut doté sous Napoléon Ier de sa célèbre façade néoclassique côté Seine afin de faire écho à celle de l'église de la Madeleine de l'autre côté du fleuve.
@@ -959,6 +1087,8 @@ POINTS_OF_INTEREST_PARIS_7 = [
   },
   {
     name: "Le Pont Alexandre III",
+    rating: 4.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Empruntez le pont le plus somptueux, le plus richement orné et le plus emblématique de Paris : le majestueux Pont Alexandre III, inauguré pour l'Exposition universelle de 1900 !
       Symbole de l'alliance franco-russe, dont la première pierre fut posée par le tsar Nicolas II en 1896, cet ouvrage d'art en acier moulé franchit la Seine d'une seule arche surbaissée de 107 mètres afin de ne pas obstruer la vue sur les Invalides.
@@ -973,6 +1103,8 @@ POINTS_OF_INTEREST_PARIS_7 = [
   },
   {
     name: "Musée Rodin (Hôtel Biron – vue extérieure et Grille d'Honneur)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au 77 rue de Varenne s'élève l'un des joyaux les plus raffinés de l'architecture rocaille parisienne du XVIIIe siècle : l'Hôtel Biron, qui abrite aujourd'hui le célèbre Musée Rodin !
       Édifié entre 1727 et 1732 par l'architecte Jean Aubert pour un riche financier, ce palais aristocratique fut occupé au début du XXe siècle par de nombreux artistes, dont Jean Cocteau, Henri Matisse, Rainer Maria Rilke et le sculpteur Auguste Rodin lui-même qui y vécut jusqu'à sa mort en 1917.
@@ -987,6 +1119,8 @@ POINTS_OF_INTEREST_PARIS_7 = [
   },
   {
     name: "Rue Cler",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À deux pas du Champ-de-Mars et des Invalides se niche l'une des rues commerçantes piétonnes les plus authentiques et gourmandes de la rive gauche : la charmante rue Cler !
       Pittoresque et animée du matin au soir, cette rue pavée conserve tout l'esprit d'un marché de village parisien traditionnel à ciel ouvert.
@@ -1001,6 +1135,8 @@ POINTS_OF_INTEREST_PARIS_7 = [
   },
   {
     name: "Musée du Quai Branly – Jacques Chirac (Mur Végétal et Jardins)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au pied de la Tour Eiffel surgit un bâtiment contemporain audacieux qui semble flotter au milieu d'une forêt luxuriante : le Musée du Quai Branly – Jacques Chirac, conçu par l'architecte Jean Nouvel et inauguré en 2006 !
       Even without buying a ticket to enter the galleries, you can freely admire its spectacular exterior architecture from the quai Jacques-Chirac and walk through its verdant public garden.
@@ -1015,6 +1151,8 @@ POINTS_OF_INTEREST_PARIS_7 = [
   },
   {
     name: "Hôtel Matignon (Façade et Portail d'Honneur)",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtez-vous au 57 rue de Varenne devant l'entrée solennelle de l'Hôtel Matignon, résidence officielle et lieu de travail du Premier ministre français depuis 1935 !
       Édifié à partir de 1722 sur les plans de l'architecte Jean Courtonne, ce palais aristocratique est l'un des joyaux les plus prestigieux du faubourg Saint-Germain.
@@ -1029,6 +1167,8 @@ POINTS_OF_INTEREST_PARIS_7 = [
   },
   {
     name: "Le Bon Marché Rive Gauche (Architecture et Verrières)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À l'angle des rues de Sèvres et de Babylone s'élève le tout premier grand magasin moderne au monde, fondé en 1852 par Aristide et Marguerite Boucicaut : le mythique Bon Marché Rive Gauche !
       Pour édifier ce palais du commerce révolutionnaire, les fondateurs firent appel à l'architecte Louis-Charles Boileau et au célèbre ingénieur Gustave Eiffel.
@@ -1047,6 +1187,8 @@ POINTS_OF_INTEREST_PARIS_7 = [
 POINTS_OF_INTEREST_PARIS_8 = [
   {
     name: "L'Arc de Triomphe (et la Place Charles-de-Gaulle)",
+    rating: 4.8,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au sommet de l'avenue des Champs-Élysées, au centre de l'immense place de l'Étoile d'où rayonnent douze avenues monumentales, se dresse l'imposant Arc de Triomphe !
       Commandé par Napoléon Ier en 1806 au lendemain de la bataille d'Austerlitz et achevé en 1836 sous Louis-Philippe, ce monument haut de 50 mètres s'inspire directement des arcs antiques romains.
@@ -1062,6 +1204,8 @@ POINTS_OF_INTEREST_PARIS_8 = [
   },
   {
     name: "La Place de la Concorde (et l'Obélisque de Louxor)",
+    rating: 4.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue sur la plus vaste place de Paris : la majestueuse Place de la Concorde, dessinée au XVIIIe siècle par l'architecte Ange-Jacques Gabriel sous le règne de Louis XV !
       Au centre de cette esplanade royale s'élève le monument le plus ancien de la capitale : le célèbre Obélisque de Louxor, aiguille de granit rose haute de 23 mètres et vieille de plus de 3 300 ans, offerte à la France en 1830 par le vice-roi d'Égypte Méhémet Ali.
@@ -1076,6 +1220,8 @@ POINTS_OF_INTEREST_PARIS_8 = [
   },
   {
     name: "Le Grand Palais (et sa Verrière monumentale)",
+    rating: 4.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Érigé pour l'Exposition universelle de 1900 sous la devise « Monument consacré par la République à la gloire de l'art français », le Grand Palais déploie une architecture grandiose mêlant pierre classique et prouesse métallique !
       Même depuis l'avenue Winston-Churchill librement accessible, admirez sa colonnade ionique monumentale longue de 240 mètres, ornée de mosaïques colorées et de bas-reliefs célébrant les grands arts de l'Antiquité à l'époque moderne.
@@ -1090,6 +1236,8 @@ POINTS_OF_INTEREST_PARIS_8 = [
   },
   {
     name: "Le Petit Palais (Façade et Jardin intérieur gratuit)",
+    rating: 4.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Juste en face du Grand Palais s'élève son pendant architectural tout aussi somptueux mais plus intime : le Petit Palais, conçu par l'architecte Charles Girault pour l'Exposition universelle de 1900 !
       Admirez depuis le parvis sa façade harmonieuse centrée autour d'un portique monumental coiffé d'un dôme élégant et encadré d'ailes semi-circulaires baignées de lumière.
@@ -1104,6 +1252,8 @@ POINTS_OF_INTEREST_PARIS_8 = [
   },
   {
     name: "L'Église de la Madeleine",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au bout de la rue Royale surgit un monument surprenant qui évoque davantage l'Acropole d'Athènes qu'une église chrétienne : la majestueuse Église de la Madeleine !
       Inaugurée en 1842 après une histoire mouvementée — Napoléon Ier voulut d'abord en faire un temple dédié à la gloire de sa Grande Armée avant qu'elle ne devienne une église catholique — elle épouse la forme d'un temple périptère gréco-romain parfait.
@@ -1118,6 +1268,8 @@ POINTS_OF_INTEREST_PARIS_8 = [
   },
   {
     name: "Le Parc Monceau",
+    rating: 4.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Poussez les grilles monumentales en fer forgé et or du Parc Monceau pour découvrir le jardin le plus romantique, élégant et insolite de la capitale !
       Aménagé à la fin du XVIIIe siècle par le peintre et écrivain Carmontelle pour le duc de Chartres, ce parc à l'anglaise fut conçu comme un véritable pays des illusions peuplé de « fabriques » pittoresques venues de toutes les époques et civilisations.
@@ -1132,6 +1284,8 @@ POINTS_OF_INTEREST_PARIS_8 = [
   },
   {
     name: "L'Avenue des Champs-Élysées",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arpentez celle que les Français surnomment fièrement « la plus belle avenue du monde » : la légendaire Avenue des Champs-Élysées, longue de près de deux kilomètres entre la place de la Concorde et l'Arc de Triomphe !
       Tracée à l'origine au XVIIe siècle par André Le Nôtre comme une simple promenade champêtre bordée d'ormes prolongant le jardin des Tuileries, elle devint au XIXe siècle le haut lieu de l'élégance parisienne.
@@ -1146,6 +1300,8 @@ POINTS_OF_INTEREST_PARIS_8 = [
   },
   {
     name: "La Gare Saint-Lazare (Façade et Cour de Rome)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au cœur du quartier de l'Europe s'élève la plus ancienne gare de Paris, inaugurée en 1837 et immortalisée par la célèbre série de toiles impressionnistes de Claude Monet : la Gare Saint-Lazare !
       Reconstruite dans les années 1880 par l'architecte Juste Lisch, sa façade monumentale donnant sur la rue Saint-Lazare déploie toute l'élégance de l'architecture ferroviaire de la Belle Époque.
@@ -1160,6 +1316,8 @@ POINTS_OF_INTEREST_PARIS_8 = [
   },
   {
     name: "Le Palais de l'Élysée (Portail du Coq et Rue du Faubourg-Saint-Honoré)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Promenez-vous le long de la prestigieuse rue du Faubourg-Saint-Honoré, temple mondial de la haute couture, pour apercevoir le siège de la présidence de la République française : le Palais de l'Élysée !
       Construit au début du XVIIIe siècle pour le comte d'Évreux, ce palais aristocratique appartint tour à tour à la marquise de Pompadour, au financier Nicolas Beaujon et à Joachim Murat avant de devenir la résidence officielle des présidents français depuis 1848.
@@ -1174,6 +1332,8 @@ POINTS_OF_INTEREST_PARIS_8 = [
   },
   {
     name: "Le Musée Jacquemart-André (Façade sur le Boulevard Haussmann)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtez-vous au 158 boulevard Haussmann devant l'un des hôtels particuliers les plus fastueux du Second Empire : le Musée Jacquemart-André !
       Édifié entre 1869 et 1875 par l'architecte Henri Parent pour le banquier Édouard André et son épouse, l'artiste peintre Nélie Jacquemart, ce palais fut conçu pour rivaliser avec l'Opéra Garnier alors en construction.
@@ -1193,6 +1353,8 @@ POINTS_OF_INTEREST_PARIS_8 = [
 POINTS_OF_INTEREST_PARIS_9 = [
   {
     name: "L'Opéra Garnier (Palais Garnier)",
+    rating: 4.8,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue place de l'Opéra devant le monument le plus théâtral et somptueux du Second Empire : le légendaire Palais Garnier, inauguré en 1875 !
       Conçu par le jeune architecte Charles Garnier à la suite d'un concours lancé par Napoléon III, cet édifice incarne le triomphe absolu du style éclectique Napoléon III, mêlant marbres polychromes, colonnes monumentales et dorures éclatantes.
@@ -1208,6 +1370,8 @@ POINTS_OF_INTEREST_PARIS_9 = [
   },
   {
     name: "Les Galeries Lafayette Haussmann (Façade et Coupole)",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au 40 boulevard Haussmann s'élève le temple mondial de la mode et l'un des plus beaux joyaux de l'architecture Art nouveau commerciale : les Galeries Lafayette Haussmann !
       Inauguré en 1912 par Théophile Bader et Alphonse Kahn, ce grand magasin impressionne dès le trottoir par ses façades monumentales en pierre de taille sculptée et ses marquises en fer forgé et verre typiques de la Belle Époque.
@@ -1222,6 +1386,8 @@ POINTS_OF_INTEREST_PARIS_9 = [
   },
   {
     name: "Le Passage Jouffroy",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Face au passage des Panoramas, traversez le boulevard Montmartre pour pénétrer dans le charmant et lumineux Passage Jouffroy, inauguré en 1847 sous la monarchie de Juillet !
       Ce passage couvert marque une révolution architecturale majeure : ce fut le tout premier de Paris entièrement construit en fer et en verre, et le premier à être équipé d'un système de chauffage par le sol pour le confort des promeneurs hivernaux.
@@ -1237,6 +1403,8 @@ POINTS_OF_INTEREST_PARIS_9 = [
   },
   {
     name: "Le Passage Verdeau",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Dans le prolongement direct du passage Jouffroy, franchissez la rue de la Grange-Batelière pour découvrir son élégant voisin : le paisible Passage Verdeau, ouvert en 1847 !
       Baigné d'une lumière naturelle exceptionnelle grâce à sa haute verrière en arête de poisson qui court tout le long de la galerie, ce passage séduit par son atmosphère calme, raffinée et résolument nostalgique.
@@ -1251,6 +1419,8 @@ POINTS_OF_INTEREST_PARIS_9 = [
   },
   {
     name: "Le Musée de la Vie Romantique (Hôtel Scheffer-Renan – Cour et Jardin)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au pied de la butte Montmartre, engagez-vous dans l'allée pavée bordée d'arbres du 16 rue Chaptal pour découvrir un havre de paix hors du temps : l'ancienne demeure du peintre Ary Scheffer, qui abrite aujourd'hui le Musée de la Vie Romantique !
       Construit en 1830 sous la Restauration, ce pavillon de campagne aux volets vert amande et à la façade recouverte de rosiers grimpants fut le rendez-vous incontournable du tout-Paris artistique et littéraire des années 1830 et 1840.
@@ -1265,6 +1435,8 @@ POINTS_OF_INTEREST_PARIS_9 = [
   },
   {
     name: "L'Église de la Sainte-Trinité (et le Square d'Estienne-d'Orves)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Fermant avec majesté la perspective rectiligne de la rue de la Chaussée-d'Antin depuis l'Opéra Garnier, l'Église de la Sainte-Trinité impose sa silhouette élancée et harmonieuse !
       Édifiée entre 1861 et 1867 par l'architecte Théodore Ballu dans le cadre des grands travaux haussmanniens, elle déploie un style néo-Renaissance inspiré des palais italiens du XVIe siècle.
@@ -1279,6 +1451,8 @@ POINTS_OF_INTEREST_PARIS_9 = [
   },
   {
     name: "La Rue des Martyrs",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Remontez la pente vivante et gourmande de la célèbre rue des Martyrs, artère historique qui relie l'église Notre-Dame-de-Lorette au boulevard de Clichy au pied de Montmartre !
       Doit son nom à saint Denis, premier évêque de Paris, qui aurait emprunté ce chemin escarpé après sa décapitation au IIIe siècle pour porter sa tête jusqu'à Saint-Denis.
@@ -1294,6 +1468,8 @@ POINTS_OF_INTEREST_PARIS_9 = [
   },
   {
     name: "Les Folies Bergère (Façade Art Déco)",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtez-vous au 32 rue Richer devant la façade iconique des Folies Bergère, le plus célèbre music-hall de Paris et temple légendaire du spectacle parisien depuis 1869 !
       C'est sur cette scène mythique que se produisirent les plus grandes vedettes internationales, de Joséphine Baker dans sa célèbre ceinture de bananes à Mistinguett, Charlie Chaplin, Maurice Chevalier et Édith Piaf.
@@ -1308,6 +1484,8 @@ POINTS_OF_INTEREST_PARIS_9 = [
   },
   {
     name: "La Place Saint-Georges (et l'Hôtel Thiers)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au cœur du quartier romantique de la Nouvelle Athènes se niche une placette pleine de charme et de caractère : la ravissante Place Saint-Georges !
       Aménagée en 1824 sous la Restauration, cette place circulaire entourée d'élégants immeubles de style néoclassique et néo-Renaissance abrite en son centre une charmante fontaine ornée du buste du caricaturiste Paul Gavarni.
@@ -1322,6 +1500,8 @@ POINTS_OF_INTEREST_PARIS_9 = [
   },
   {
     name: "Le Grand Rex (Façade Art Déco et Tour lumineuse)",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À la frontière des Grands Boulevards s'élève le plus grand cinéma d'Europe et un monument emblématique de l'architecture Art déco parisienne : le mythique Grand Rex !
       Inauguré en 1932 par le producteur Jacques Haïk sur les plans de l'architecte Auguste Bluysen, ce palais du septième art fut conçu sur le modèle des grands « atmospheric theaters » américains comme le Radio City Music Hall de New York.
@@ -1336,6 +1516,8 @@ POINTS_OF_INTEREST_PARIS_9 = [
   },
   {
     name: "L'Église Notre-Dame-de-Lorette",
+    rating: 4.9,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au bout de la rue Laffitte s'élève l'élégante façade néoclassique de l'Église Notre-Dame-de-Lorette, édifiée entre 1823 et 1836 sous la Restauration et la monarchie de Juillet !
       Conçue par l'architecte Louis-Hippolyte Lebas sur le modèle des anciennes basiliques paléochrétiennes romaines, elle impressionne par son portique monumental à quatre colonnes corinthiennes surmonté d'un fronton triangulaire sculpté.
@@ -1354,6 +1536,8 @@ POINTS_OF_INTEREST_PARIS_9 = [
 POINTS_OF_INTEREST_PARIS_10 = [
   {
     name: "Canal Saint-Martin (et ses passerelles)",
+    rating: 4.5,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue au bord du mythique Canal Saint-Martin, sans doute l'endroit le plus romantique et bohème de l'Est parisien !
       Commandé par Napoléon Ier en 1802 pour approvisionner Paris en eau potable et faciliter le transport de marchandises, ce ruban d'eau long de 4,5 kilomètres relie le bassin de la Villette à la Seine.
@@ -1369,6 +1553,8 @@ POINTS_OF_INTEREST_PARIS_10 = [
   },
   {
     name: "Gare du Nord",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Dressez la tête devant l'imposante façade néoclassique de la Gare du Nord, la plus grande gare d'Europe par son trafic et un véritable chef-d'œuvre d'architecture ferroviaire !
       Inaugurée en 1864 sur les plans de l'architecte Jacques Ignace Hittorff, sa monumentalité évoque un arc de triomphe romain dédié à la révolution industrielle.
@@ -1384,6 +1570,8 @@ POINTS_OF_INTEREST_PARIS_10 = [
   },
   {
     name: "Gare de l'Est",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au bout du boulevard de Strasbourg se dévoile la silhouette majestueuse de la Gare de l'Est, inaugurée en 1849 par Napoléon III et agrandie dans les années 1920 dans une parfaite symétrie.
       Conçue par l'architecte François-Alexandre Duquesney, sa façade principale s'organise autour d'une grande rosace centrale inspirée des cathédrales gothiques, symbole de la modernité industrielle du XIXe siècle.
@@ -1399,6 +1587,8 @@ POINTS_OF_INTEREST_PARIS_10 = [
   },
   {
     name: "Porte Saint-Denis",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À la frontière des Grands Boulevards se dresse l'imposante Porte Saint-Denis, un arc de triomphe monumental érigé en 1672 à la gloire des victoires militaires de Louis XIV !
       Dessinée par l'architecte François Blondel à l'emplacement d'une ancienne porte de l'enceinte médiévale de Charles V, elle culmine à plus de 24 mètres de hauteur.
@@ -1414,6 +1604,8 @@ POINTS_OF_INTEREST_PARIS_10 = [
   },
   {
     name: "Porte Saint-Martin",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À quelques centaines de mètres de sa voisine se tient la Porte Saint-Martin, second arc de triomphe élevé en 1674 en l'honneur des conquêtes de Louis XIV en Franche-Comté et en Allemagne.
       Conçue par Pierre Bullet, élève de François Blondel, elle affiche une allure plus trapue et rustique que la Porte Saint-Denis, avec ses pierres à bossages vermiculés qui lui confèrent une force singulière.
@@ -1428,6 +1620,8 @@ POINTS_OF_INTEREST_PARIS_10 = [
   },
   {
     name: "Passage Brady",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Poussez les grilles du Passage Brady et laissez-vous transporter instantanément à des milliers de kilomètres de Paris, dans le célèbre quartier indo-pakistanais de la capitale !
       Ouvert en 1828 par le négociant Brady, ce passage couvert abrite une magnifique verrière haute et lumineuse soutenue par une fine structure métallique.
@@ -1443,6 +1637,8 @@ POINTS_OF_INTEREST_PARIS_10 = [
   },
   {
     name: "Hôtel du Nord",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtez-vous au 102 quai de Jemmapes devant cette façade légendaire au charme rétro : l'Hôtel du Nord, rendu immortel par la célèbre réplique d'Arletty « Atmosphère ! Atmosphère ! Est-ce que j'ai une gueule d'atmosphère ? » !
       Construit en 1913 pour accueillir les ouvriers et mariniers du canal Saint-Martin, cet établissement a inspiré le roman d'Eugène Dabit puis le film culte de Marcel Carné sorti en 1938.
@@ -1457,6 +1653,8 @@ POINTS_OF_INTEREST_PARIS_10 = [
   },
   {
     name: "Église Saint-Vincent-de-Paul",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Dominant la place Franz-Liszt du haut de son impressionnante rampe d'accès en fer à cheval, l'Église Saint-Vincent-de-Paul impose sa silhouette monumentale inspirée des basiliques antiques !
       Édifiée entre 1824 et 1844 par Jean-Baptiste Lepère et achevée par son gendre Jacques Ignace Hittorff, elle se distingue par son grand portique ionique à douze colonnes surmonté d'un fronton triangulaire sculpté.
@@ -1472,6 +1670,8 @@ POINTS_OF_INTEREST_PARIS_10 = [
   },
   {
     name: "Hôpital Saint-Louis (Cour Henri IV)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À quelques pas du canal Saint-Martin se cache l'un des ensembles architecturaux les plus remarquables et méconnus du XVIIe siècle parisien : la cour historique de l'Hôpital Saint-Louis !
       Fondé en 1607 par le roi Henri IV pour désengorger l'Hôtel-Dieu lors d'une terrible épidémie de peste, cet hôpital fut bâti sur les plans de Claude Vellefaux.
@@ -1487,6 +1687,8 @@ POINTS_OF_INTEREST_PARIS_10 = [
   },
   {
     name: "Marché couvert Saint-Quentin",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Situé à deux pas de la gare de l'Est, le Marché couvert Saint-Quentin est le plus grand marché couvert de Paris et un magnifique témoin de l'architecture métallique du Second Empire !
       Inauguré en 1866 sous le règne de Napoléon III, ce pavillon de style Baltard déploie une élégante structure en fonte, fer forgé, briques et larges verrières qui inondent l'espace de lumière naturelle.
@@ -1505,6 +1707,8 @@ POINTS_OF_INTEREST_PARIS_10 = [
 POINTS_OF_INTEREST_PARIS_11 = [
   {
     name: "Place de la Bastille",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue sur la mythique Place de la Bastille, véritable cœur battant de l'Est parisien et symbole universel de la Révolution française !
       Ici se dressait autrefois la redoutable forteresse médiévale prise d'assaut le 14 juillet 1789, dont le tracé au sol est encore subtilement marqué par des pavés distincts.
@@ -1523,6 +1727,8 @@ POINTS_OF_INTEREST_PARIS_11 = [
   },
   {
     name: "Atelier des Lumières",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Nous voici au 38 rue Saint-Maur, devant l'un des lieux culturels les plus fascinants du quartier, niché dans une ancienne fonderie du XIXe siècle.
       Fondée en 1835 par les frères Plichon, cette fonderie de fer produisait jadis des pièces métalliques pour les chemins de fer et la marine avant de fermer ses portes en 2000.
@@ -1540,6 +1746,8 @@ POINTS_OF_INTEREST_PARIS_11 = [
   },
   {
     name: "Cirque d'Hiver Bouglione",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Admirez ce joyau architectural unique en Europe : le Cirque d'Hiver Bouglione, inauguré en 1852 sous le nom de Cirque Napoléon !
       Conçu par le célèbre architecte Jacques Ignace Hittorff, à qui l'on doit également la Gare du Nord et l'aménagement de la place de la Concorde, cet édifice est un polygone de vingt côtés.
@@ -1557,6 +1765,8 @@ POINTS_OF_INTEREST_PARIS_11 = [
   },
   {
     name: "Place de la République",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À la croisée des 3ème, 10ème et 11ème arrondissements s'étend l'immense Place de la République, l'une des esplanades les plus emblématiques de la capitale.
       Au centre trône la monumentale statue en bronze de Marianne, haute de près de dix mètres, coiffée de son bonnet phrygien et brandissant un rameau d'olivier en signe de paix.
@@ -1573,6 +1783,8 @@ POINTS_OF_INTEREST_PARIS_11 = [
   },
   {
     name: "Église Saint-Ambroise",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       En remontant le large boulevard Voltaire percé sous le Second Empire, impossible de manquer la silhouette élancée de l'Église Saint-Ambroise et ses deux flèches culminant à près de 70 mètres.
       Édifiée entre 1863 et 1868 par l'architecte Théodore Ballu — célèbre pour avoir reconstruit l'Hôtel de Ville de Paris — elle déploie un style éclectique mêlant harmonieusement influences romanes, gothiques et Renaissance.
@@ -1588,6 +1800,8 @@ POINTS_OF_INTEREST_PARIS_11 = [
   },
   {
     name: "Cour Damoye",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À deux pas de l'agitation de la Bastille se cache l'un des secrets les mieux gardés du 11ème arrondissement : la délicieuse Cour Damoye.
       Franchissez sa grille discrète et vous voilà transporté hors du temps, dans une ruelle pavée piétonne bordée de verdure et de plantes grimpantes.
@@ -1604,6 +1818,8 @@ POINTS_OF_INTEREST_PARIS_11 = [
   },
   {
     name: "Passage Lhomme",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Voici un autre trésor caché du quartier de Charonne : le Passage Lhomme, une allée pavée pleine de charme qui relie la rue de Charonne à l'avenue Ledru-Rollin.
       Créé au milieu du XIXe siècle, ce passage incarne à merveille l'âme du faubourg Saint-Antoine, haut lieu historique de l'ameublement et de l'ébénisterie parisienne.
@@ -1619,6 +1835,8 @@ POINTS_OF_INTEREST_PARIS_11 = [
   },
   {
     name: "Bataclan",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtons-nous devant le 50 boulevard Voltaire pour contempler la façade singulière et haute en couleur du Bataclan, l'une des salles de spectacle les plus mythiques de Paris.
       Construit en 1864 par l'architecte Charles Duval, ce café-concert fut baptisé en référence à « Ba-ta-clan », une célèbre opérette chinoise composée par Jacques Offenbach.
@@ -1634,6 +1852,8 @@ POINTS_OF_INTEREST_PARIS_11 = [
   },
   {
     name: "Café Charbon",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue rue Oberkampf, l'artère la plus animée et bohème du 11ème arrondissement, devant l'institution du quartier : le légendaire Café Charbon !
       Fondé à la fin du XIXe siècle, à l'époque où le quartier abritait de nombreux bougnats — ces marchands de charbon et de vin originaires d'Auvergne — cet établissement a su traverser les époques avec panache.
@@ -1649,6 +1869,8 @@ POINTS_OF_INTEREST_PARIS_11 = [
   },
   {
     name: "Cité Industrielle",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Pour clore cette balade, engouffrez-vous dans la Cité Industrielle, une voie privée pittoresque située entre la rue de la Roquette et le boulevard Voltaire.
       Créée vers 1840, cette cité ouvrière et artisanale constitue un témoignage rare et précieux de l'architecture industrielle parisienne du XIXe siècle.
@@ -1668,6 +1890,8 @@ POINTS_OF_INTEREST_PARIS_11 = [
 POINTS_OF_INTEREST_PARIS_12 = [
   {
     name: "Viaduc des Arts",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Longez l'avenue Daumesnil pour admirer cette prouesse d'ingénierie du XIXe siècle reconvertie en temple de l'artisanat d'art !
       Construit en 1859 pour supporter l'ancienne ligne de chemin de fer reliant la place de la Bastille à Vincennes, ce viaduc en briques rouges et pierres de taille aligne soixante-quatre arches majestueuses.
@@ -1684,6 +1908,8 @@ POINTS_OF_INTEREST_PARIS_12 = [
   },
   {
     name: "Coulée verte René-Dumont",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Empruntez l'un des escaliers discrets qui bordent l'avenue Daumesnil pour vous hisser à dix mètres au-dessus du bitume, sur la toute première promenade plantée suspendue au monde !
       Inaugurée en 1993 — bien avant la célèbre High Line de New York qui s'en est directement inspirée — la Coulée verte René-Dumont s'étire sur près de 4,5 kilomètres jusqu'au bois de Vincennes.
@@ -1700,6 +1926,8 @@ POINTS_OF_INTEREST_PARIS_12 = [
   },
   {
     name: "Gare de Lyon (et sa Tour de l'Horloge)",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Impossible de passer dans le 12ème sans lever les yeux vers l'imposante silhouette Belle Époque de la Gare de Lyon et son célèbre beffroi !
       Édifiée à l'occasion de l'Exposition universelle de 1900 par l'architecte Marius Toudoire, sa façade monumentale incarne le triomphe du chemin de fer et la porte d'entrée vers le sud de la France.
@@ -1716,6 +1944,8 @@ POINTS_OF_INTEREST_PARIS_12 = [
   },
   {
     name: "Bercy Village (Cour Saint-Émilion)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue au cœur de l'ancien plus grand marché vinicole du monde, transformé aujourd'hui en une promenade pavée pleine de charme : Bercy Village !
       Au XIXe siècle et jusqu'aux années 1960, les tonneaux de vin arrivaient ici par péniches sur la Seine depuis le Languedoc ou la Bourgogne avant d'être stockés dans ces immenses chais en pierre blanche.
@@ -1732,6 +1962,8 @@ POINTS_OF_INTEREST_PARIS_12 = [
   },
   {
     name: "Cinémathèque française",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À l'extrémité du parc de Bercy surgit un édifice déstructuré aux lignes audacieuses qui semble tout droit sorti d'un rêve : la Cinémathèque française !
       Conçu en 1994 par le célèbre architecte américano-canadien Frank Gehry — à qui l'on doit également le musée Guggenheim de Bilbao et la Fondation Louis Vuitton — ce bâtiment fut initialement pensé pour abriter l'American Center.
@@ -1747,6 +1979,8 @@ POINTS_OF_INTEREST_PARIS_12 = [
   },
   {
     name: "Rue Crémieux",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À deux pas de l'agitation de la gare de Lyon se cache la rue la plus photogénique et colorée de la capitale : la célèbre rue Crémieux !
       Ouverte en 1865 et longue de seulement 144 mètres, cette voie piétonne pavée fut conçue à l'origine pour loger des ouvriers dans de petites maisons mitoyennes de deux étages d'inspiration anglaise.
@@ -1762,6 +1996,8 @@ POINTS_OF_INTEREST_PARIS_12 = [
   },
   {
     name: "Marché d'Aligre (et la Place d'Aligre)",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Plongez dans le ventre populaire et gourmand de l'Est parisien en rejoignant la place d'Aligre et sa halle couverte historique !
       Créé en 1779 sous le règne de Louis XVI à l'emplacement des jardins de l'ancienne abbaye Saint-Antoine-des-Champs, ce marché est l'un des plus anciens et vivants de Paris.
@@ -1778,6 +2014,8 @@ POINTS_OF_INTEREST_PARIS_12 = [
   },
   {
     name: "Palais de la Porte Dorée",
+    rating: 4.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Face au bois de Vincennes se dresse un chef-d'œuvre absolu de l'architecture Art déco des années 1930 : le monumental Palais de la Porte Dorée !
       Édifié par l'architecte Albert Laprade pour l'Exposition coloniale internationale de 1931, ce bâtiment impressionne d'emblée par sa façade longue de 90 mètres, entièrement recouverte d'un gigantesque bas-relief sculpté par Alfred Janniot.
@@ -1793,6 +2031,8 @@ POINTS_OF_INTEREST_PARIS_12 = [
   },
   {
     name: "Château de Vincennes (et la Sainte-Chapelle)",
+    rating: 4.8,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À l'orée du bois de Vincennes s'élève la plus vaste forteresse royale subsistante en France : le majestueux Château de Vincennes !
       Au cœur de cette enceinte fortifiée flanquée de tours médiévales domine son donjon haut de 50 mètres, achevé au XIVe siècle sous le règne de Charles V, ce qui en fait le plus haut donjon médiéval d'Europe.
@@ -1808,6 +2048,8 @@ POINTS_OF_INTEREST_PARIS_12 = [
   },
   {
     name: "Lac Daumesnil (Bois de Vincennes)",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Pour terminer cette découverte du 12ème arrondissement au grand air, rejoignez les rives paisibles du lac Daumesnil, le plus grand des quatre lacs artificiels du bois de Vincennes !
       Aménagé sous le Second Empire par l'ingénieur Jean-Charles Alphand à la demande de Napoléon III, ce plan d'eau de douze hectares est entouré d'arbres centenaires et de pelouses verdoyantes.
@@ -1827,6 +2069,8 @@ POINTS_OF_INTEREST_PARIS_12 = [
 POINTS_OF_INTEREST_PARIS_13 = [
   {
     name: "La Butte-aux-Cailles (Place Paul-Verlaine et Rues pavées)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Grimpez les ruelles pavées de la Butte-aux-Cailles pour découvrir l'un des secrets les mieux gardés de la rive gauche : un véritable village perché en plein cœur de Paris !
       Épargné par les grands travaux haussmanniens grâce aux anciennes carrières de calcaire qui rendaient le sous-sol trop fragile pour supporter de lourds immeubles, ce quartier a conservé ses maisons basses, ses ateliers d'artisans et ses jardins fleuris.
@@ -1841,6 +2085,8 @@ POINTS_OF_INTEREST_PARIS_13 = [
   },
   {
     name: "Bibliothèque nationale de France – Site François-Mitterrand (Esplanade et Tours)",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au bord de la Seine se dresse l'un des ensembles architecturaux les plus monumentaux du Paris contemporain : le site François-Mitterrand de la Bibliothèque nationale de France, inauguré en 1995 !
       Conçu par l'architecte français Dominique Perrault, cet édifice spectaculaire se compose de quatre tours vitrées hautes de soixante-dix-neuf mètres disposées aux angles d'une immense esplanade en bois exotique ipé.
@@ -1855,6 +2101,8 @@ POINTS_OF_INTEREST_PARIS_13 = [
   },
   {
     name: "La Cité Florale",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À deux pas du parc Montsouris se cache un micro-quartier féerique et insoupçonné qui semble tout droit sorti d'un conte de fées : la minuscule et ravissante Cité Florale !
       Construite en 1928 sur d'anciens terrains marécageux traversés jadis par la Bièvre, cette cité résidentielle triangulaire aligne de charmantes maisonnettes de deux étages aux façades pastel entourées de jardinets débordants de fleurs.
@@ -1869,6 +2117,8 @@ POINTS_OF_INTEREST_PARIS_13 = [
   },
   {
     name: "Manufacture nationale des Gobelins (Façade historique et Cour)",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtez-vous au 42 avenue des Gobelins devant l'entrée solennelle de la légendaire Manufacture des Gobelins, berceau de la tapisserie royale française depuis le règne d'Henri IV et de Louis XIV !
       Fondée au XVe siècle par la famille de teinturiers Gobelin au bord de la rivière Bièvre dont les eaux possédaient des vertus tinctoriales exceptionnelles, elle fut transformée en manufacture royale par Colbert en 1662.
@@ -1883,6 +2133,8 @@ POINTS_OF_INTEREST_PARIS_13 = [
   },
   {
     name: "Le Quartier Asiatique (Triangle de Choisy et Avenue d'Ivry)",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Plongez dans l'effervescence dépaysante du plus grand quartier asiatique d'Europe, délimité par les avenues de Choisy, d'Ivry et le boulevard Masséna !
       Né dans les années 1970 avec l'accueil des réfugiés d'Indochine — Vietnamiens, Cambodgiens et Laotiens — puis enrichi par les communautés chinoises, ce quartier vibrant offre un contraste saisissant entre grandes tours modernes des Olympiades et traditions ancestrales.
@@ -1897,6 +2149,8 @@ POINTS_OF_INTEREST_PARIS_13 = [
   },
   {
     name: "Boulevard Vincent-Auriol (Musée Street Art 13 à ciel ouvert)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Suivez le viaduc aérien de la ligne 6 du métro le long du boulevard Vincent-Auriol pour admirer la plus spectaculaire galerie d'art urbain monumentale à ciel ouvert d'Europe : le parcours Street Art 13 !
       Réalisées par les plus grands muralistes internationaux — tels que Shepard Fairey (Obey), Invader, C215, Inti, Seth, D*Face ou Conor Harrington — plus de trente fresques géantes recouvrent les façades aveugles des immeubles sur quarante mètres de hauteur.
@@ -1911,6 +2165,8 @@ POINTS_OF_INTEREST_PARIS_13 = [
   },
   {
     name: "La Passerelle Simone-de-Beauvoir",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Reliant l'esplanade de la Bibliothèque nationale de France au parc de Bercy sur l'autre rive, la Passerelle Simone-de-Beauvoir est l'ouvrage d'art contemporain le plus audacieux franchissant la Seine à Paris !
       Inaugurée en 2006 et conçue par l'architecte autrichien Dietmar Feichtinger, cette passerelle exclusivement réservée aux piétons et aux cyclistes s'élance d'une seule portée de cent quatre-vingt-quatorze mètres sans aucun pilier dans le fleuve.
@@ -1925,6 +2181,8 @@ POINTS_OF_INTEREST_PARIS_13 = [
   },
   {
     name: "Station F (et la Halle Freyssinet)",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Longez le parvis Alan-Turing pour contempler la silhouette monumentale de la Halle Freyssinet, chef-d'œuvre de l'architecture industrielle en béton armé reconverti en plus grand campus de start-up au monde : Station F !
       Construite entre 1927 et 1929 par le célèbre ingénieur Eugène Freyssinet pour servir de gare de messagerie ferroviaire, cette halle longue de trois cent dix mètres impressionne par l'audace de ses trois nefs parallèles aux voûtes ultra-fines en béton précontraint.
@@ -1938,6 +2196,8 @@ POINTS_OF_INTEREST_PARIS_13 = [
   },
   {
     name: "Le Jardin du Moulin de la Pointe (et la Petite Ceinture)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À l'angle de l'avenue d'Italie et du boulevard Kellermann, découvrez un coin de nature sauvage et insolite où le patrimoine ferroviaire parisien reprend vie : le Jardin du Moulin de la Pointe et l'accès à la Petite Ceinture du 13ème !
       Aménagé sur l'emprise de l'ancienne ligne de chemin de fer circulaire qui faisait le tour de Paris au XIXe siècle, ce tronçon réhabilité offre une promenade suspendue et verdoyante librement accessible aux piétons.
@@ -1951,6 +2211,8 @@ POINTS_OF_INTEREST_PARIS_13 = [
   },
   {
     name: "La Place d'Italie (et la Fontaine de la Place d'Italie)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Carrefour névralgique du sud parisien d'où rayonnent six grandes avenues monumentales, la vaste Place d'Italie constitue le cœur historique et géographique du 13ème arrondissement !
       Ancienne barrière d'octroi du mur des Fermiers généraux où passait la route royale menant vers Fontainebleau et l'Italie, cette place circulaire fut profondément remodelée par le baron Haussmann sous le Second Empire.
@@ -1969,6 +2231,8 @@ POINTS_OF_INTEREST_PARIS_13 = [
 POINTS_OF_INTEREST_PARIS_14 = [
   {
     name: "Les Catacombes de Paris (Pavillons d'Octroi de la Place Denfert-Rochereau)",
+    rating: 4.8,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue place Denfert-Rochereau devant l'entrée historique des célèbres Catacombes de Paris, logée dans l'un des deux pavillons d'octroi construits à la fin du XVIIIe siècle par Claude-Nicolas Ledoux !
       Même sans descendre dans l'ossuaire souterrain payant, prenez le temps d'admirer ces deux élégantes rotondes néoclassiques à colonnes doriques qui marquaient jadis la « barrière d'Enfer », porte d'entrée sud de la capitale dans l'enceinte du mur des Fermiers généraux.
@@ -1983,6 +2247,8 @@ POINTS_OF_INTEREST_PARIS_14 = [
   },
   {
     name: "Le Parc Montsouris",
+    rating: 4.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Pénétrez dans le grand écrin de verdure du sud parisien : le magnifique Parc Montsouris, inauguré en 1869 sous le Second Empire par l'ingénieur Jean-Charles Alphand !
       Aménagé dans un style paysager à l'anglaise sur plus de quinze hectares, ce parc vallonné librement accessible déploie de vastes pelouses en pente douce, des massifs fleuris et plus de mille quatre cents arbres centenaires, dont de spectaculaires cèdres du Liban et ginkgos bilobas.
@@ -1997,6 +2263,8 @@ POINTS_OF_INTEREST_PARIS_14 = [
   },
   {
     name: "La Fondation Cartier pour l'art contemporain (Façade de Jean Nouvel)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtez-vous au 261 boulevard Raspail devant l'un des manifestes les plus poétiques et aériens de l'architecture contemporaine parisienne : l'édifice conçu par Jean Nouvel en 1994 pour la Fondation Cartier !
       Même depuis le trottoir sans franchir l'entrée payante, admirez l'incroyable jeu de transparence et de reflets créé par ses immenses parois de verre et d'acier qui semblent dissoudre les limites entre le bâtiment, le jardin et la rue.
@@ -2011,6 +2279,8 @@ POINTS_OF_INTEREST_PARIS_14 = [
   },
   {
     name: "La Rue des Thermopyles (et la Cité Bauer)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Glissez-vous dans l'étroite et délicieuse rue des Thermopyles pour découvrir l'un des coins les plus bucoliques, secrets et photogéniques de tout Paris !
       Loin de l'agitation des grandes artères du quartier Plaisance, cette ruelle pavée bordée de petites maisons basses de deux ou trois étages aux volets colorés semble figée dans un village hors du temps.
@@ -2025,6 +2295,8 @@ POINTS_OF_INTEREST_PARIS_14 = [
   },
   {
     name: "Le Cimetière du Montparnasse",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Franchissez les portes du Cimetière du Montparnasse pour déambuler dans un véritable musée de sculptures à ciel ouvert et un panthéon silencieux de la culture intellectuelle et artistique française !
       Inauguré en 1824 sur dix-neuf hectares plantés de plus de mille deux cents arbres, ce lieu paisible et librement accessible abrite les sépultures des plus grandes figures de la littérature, des arts et de la pensée.
@@ -2039,6 +2311,8 @@ POINTS_OF_INTEREST_PARIS_14 = [
   },
   {
     name: "Les Brasseries mythiques du Carrefour Vavin (La Coupole, Le Dôme, La Rotonde)",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Rejoignez le carrefour Vavin, à l'angle des boulevards du Montparnasse et Raspail, cœur battant des Années folles où se réunissaient tous les génies artistiques du XXe siècle !
       Sans même avoir besoin de vous attabler, admirez depuis le trottoir les façades iconiques et les grandes verrières Art déco de La Coupole, du Dôme, de La Rotonde et du Select.
@@ -2053,6 +2327,8 @@ POINTS_OF_INTEREST_PARIS_14 = [
   },
   {
     name: "La Cité Internationale Universitaire de Paris (Parc et Pavillons architecturaux)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Face au parc Montsouris s'étend un campus unique au monde et un véritable musée d'architecture internationale à ciel ouvert : la Cité internationale universitaire de Paris !
       Créée dans les années 1920 dans un idéal pacifiste pour accueillir des étudiants et chercheurs du monde entier, elle rassemble plus de quarante maisons aux styles architecturaux spectaculaires au cœur d'un parc arboré de trente-quatre hectares librement accessible.
@@ -2066,6 +2342,8 @@ POINTS_OF_INTEREST_PARIS_14 = [
   },
   {
     name: "L'Observatoire de Paris (Façade sur l'Avenue de l'Observatoire)",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au bout de la majestueuse perspective de l'avenue de l'Observatoire s'élève le plus ancien observatoire astronomique encore en activité au monde : l'Observatoire de Paris, fondé en 1667 par Louis XIV et Colbert !
       Conçu par l'architecte Claude Perrault — également auteur de la colonnade du Louvre — ce bâtiment monumental en pierre blonde est orienté très précisément selon les quatre points cardinaux, sa façade sud déterminant le célèbre méridien de Paris.
@@ -2080,6 +2358,8 @@ POINTS_OF_INTEREST_PARIS_14 = [
   },
   {
     name: "La Rue Daguerre",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À deux pas de la place Denfert-Rochereau, engagez-vous dans la charmante et animée rue Daguerre, l'une des rues commerçantes piétonnes les plus chaleureuses de la rive gauche !
       Baptisée en hommage à Louis Daguerre, inventeur du daguerréotype et pionnier de la photographie qui vécut dans le quartier, cette artère pavée conserve l'âme authentique d'un village parisien populaire et créatif.
@@ -2094,6 +2374,8 @@ POINTS_OF_INTEREST_PARIS_14 = [
   },
   {
     name: "La Villa Seurat (Maisons-Ateliers d'Artistes)",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au bout d'une impasse discrète donnant sur la rue de la Tombe-Issoire se cache un joyau architectural méconnu des Années folles : la fascinante Villa Seurat !
       Lotie dans les années 1920 par les frères Perret et l'architecte André Lurçat, cette petite rue pavée bordée de verdure rassemble une série de maisons-ateliers d'avant-garde conçues pour des peintres et sculpteurs.
@@ -2112,6 +2394,8 @@ POINTS_OF_INTEREST_PARIS_14 = [
 POINTS_OF_INTEREST_PARIS_15 = [
   {
     name: "La Tour Montparnasse (et le Parvis de la Gare Montparnasse)",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Dressée telle une aiguille sombre de verre et d'acier au-dessus des toits de la rive gauche, la Tour Montparnasse domine l'horizon parisien du haut de ses 210 mètres depuis 1973 !
       Seul gratte-ciel bâti au cœur même de Paris intra-muros, cet édifice de cinquante-neuf étages déclencha à son achèvement une vive polémique qui conduisit à l'interdiction des tours de grande hauteur dans le centre de la capitale.
@@ -2126,6 +2410,8 @@ POINTS_OF_INTEREST_PARIS_15 = [
   },
   {
     name: "Le Parc André-Citroën (et les Grandes Serres)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au bord de la Seine, sur l'emplacement des anciennes usines automobiles Citroën qui fonctionnèrent ici jusqu'en 1974, s'étend l'un des parcs contemporains les plus originaux et audacieux de Paris : le Parc André-Citroën !
       Inauguré en 1992 et librement accessible, ce vaste espace vert de quatorze hectares déploie une immense pelouse centrale descendant en pente douce vers le fleuve, encadrée par deux monumentales serres en verre et acier abritant des plantes méditerranéennes et australiennes.
@@ -2140,6 +2426,8 @@ POINTS_OF_INTEREST_PARIS_15 = [
   },
   {
     name: "L'Île aux Cygnes (et la Statue de la Liberté)",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Empruntez les escaliers du pont de Bir-Hakeim ou du pont de Grenelle pour descendre sur l'étroite et romantique Île aux Cygnes, une digue artificielle longue de près de neuf cents mètres posée au milieu de la Seine !
       Aménagée en 1827 pour protéger le port de Grenelle et plantée d'une superbe allée de plus de trois cents arbres bordée de bancs anciens, cette promenade piétonne librement accessible donne l'impression de naviguer sur un grand navire au cœur du fleuve.
@@ -2153,6 +2441,8 @@ POINTS_OF_INTEREST_PARIS_15 = [
   },
   {
     name: "Le Pont de Bir-Hakeim",
+    rating: 4.5,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Traversez l'un des ponts les plus photogéniques et cinématographiques de Paris : le spectaculaire Pont de Bir-Hakeim, inauguré en 1905 !
       Conçu sur deux niveaux superposés, ce viaduc métallique de style Art nouveau supporte à l'étage supérieur la ligne 6 du métro aérien portée par une colonnade en fonte élégante, tandis que le niveau inférieur accueille piétons, cyclistes et voitures.
@@ -2166,6 +2456,8 @@ POINTS_OF_INTEREST_PARIS_15 = [
   },
   {
     name: "La Ruche (Cité d'Artistes – Passage de Dantzig)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au fond du paisible passage de Dantzig se cache l'un des lieux les plus légendaires de l'histoire de l'art moderne : la célèbre cité d'artistes de La Ruche !
       Fondée en 1902 par le sculpteur Alfred Boucher pour offrir des ateliers à prix modique aux jeunes artistes désargentés, cette rotonde octogonale insolite a été bâtie à partir des matériaux récupérés de l'ancien pavillon des vins de Bordeaux conçu par Gustave Eiffel pour l'Exposition universelle de 1900.
@@ -2179,6 +2471,8 @@ POINTS_OF_INTEREST_PARIS_15 = [
   },
   {
     name: "Le Musée Bourdelle (Cour d'Honneur et Jardin de Sculptures gratuits)",
+    rating: 4.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À deux pas de la gare Montparnasse, franchissez l'entrée discrète du 18 rue Antoine-Bourdelle pour découvrir un havre artistique hors du temps : l'ancien atelier du sculpteur Antoine Bourdelle !
       C'est ici que vécut et travailla de 1885 jusqu'à sa mort en 1929 ce maître de la sculpture monumentale, élève et praticien d'Auguste Rodin.
@@ -2193,6 +2487,8 @@ POINTS_OF_INTEREST_PARIS_15 = [
   },
   {
     name: "Le Parc Georges-Brassens (et la Halle aux Chevaux)",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Aménagé sur l'emplacement des anciens abattoirs de Vaugirard, le charmant Parc Georges-Brassens est un véritable concentré d'histoire populaire et de nature bucolique au sud du 15ème arrondissement !
       Entièrement libre d'accès, ce parc vallonné de près de neuf hectares a su préserver de spectaculaires vestiges architecturaux de son passé industriel : admirez le monumental beffroi en brique et pierre qui dominait jadis le marché aux bestiaux, ainsi que l'élégante halle métallique des anciens abattoirs aux chevaux abritant chaque week-end un célèbre marché du livre ancien et d'occasion.
@@ -2206,6 +2502,8 @@ POINTS_OF_INTEREST_PARIS_15 = [
   },
   {
     name: "Le Jardin Atlantique",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Empruntez les escaliers ou ascenseurs situés au-dessus de la gare Montparnasse pour découvrir une curiosité urbaine spectaculaire : le Jardin Atlantique, un parc de plus de trois hectares entièrement suspendu à dix-huit mètres au-dessus des voies ferrées !
       Inauguré en 1994 et librement accessible, cette dalle paysagère ingénieuse est soutenue par d'immenses piliers traversant les quais de la gare en contrebas.
@@ -2219,6 +2517,8 @@ POINTS_OF_INTEREST_PARIS_15 = [
   },
   {
     name: "La Rue du Commerce",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Plongez dans l'atmosphère animée, chaleureuse et authentique de la rue du Commerce, l'artère commerçante historique et le véritable cœur villageois du quartier de Grenelle !
       Tracée dans les années 1820 lors du lotissement de la plaine de Grenelle, cette rue a conservé ses immeubles bas du XIXe siècle aux façades colorées, ses volets en bois et ses petites places arborées qui contrastent avec les immeubles modernes voisins.
@@ -2233,6 +2533,8 @@ POINTS_OF_INTEREST_PARIS_15 = [
   },
   {
     name: "L'Institut Pasteur (Façade historique et Statue de Joseph Meister)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtez-vous au 25 rue du Docteur-Roux devant l'entrée solennelle de l'Institut Pasteur, l'un des plus prestigieux centres de recherche biomédicale au monde, inauguré en 1888 grâce à une souscription internationale !
       Même depuis la rue sans franchir l'entrée du musée historique, admirez l'architecture élégante de style Louis XIII du bâtiment originel en briques rouges et pierres blanches de taille, coiffé de hautes toitures d'ardoise à lucarnes.
@@ -2250,6 +2552,8 @@ POINTS_OF_INTEREST_PARIS_15 = [
 POINTS_OF_INTEREST_PARIS_16 = [
   {
     name: "L'Esplanade du Trocadéro (et les Jardins du Trocadéro)",
+    rating: 4.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue sur le parvis des Droits-de-l'Homme au Trocadéro, le balcon panoramique le plus spectaculaire et célèbre de tout Paris face à la Tour Eiffel !
       Encadrée par les deux ailes monumentales courbes du Palais de Chaillot — édifié pour l'Exposition internationale de 1937 dans un style néoclassique monumental des années 1930 — cette vaste esplanade librement accessible offre une vue plongeante inoubliable sur le Champ-de-Mars et la Dame de fer.
@@ -2264,6 +2568,8 @@ POINTS_OF_INTEREST_PARIS_16 = [
   },
   {
     name: "La Fondation Louis Vuitton (Architecture de Frank Gehry)",
+    rating: 4.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À la lisière nord du bois de Boulogne surgit un vaisseau architectural extraordinaire qui semble prêt à lever l'ancre au-dessus des arbres : la Fondation Louis Vuitton, inaugurée en 2014 !
       Conçu par le célèbre architecte américano-canadien Frank Gehry, cet édifice spectaculaire déploie douze immenses voiles de verre translucide soutenues par une charpente complexe en bois et acier, enveloppant un volume central blanc surnommé « l'Iceberg ».
@@ -2277,6 +2583,8 @@ POINTS_OF_INTEREST_PARIS_16 = [
   },
   {
     name: "La Maison de Balzac (Jardin et Vue sur la Tour Eiffel)",
+    rating: 4.9,
+    admin_recommendation: true,
     description: <<~DESC.strip,
       Au 47 rue Raynouard, sur les coteaux verdoyants de l'ancien village de Passy, se cache la seule demeure parisienne encore existante du grand écrivain Honoré de Balzac !
       C'est dans ce pavillon discret accroché à flanc de colline que l'auteur de « La Comédie humaine » vécut sous un faux nom entre 1840 et 1847 afin d'échapper à ses créanciers — la maison possédant deux issues permettant de s'esquiver discrètement.
@@ -2291,6 +2599,8 @@ POINTS_OF_INTEREST_PARIS_16 = [
   },
   {
     name: "Le Castel Béranger (Chef-d'œuvre Art Nouveau d'Hector Guimard)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtez-vous au 14 rue Jean-de-La-Fontaine devant l'acte de naissance officiel de l'Art nouveau à Paris : le célèbre Castel Béranger, achevé en 1898 par l'architecte Hector Guimard !
       Lauréat du tout premier concours de façades de la Ville de Paris, cet immeuble d'habitation audacieux rompt radicalement avec la rigueur géométrique haussmannienne en mariant pierre de taille, meulière rustique, briques vernissées turquoise et ferronneries sinueuses inspirées du monde végétal.
@@ -2304,6 +2614,8 @@ POINTS_OF_INTEREST_PARIS_16 = [
   },
   {
     name: "Le Palais de Tokyo et le Musée d'Art Moderne (Esplanade et Colonnes)",
+    rating: 4.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Entre l'avenue du Président-Wilson et la Seine s'étend un monumental ensemble architectural érigé pour l'Exposition internationale de 1937 : le Palais de Tokyo !
       Composé de deux ailes symétriques reliées par un majestueux portique à colonnade ouvert sur un vaste miroir d'eau en escalier descendant vers le fleuve, ce palais de marbre blanc incarne le style monumental des années 1930.
@@ -2318,6 +2630,8 @@ POINTS_OF_INTEREST_PARIS_16 = [
   },
   {
     name: "Le Bois de Boulogne (Lac Inférieur et Chalet des Îles)",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Poumon vert de l'ouest parisien s'étendant sur plus de huit cent quarante hectares — soit deux fois et demie la superficie de Central Park à New York — le Bois de Boulogne offre un véritable coin de campagne à quelques minutes de l'Arc de Triomphe !
       Ancien territoire de chasse royale réaménagé en grand parc paysager sous Napoléon III par le baron Haussmann et l'ingénieur Alphand, il est entièrement libre d'accès.
@@ -2331,6 +2645,8 @@ POINTS_OF_INTEREST_PARIS_16 = [
   },
   {
     name: "La Maison La Roche (Architecture Moderniste de Le Corbusier)",
+    rating: 4.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au fond de la paisible impasse du square du Docteur-Blanche se dresse l'un des manifestes fondateurs de l'architecture moderne du XXe siècle : la célèbre Maison La Roche, conçue entre 1923 et 1925 par Le Corbusier et Pierre Jeanneret !
       Bâtie pour le banquier et collectionneur d'art suisse Raoul La Roche, cette villa cubiste épurée applique avec brio les fameux « cinq points de l'architecture moderne » théorisés par Le Corbusier : pilotis libérant le sol, toit-terrasse, plan libre, façade libre et longues fenêtres en bandeau.
@@ -2344,6 +2660,8 @@ POINTS_OF_INTEREST_PARIS_16 = [
   },
   {
     name: "Le Jardin des Serres d'Auteuil",
+    rating: 4.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À la porte d'Auteuil se cache un joyau botanique et architectural de la Belle Époque : le magnifique Jardin des Serres d'Auteuil, créé en 1898 par l'architecte Jean-Camille Formigé !
       Entièrement libre d'accès, ce jardin botanique enchanteur rassemble autour d'un parterre à la française cinq spectaculaires serres en fer forgé et verre peintes dans un élégant bleu-vert turquoise.
@@ -2358,6 +2676,8 @@ POINTS_OF_INTEREST_PARIS_16 = [
   },
   {
     name: "La Maison de la Radio et de la Musique",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Sur les quais de Seine, entre Passy et Auteuil, s'impose la silhouette circulaire monumentale de la Maison de la Radio et de la Musique, inaugurée en 1963 par le général de Gaulle !
       Conçue par l'architecte Henry Bernard, cette immense couronne d'aluminium et de verre longue de cinq cents mètres de circonférence est dominée en son centre par une tour élancée haute de soixante-huit mètres abritant les archives sonores.
@@ -2372,6 +2692,8 @@ POINTS_OF_INTEREST_PARIS_16 = [
   },
   {
     name: "Le Cimetière de Passy",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Juste derrière l'esplanade du Trocadéro se cache un petit cimetière discret, arboré et chargé d'histoire : le paisible Cimetière de Passy !
       Créé en 1820 sur les hauteurs de la colline de Chaillot, ce lieu librement accessible abrite les sépultures de nombreuses figures majeures des arts, de la littérature, de la musique et de l'aviation française.
@@ -2389,6 +2711,8 @@ POINTS_OF_INTEREST_PARIS_16 = [
 POINTS_OF_INTEREST_PARIS_17 = [
   {
     name: "Le Square des Batignolles",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au cœur de l'ancien village des Batignolles s'étend un charmant jardin à l'anglaise créé sous Napoléon III à la demande du baron Haussmann : le ravissant Square des Batignolles !
       Entièrement libre d'accès, cet écrin de verdure vallonné de plus d'un hectare et demi a été aménagé par l'ingénieur Jean-Charles Alphand comme un véritable petit parc Montsouris miniature.
@@ -2402,6 +2726,8 @@ POINTS_OF_INTEREST_PARIS_17 = [
   },
   {
     name: "Le Parc Clichy-Batignolles – Martin-Luther-King",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Aménagé sur d'anciennes friches ferroviaires de la gare Saint-Lazare, le Parc Martin-Luther-King incarne le nouveau visage écologique et contemporain du 17ème arrondissement !
       Inauguré à partir de 2007 et librement accessible, ce vaste parc paysager de dix hectares déploie une architecture végétale audacieuse articulée autour des thèmes des saisons, du sport et de l'eau.
@@ -2416,6 +2742,8 @@ POINTS_OF_INTEREST_PARIS_17 = [
   },
   {
     name: "La Rue Lévis (Rue Commerçante Piétonne)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À deux pas du parc Monceau et du boulevard de Courcelles s'étire l'une des rues commerçantes piétonnes les plus vivantes, gourmandes et authentiques de la rive droite : la célèbre rue Lévis !
       Ancien chemin rural reliant jadis Paris au village des Batignolles, cette artère pavée conserve toute l'âme d'un marché de quartier traditionnel animé du matin au soir.
@@ -2430,6 +2758,8 @@ POINTS_OF_INTEREST_PARIS_17 = [
   },
   {
     name: "L'Hôtel Gaillard (Cité de l'Économie – Façade Néo-Renaissance)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Sur la place du Général-Catroux surgit un étonnant château de la Renaissance ligérienne en plein cœur de la Plaine-Monceau : le spectaculaire Hôtel Gaillard, construit entre 1878 et 1882 pour le banquier Émile Gaillard !
       Inspiré directement des châteaux de Blois et de Gien, cet hôtel particulier fastueux conçu par l'architecte Jules Février marie la brique rouge chaleureuse et la pierre blanche sculptée dans un foisonnement de tourelles d'angle, de lucarnes ouvragées et de hautes cheminées décorées.
@@ -2443,6 +2773,8 @@ POINTS_OF_INTEREST_PARIS_17 = [
   },
   {
     name: "La Cité des Fleurs",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Entre l'avenue de Clichy et la rue de la Jonquière se cache une allée privée verdoyante et paisible qui ressemble à une petite rue de province figée au XIXe siècle : la charmante Cité des Fleurs !
       Créée en 1847 sous la monarchie de Juillet, cette voie piétonne rectiligne longue de plus de trois cents mètres est bordée de jolies maisons basses et de petits hôtels particuliers entourés de jardinets fleuris et d'arbres centenaires.
@@ -2457,6 +2789,8 @@ POINTS_OF_INTEREST_PARIS_17 = [
   },
   {
     name: "Le Musée National Jean-Jacques Henner (Hôtel Dubufe)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtez-vous au 43 avenue de Villiers devant l'élégante façade en briques rouges et pierre de taille de l'ancien hôtel particulier du peintre Guillaume Dubufe, qui abrite aujourd'hui le Musée national Jean-Jacques Henner !
       Construit en 1878 au cœur de la Plaine-Monceau — alors quartier privilégié des peintres académiques et des fortunes du Second Empire — cet édifice illustre à merveille l'architecture des maisons-ateliers d'artistes fortunés de la fin du XIXe siècle.
@@ -2470,6 +2804,8 @@ POINTS_OF_INTEREST_PARIS_17 = [
   },
   {
     name: "Le Palais des Congrès de Paris (Porte Maillot)",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À la porte Maillot, entre l'Arc de Triomphe et le quartier d'affaires de La Défense, s'impose la silhouette monumentale et moderniste du Palais des Congrès de Paris, inauguré en 1974 !
       Conçu par l'architecte Guillaume Gillet, cet imposant complexe architectural se distingue par sa spectaculaire façade inclinée habillée de plaques de verre et d'aluminium argenté qui reflètent les lumières de l'Axe historique parisien.
@@ -2483,6 +2819,8 @@ POINTS_OF_INTEREST_PARIS_17 = [
   },
   {
     name: "La Place des Ternes (et l'Avenue des Ternes)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Carrefour élégant et animé du sud-ouest du 17ème arrondissement, la Place des Ternes constitue le cœur historique de l'ancien hameau des Ternes, rattaché à Paris en 1860 !
       Aménagée au début du Second Empire sur l'emplacement d'une ancienne barrière d'octroi du mur des Fermiers généraux, cette place circulaire est bordée de beaux immeubles haussmanniens en pierre de taille aux balcons filants en fer forgé et aux grandes brasseries parisiennes historiques.
@@ -2496,6 +2834,8 @@ POINTS_OF_INTEREST_PARIS_17 = [
   },
   {
     name: "La Promenade Pereire",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Suivez le tracé rectiligne du boulevard Pereire pour découvrir une promenade linéaire verdoyante et insoupçonnée : la paisible Promenade Pereire, aménagée au-dessus de l'ancienne ligne de chemin de fer d'Auteuil !
       Entièrement libre d'accès aux piétons, cette coulée verte longue de plus d'un kilomètre entre la porte Maillot et la place du Maréchal-Juin offre un véritable jardin linéaire bordé de rosiers grimpants, de glycines, d'arbustes parfumés et de pergolas métalliques.
@@ -2509,6 +2849,8 @@ POINTS_OF_INTEREST_PARIS_17 = [
   },
   {
     name: "Le Tribunal de Paris (Tour de Renzo Piano – Porte de Clichy)",
+    rating: 3.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au nord du 17ème arrondissement, face au parc Martin-Luther-King, surgit l'un des gratte-ciel contemporains les plus élancés et lumineux de la capitale : le Tribunal de Paris, inauguré en 2018 !
       Conçu par le célèbre architecte italien Renzo Piano — co-créateur du Centre Pompidou — cet édifice spectaculaire culmine à 160 mètres de hauteur et se compose de trois volumes vitrés empilés en retrait les uns par rapport aux autres.
@@ -2526,6 +2868,8 @@ POINTS_OF_INTEREST_PARIS_17 = [
 POINTS_OF_INTEREST_PARIS_18 = [
   {
     name: "La Basilique du Sacré-Cœur de Montmartre (et le Parvis)",
+    rating: 4.8,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au sommet de la butte Montmartre, à cent trente mètres d'altitude, s'élève l'éblouissante silhouette blanche de la Basilique du Sacré-Cœur, monument emblématique visible depuis tout Paris !
       Édifiée entre 1875 et 1914 sur les plans de l'architecte Paul Abadie dans un style romano-byzantin inspiré de Sainte-Sophie de Constantinople et de Saint-Marc de Venise, elle est bâtie en pierre de Château-Landon qui blanchit et durcit au contact de la pluie.
@@ -2540,6 +2884,8 @@ POINTS_OF_INTEREST_PARIS_18 = [
   },
   {
     name: "La Place du Tertre",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À quelques pas du Sacré-Cœur bat le cœur pittoresque et artistique de l'ancien village de Montmartre : la mythique Place du Tertre !
       Ancienne place centrale de l'abbaye royale de Montmartre où fut installée la toute première mairie de la commune en 1790, cette place pavée bordée de petites maisons basses du XVIIIe siècle et d'arbres centenaires conserve tout le charme d'un bourg de province perché sur sa colline.
@@ -2553,6 +2899,8 @@ POINTS_OF_INTEREST_PARIS_18 = [
   },
   {
     name: "Le Clos Montmartre (Les Vignes de Montmartre) et le Lapin Agile",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Descendez la rue des Saules sur le versant nord de la butte pour découvrir l'un des coins les plus bucoliques et insolites de Paris : le Clos Montmartre, dernier grand vignoble historique de la capitale !
       Planté en 1933 sur un coteau escarpé afin d'empêcher un projet immobilier et de sauvegarder le caractère champêtre de la butte, ce vignoble d'environ mille sept cents ceps produit chaque année plusieurs centaines de bouteilles vendues au profit des œuvres sociales du quartier.
@@ -2566,6 +2914,8 @@ POINTS_OF_INTEREST_PARIS_18 = [
   },
   {
     name: "Le Moulin de la Galette (et le Moulin Radet)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au croisement de la rue Lepic et de la rue Tholozé surgissent les ailes de bois emblématiques des deux derniers moulins à vent historiques de Montmartre : le Moulin Radet et le Moulin Blute-fin, réunis sous le nom célèbre de Moulin de la Galette !
       Témoins précieux de l'époque où plus d'une douzaine de moulins couronnaient la butte pour moudre le grain et presser le raisin, ces moulins du XVIIe siècle furent transformés au XIXe siècle en guinguette champêtre très populaire.
@@ -2579,6 +2929,8 @@ POINTS_OF_INTEREST_PARIS_18 = [
   },
   {
     name: "Le Mur des Je t'aime (Square Jehan-Rictus – Place des Abbesses)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Sur la charmante place des Abbesses, poussez la grille du paisible square Jehan-Rictus pour contempler l'une des œuvres d'art contemporain les plus romantiques et visitées de Paris : le Mur des Je t'aime !
       Créée en 2000 par les artistes Frédéric Baron et Claire Kito, cette fresque murale monumentale de quarante mètres carrés se compose de six cent douze carreaux de lave émaillée d'un bleu profond.
@@ -2592,6 +2944,8 @@ POINTS_OF_INTEREST_PARIS_18 = [
   },
   {
     name: "Le Moulin Rouge (Façade et Ailes rouges – Boulevard de Clichy)",
+    rating: 4.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au pied de la butte Montmartre, sur la place Blanche, brillent les célèbres ailes illuminées du cabaret le plus mythique de la planète : le légendaire Moulin Rouge, fondé en 1889 !
       Temples incontesté du French Cancan, de la fête parisienne et des nuits de la Belle Époque, cet établissement fut immortalisé par les affiches révolutionnaires d'Henri de Toulouse-Lautrec et vit se produire des légendes telles que La Goulue, Jane Avril, Mistinguett, Édith Piaf ou Frank Sinatra.
@@ -2604,6 +2958,8 @@ POINTS_OF_INTEREST_PARIS_18 = [
   },
   {
     name: "Le Cimetière de Montmartre",
+    rating: 4.2,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       En contrebas de la rue Caulaincourt s'étend un lieu de promenade romantique, ombragé et chargé d'histoire artistique : le célèbre Cimetière de Montmartre, ouvert en 1825 dans d'anciennes carrières de gypse !
       Entièrement libre d'accès, ce cimetière vallonné planté de près de huit cents arbres centenaires — érables, marronniers et tilleuls — est enjambé de manière spectaculaire par le pont métallique de la rue Caulaincourt.
@@ -2617,6 +2973,8 @@ POINTS_OF_INTEREST_PARIS_18 = [
   },
   {
     name: "Le Bateau-Lavoir (Place Émile-Goudeau)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Faites halte sur la charmante et ombragée place Émile-Goudeau devant la façade modeste en bois peint du célèbre Bateau-Lavoir, berceau mondial de l'art moderne du XXe siècle !
       C'est dans cette ancienne fabrique de pianos reconvertie en ateliers d'artistes vétustes et sans confort que s'installa Pablo Picasso en 1904, suivi par Kees van Dongen, Juan Gris, Amedeo Modigliani, Max Jacob et Guillaume Apollinaire.
@@ -2630,6 +2988,8 @@ POINTS_OF_INTEREST_PARIS_18 = [
   },
   {
     name: "La Villa Léandre",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À deux pas de l'avenue Junot se cache l'une des impasses les plus insolites et ravissantes de la butte Montmartre : la pittoresque Villa Léandre, qui transporte instantanément les promeneurs dans un quartier résidentiel londonien !
       Aménagée dans les années 1920 sur l'emplacement d'anciens terrains vagues du maquis de Montmartre, cette ruelle pavée en cul-de-sac aligne d'adorables maisonnettes de style anglo-normand en briques rouges et colombages, dotées de bow-windows, de petites tourelles et de jardinets fleuris.
@@ -2643,6 +3003,8 @@ POINTS_OF_INTEREST_PARIS_18 = [
   },
   {
     name: "La Halle Saint-Pierre (et le Marché Saint-Pierre)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au pied de l'escalier du square Louise-Michel s'élève l'élégante architecture de verre et de fonte de la Halle Saint-Pierre, ancien marché couvert construit en 1868 par un élève de Victor Baltard !
       Reconnaissable à ses grandes verrières lumineuses et sa charpente métallique typique du Second Empire, ce bâtiment abrite aujourd'hui un musée dédié à l'art brut, une librairie spécialisée et un café convivial librement accessibles au rez-de-chaussée.
@@ -2660,6 +3022,8 @@ POINTS_OF_INTEREST_PARIS_18 = [
 POINTS_OF_INTEREST_PARIS_19 = [
   {
     name: "Le Parc des Buttes-Chaumont (et le Temple de la Sibylle)",
+    rating: 4.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Bienvenue dans le jardin le plus spectaculaire, escarpé et romantique de tout Paris : le légendaire Parc des Buttes-Chaumont, inauguré en 1867 sous le Second Empire !
       Aménagé par l'ingénieur Jean-Charles Alphand sur d'anciennes carrières de gypse à ciel ouvert réputées sinistres, cet écrin de verdure librement accessible de vingt-cinq hectares déploie un relief vertigineux de falaises calcaires, de grottes stalactites et de cascades bouillonnantes.
@@ -2674,6 +3038,8 @@ POINTS_OF_INTEREST_PARIS_19 = [
   },
   {
     name: "Le Parc de la Villette (Les Folies rouges et la Géode)",
+    rating: 4.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Sur l'emplacement des anciens grands abattoirs de Paris s'étend aujourd'hui le plus vaste parc culturel urbain de la capitale : le spectaculaire Parc de la Villette, conçu dans les années 1980 par l'architecte Bernard Tschumi !
       Entièrement libre d'accès de jour comme de nuit, cette prairie contemporaine de cinquante-cinq hectares traversée par le canal de l'Ourcq est ponctuée d'une grille géométrique de vingt-six « Folies », d'étonnants pavillons déconstructivistes en acier laqué rouge vif qui rythment la promenade.
@@ -2687,6 +3053,8 @@ POINTS_OF_INTEREST_PARIS_19 = [
   },
   {
     name: "La Philharmonie de Paris (Architecture de Jean Nouvel)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À l'extrémité sud-est du parc de la Villette surgit une colline métallique scintillante qui semble onduler au-dessus de la périphérie parisienne : la monumentale Philharmonie de Paris, inaugurée en 2015 !
       Conçu par l'architecte Jean Nouvel, cet édifice spectaculaire déploie une enveloppe extérieure composée de centaines de milliers d'oiseaux stylisés en fonte d'aluminium aux nuances mates et brillantes, évoquant un envol d'oiseaux inspiré des célèbres pavages d'Escher.
@@ -2700,6 +3068,8 @@ POINTS_OF_INTEREST_PARIS_19 = [
   },
   {
     name: "La Quartier de la Mouzaïa (Les Villas fleuries de la Butte Bergeyre et de Belleville)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À deux pas du parc des Buttes-Chaumont se cache un labyrinthe enchanteur de ruelles piétonnes pavées bordées de petites maisons ouvrières fleuries : le charmant quartier de la Mouzaïa !
       Construit à la fin du XIXe siècle sur d'anciennes carrières de gypse dont la fragilité interdisait la construction de grands immeubles haussmanniens, ce secteur a vu éclore une dizaine d'allées étroites portant des noms poétiques comme la villa des Lilas, la villa des Chrysanthèmes ou la villa d'Alsace.
@@ -2713,6 +3083,8 @@ POINTS_OF_INTEREST_PARIS_19 = [
   },
   {
     name: "Le Bassin de la Villette (et le Pont Levant de la Rue de Crimée)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Reliant le canal Saint-Martin au canal de l'Ourcq, le Bassin de la Villette constitue le plus vaste plan d'eau artificiel de Paris, creusé sous Napoléon Ier en 1808 pour alimenter la capitale en eau potable !
       Bordé par les larges quais de la Seine et de la Loire librement accessibles aux piétons et cyclistes, ce plan d'eau vivant est devenu l'un des lieux de promenade les plus conviviaux de l'est parisien.
@@ -2726,6 +3098,8 @@ POINTS_OF_INTEREST_PARIS_19 = [
   },
   {
     name: "La Rotonde de la Villette (Place de la Bataille-de-Stalingrad)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À la pointe sud du bassin de la Villette s'élève un monument néoclassique grandiose qui servait jadis de porte d'entrée fiscale à la capitale : la majestueuse Rotonde de la Villette !
       Édifiée entre 1784 et 1788 par l'architecte visionnaire Claude-Nicolas Ledoux dans le cadre de l'enceinte du mur des Fermiers généraux, cette ancienne « barrière Saint-Martin » impressionne par la puissance géométrique de son volume.
@@ -2739,6 +3113,8 @@ POINTS_OF_INTEREST_PARIS_19 = [
   },
   {
     name: "La Grande Halle de la Villette",
+    rating: 3.6,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au centre de la place de la Fontaine-aux-Lions se déploie l'architecture monumentale en fonte, fer forgé et verre de la Grande Halle de la Villette, vestige spectaculaire du patrimoine industriel parisien du XIXe siècle !
       Construite en 1867 sur les plans de Jules de Mérindol — élève de Victor Baltard — pour abriter la halle aux bœufs des anciens abattoirs de la Villette, cette immense nef métallique longue de deux cent quarante-cinq mètres et large de quatre-vingt-cinq mètres est classée monument historique.
@@ -2751,6 +3127,8 @@ POINTS_OF_INTEREST_PARIS_19 = [
   },
   {
     name: "La Butte Bergeyre (et son Vignoble confidentiel)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Grimpez les escaliers discrets depuis l'avenue Simon-Bolivar ou la rue Manin pour découvrir un micro-quartier perché totalement méconnu des touristes : la paisible Butte Bergeyre !
       Surplombant le parc des Buttes-Chaumont à plus de cent mètres d'altitude, cette petite colline isolée abrite quelques ruelles pavées silencieuses bordées de maisons individuelles, d'ateliers d'artistes Art déco et de jardins partagés luxuriants.
@@ -2764,6 +3142,8 @@ POINTS_OF_INTEREST_PARIS_19 = [
   },
   {
     name: "Le Centquatre-Paris (104 Rue d'Aubervilliers)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Poussez les grandes portes du 104 rue d'Aubervilliers pour pénétrer dans un lieu culturel unique à Paris : le Centquatre-Paris, installé dans l'ancien service municipal des pompes funèbres de la Ville de Paris !
       Édifié en 1874 dans une architecture industrielle monumentale de brique, de pierre et de verre articulée autour de deux immenses halles couvertes de verrières zénithales, ce complexe de près de quarante mille mètres carrés a été métamorphosé en fabrique artistique ouverte à tous.
@@ -2777,6 +3157,8 @@ POINTS_OF_INTEREST_PARIS_19 = [
   },
   {
     name: "L'Église Saint-Serge-de-Radonège (Église orthodoxe en bois – Rue de Crimée)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au bout d'une petite allée verdoyante donnant sur le 93 rue de Crimée se cache l'un des trésors architecturaux les plus insolites et dépaysants de Paris : l'église orthodoxe russe Saint-Serge-de-Radonège !
       Nichée à flanc de colline au milieu des arbres de la butte Bergeyre, cette ancienne église luthérienne allemande du XIXe siècle fut rachetée en 1924 par la communauté russe exilée après la révolution de 1917 et transformée en institut de théologie orthodoxe.
@@ -2794,6 +3176,8 @@ POINTS_OF_INTEREST_PARIS_19 = [
 POINTS_OF_INTEREST_PARIS_20 = [
   {
     name: "Le Cimetière du Père-Lachaise",
+    rating: 4.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Franchissez l'entrée monumentale du boulevard de Ménilmontant pour découvrir le plus célèbre et le plus vaste cimetière de Paris intra-muros : le légendaire Cimetière du Père-Lachaise, inauguré en 1804 sous Napoléon Ier !
       Aménagé par l'architecte Alexandre-Théodore Brongniart comme un immense jardin paysager à l'anglaise s'étendant sur quarante-quatre hectares vallonnés et plantés de plus de cinq mille arbres centenaires, ce lieu librement accessible abrite près de soixante-dix mille sépultures.
@@ -2807,6 +3191,8 @@ POINTS_OF_INTEREST_PARIS_20 = [
   },
   {
     name: "Le Parc de Belleville (et son Belvédère panoramique)",
+    rating: 4.4,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Grimpez sur les hauteurs de l'ancien village de Belleville pour profiter de l'un des plus beaux panoramas gratuits sur tout Paris : le spectaculaire Belvédère du Parc de Belleville, perché à cent huit mètres d'altitude !
       Aménagé dans les années 1980 sur un coteau escarpé où l'on cultivait jadis la vigne et extrayait le gypse, ce parc verdoyant librement accessible déploie une longue cascade en escalier longue de cent mètres qui dévale la colline au milieu des massifs fleuris et des arbres fruitiers.
@@ -2820,6 +3206,8 @@ POINTS_OF_INTEREST_PARIS_20 = [
   },
   {
     name: "La Campagne à Paris (Rue Irénée-Blanc et Rue Jules-Siegfried)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À deux pas de la porte de Bagnolet, grimpez les escaliers de pierre donnant sur la rue Géo-Chavez pour découvrir un îlot résidentiel féerique et insoupçonné : le micro-quartier surnommé « La Campagne à Paris » !
       Édifié entre 1907 et 1928 par une coopérative ouvrière sur d'anciennes carrières de gypse remblayées, ce lotissement perché aligne près d'une centaine de charmantes maisonnettes de ville en brique, pierre meulière et colombages, toutes dotées de jardinets fleuris devant leur façade.
@@ -2833,6 +3221,8 @@ POINTS_OF_INTEREST_PARIS_20 = [
   },
   {
     name: "La Rue Dénoyez (Galerie Street Art à ciel ouvert)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À l'angle du boulevard de Belleville se cache une petite rue piétonne pavée devenue l'un des hauts lieux historiques du graffiti et de l'art urbain parisien : l'étonnante rue Dénoyez !
       Entièrement libre d'accès, cette ruelle étroite et vivante offre un spectacle visuel permanent où chaque centimètre carré des murs, des volets, des poteaux et des devantures est recouvert de fresques colorées, de pochoirs, de collages et de mosaïques en perpétuelle métamorphose.
@@ -2846,6 +3236,8 @@ POINTS_OF_INTEREST_PARIS_20 = [
   },
   {
     name: "La Place Édith-Piaf (et le Quartier de Ménilmontant)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Au croisement de la rue Belgrand et de la rue de la Py bat le cœur populaire et nostalgique du quartier de Ménilmontant : la chaleureuse Place Édith-Piaf !
       C'est tout près d'ici, au 72 rue de Belleville, que la légendaire « Môme Piaf » vit le jour en décembre 1915, et c'est dans les rues escarpées de ce quartier ouvrier qu'elle fit ses premiers pas de chanteuse des rues.
@@ -2859,6 +3251,8 @@ POINTS_OF_INTEREST_PARIS_20 = [
   },
   {
     name: "La Villa de l'Ermitage (et la Cité Leroy)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Sur les hauteurs de Ménilmontant, engagez-vous dans l'étroite et verdoyante Villa de l'Ermitage pour découvrir un autre visage secret et bucolique du 20ème arrondissement !
       Cette ruelle pavée sinueuse réservée aux piétons conserve le tracé d'anciens sentiers ruraux bordés de petites maisons basses, de jardins foisonnants, d'ateliers d'artistes discrets et de murs couverts de lierre et de rosiers.
@@ -2872,6 +3266,8 @@ POINTS_OF_INTEREST_PARIS_20 = [
   },
   {
     name: "La Petite Ceinture du 20ème (De la Rue de Ménilmontant à la Rue des Couronnes)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Empruntez les accès aménagés depuis la rue de Ménilmontant ou la rue des Couronnes pour marcher sur un tronçon sauvage et enchanteur de l'ancienne ligne de chemin de fer circulaire de Paris : la Petite Ceinture du 20ème !
       Abandonnée au trafic voyageurs depuis 1934 et désormais librement ouverte aux promeneurs, cette voie ferrée en tranchée bordée de hauts murs de pierre envahis par les fougères, les sureaux et les buddleias offre un corridor écologique insolite au cœur de la ville.
@@ -2885,6 +3281,8 @@ POINTS_OF_INTEREST_PARIS_20 = [
   },
   {
     name: "L'Église Saint-Germain-de-Charonne (et son Cimetière paroissial)",
+    rating: 4.3,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Sur les hauteurs de la rue Saint-Blaise s'élève la charmante silhouette campagnarde de l'Église Saint-Germain-de-Charonne, cœur historique de l'ancien village viticole de Charonne rattaché à Paris en 1860 !
       Édifiée entre le XIIe et le XVe siècle autour d'un clocher roman massif coiffé d'une flèche d'ardoise, cette église pittoresque possède une particularité devenue rarissime dans la capitale : c'est l'une des deux seules églises de Paris — avec Saint-Pierre de Montmartre — à avoir conservé son authentique petit cimetière paroissial attenant !
@@ -2898,6 +3296,8 @@ POINTS_OF_INTEREST_PARIS_20 = [
   },
   {
     name: "La Rue Saint-Blaise (Village de Charonne)",
+    rating: 4.1,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Dans le prolongement direct de l'église Saint-Germain-de-Charonne s'étire la pittoresque et paisible rue Saint-Blaise, ancienne grand-rue commerçante du village de Charonne !
       Devenue piétonne et pavée, cette artère pleine de charme aligne d'anciennes maisons basses de deux ou trois étages aux façades colorées, aux volets en bois et aux devantures artisanales qui ont échappé à l'urbanisme haussmannien.
@@ -2911,6 +3311,8 @@ POINTS_OF_INTEREST_PARIS_20 = [
   },
   {
     name: "La Pavillon Carré de Baudouin (Façade Néoclassique – Rue de Ménilmontant)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Arrêtez-vous au 121 rue de Ménilmontant devant la façade élégante d'une ancienne folie aristocratique du XVIIIe siècle : le charmant Pavillon Carré de Baudouin !
       Construite vers 1770 sur les hauteurs alors champêtres de Belleville comme maison de campagne pour un riche bourgeois parisien, cette demeure de plaisance fut dotée d'un superbe portique néoclassique à fronton triangulaire soutenu par quatre colonnes ioniques.
@@ -2924,6 +3326,8 @@ POINTS_OF_INTEREST_PARIS_20 = [
   },
   {
     name: "La Place de la Nation (et le Monument du Triomphe de la République)",
+    rating: 3.7,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       À la frontière sud du 20ème arrondissement s'ouvre l'une des places circulaires les plus vastes et historiques de l'est parisien : l'imposante Place de la Nation, anciennement appelée place du Trône !
       Aménagée au XVIIe siècle pour célébrer l'entrée solennelle de Louis XIV et de son épouse Marie-Thérèse d'Autriche après leur mariage, cette esplanade rayonne aujourd'hui vers douze grandes avenues monumentales.
@@ -2937,6 +3341,8 @@ POINTS_OF_INTEREST_PARIS_20 = [
   },
   {
     name: "L'Église Notre-Dame-de-la-Croix de Ménilmontant",
+    rating: 4.9,
+    admin_recommendation: false,
     description: <<~DESC.strip,
       Dominant la perspective escarpée de la rue de Ménilmontant, l'imposante Église Notre-Dame-de-la-Croix déploie une silhouette monumentale qui rivalise avec les plus grandes cathédrales parisiennes !
       Édifiée entre 1863 et 1880 par l'architecte Louis-Antoine Héret dans un style mêlant inspirations néoromanes et néogothiques, elle s'impose dès l'extérieur par son spectaculaire escalier monumental de cinquante-quatre marches et son clocher-porche élancé culminant à soixante-dix-huit mètres de hauteur.
@@ -2953,6 +3359,8 @@ POINTS_OF_INTEREST_PARIS_20 = [
 SECRETS = [
   {
     name: "Les Dalles de la Guillotine (Ancienne Prison de la Grande Roquette)",
+    rating: 3.6,
+    admin_recommendation: true,
     description: <<~DESC.strip,
       Au croisement de la rue de la Roquette et de la rue Croix-Faubin, juste en face de l'entrée du square de la Roquette, baissez les yeux vers la chaussée pour observer un vestige historique discret et saisissant : les cinq dalles de pierre de la guillotine !
       C'est à cet endroit précis, devant le portail monumental de l'ancienne prison de la Grande Roquette démolie en 1900, que se dressait l'échafaud pour les exécutions capitales publiques entre 1851 et 1899.
