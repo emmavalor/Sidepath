@@ -34,7 +34,12 @@ class PathsController < ApplicationController
     authorize @path
   end
 
-  def navigation
+  def navigate
+    @path = find_path
+
+    @points = @path.points.map do |point|
+      [point.longitude, point.latitude]
+    end
     authorize @path
   end
 
