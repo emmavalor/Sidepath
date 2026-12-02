@@ -123,6 +123,11 @@ export default class extends Controller {
     this.map.fitBounds(bounds, {
       padding: 50
     });
+
+    const instructions = document.getElementById('instructions');
+    const steps = data.legs[0].steps;
+
+    this.displayInstructions(steps);
   }
 
   addMarkers(start, end) {
@@ -138,5 +143,46 @@ export default class extends Controller {
 
     // make an initial directions request on load
     this.getRoute(start, end);
+  }
+
+  displayInstructions(steps) {
+    this.steps = steps;
+    this.currentStep = 0;
+
+    this.showInstruction();
+  }
+
+  showInstruction() {
+    const step = this.steps[this.currentStep];
+
+    const instruction = document.getElementById('current-instruction');
+    const counter = document.getElementById('step-counter');
+
+    instruction.innerHTML = `
+      <h3>${step.maneuver.instruction}</h3>
+      <p>${Math.round(step.distance)} mètres</p>
+      <p>${Math.round(step.duration / 60)} min</p>
+    `;
+
+    counter.textContent = `${this.currentStep + 1} / ${this.steps.length}`;
+
+    document.getElementById('previous-step').disabled = this.currentStep === 0;
+
+    document.getElementById('next-step').disabled =
+      this.currentStep === this.steps.length - 1;
+  }
+
+  nextStep() {
+    if (this.currentStep < this.steps.length - 1) {
+      this.currentStep++;
+      this.showInstruction();
+    }
+  }
+
+  previousStep() {
+    if (this.currentStep > 0) {
+      this.currentStep--;
+      this.showInstruction();
+    }
   }
 }
