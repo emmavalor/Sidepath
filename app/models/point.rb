@@ -1,6 +1,7 @@
 class Point < ApplicationRecord
   has_many :path_points
   has_many :category_points
+  has_many :categories, through: :category_points
   has_many :collection_secrets
 
   validates :name, :description, :latitude, :longitude, :kind, presence: true

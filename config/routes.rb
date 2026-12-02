@@ -4,7 +4,7 @@ Rails.application.routes.draw do
   root to: "paths#new"
 
   resources :paths, only: [:new, :create]
-  resources :points, only: [:index]
+  resources :points
 
   get "up" => "rails/health#show", as: :rails_health_check
   get "design_system", to: "pages#design_system"
