@@ -61,10 +61,17 @@ class PathsController < ApplicationController
   private
 
   def path_params
-    params.require(:path).permit(:start_address, :end_address)
+    params.require(:path).permit(:start_address, :end_address, :start_latitude, :start_longitude, :end_latitude, :end_longitude)
   end
 
   def find_path
     @path = Path.find(params[:id])
   end
+
+
+  #Fonction qui doit lister les Highlights situés entre 2 waypoints.
+  def highlights_pool(starting_point, end_point)
+  end
+
+
 end
