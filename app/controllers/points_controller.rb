@@ -44,7 +44,7 @@ class PointsController < ApplicationController
   private
 
   def point_params
-    params.require(:point).permit(:id)
+    params.require(:point).permit(:id, :name, :description, :longitude, :latitude, :image_url, :address, :kind)
   end
 
   def find_point
