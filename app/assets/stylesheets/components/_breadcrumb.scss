@@ -1,0 +1,11 @@
+.breadcrumb {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $page-padding-top $page-padding-side 0px;
+
+  h1{
+    font-size: $h5-font-size;
+    font-weight: 500;
+  }
+}
