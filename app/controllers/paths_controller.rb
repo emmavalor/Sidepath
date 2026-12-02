@@ -2,6 +2,7 @@ class PathsController < ApplicationController
   before_action :find_path, only: [:show, :edit, :update, :navigation, :user_highlights, :find_highlight, :find_secret, :next_highlight, :destroy]
 
   def show
+    @page_name = "Your path"
     authorize @path
   end
 
@@ -17,8 +18,7 @@ class PathsController < ApplicationController
     authorize @path
 
     if @path.save
-      render json: { redirect_url: path_path(@path) },
-             status: :created
+      redirect_to path_path(@path)
     else
       render json: { errors: @path.errors.full_messages },
              status: :unprocessable_entity
