@@ -19,11 +19,10 @@ class PointsController < ApplicationController
     @point = Point.new(point_params)
     authorize @point
     if @point.save
-        redirect_to point_path(@point)
+      redirect_to point_path(@point)
     else
-        render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
-
   end
 
   def edit
