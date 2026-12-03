@@ -61,7 +61,7 @@ class PathsController < ApplicationController
   private
 
   def path_params
-    params.require(:path).permit(:start_address, :end_address)
+    params.require(:path).permit(:start_address, :end_address, :end_latitude, :end_longitude, :start_latitude, :start_longitude)
   end
 
   def find_path
