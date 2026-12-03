@@ -15,10 +15,16 @@ class PathsController < ApplicationController
   def create
     @path = Path.new(path_params)
     @path.user = current_user
+    opera = Point.find(18)
+    st_martin = Point.find(96)
+    points = [opera, st_martin]
 
     authorize @path
 
     if @path.save
+      points.each do |point|
+        PathPoint.create!(point: point, path: @path)
+      end
       redirect_to path_path(@path)
     else
       render json: { errors: @path.errors.full_messages },
