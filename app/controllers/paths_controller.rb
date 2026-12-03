@@ -9,7 +9,7 @@ class PathsController < ApplicationController
     path_points
     authorize @path
     @itinerary_points = ["10 rue des petites écuries 75010 paris", "Opera Comique, 1 place Boieldieu 75002 Paris"]
-    highlights_pool(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
+    # highlights_pool(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
   end
 
   def new
@@ -21,9 +21,9 @@ class PathsController < ApplicationController
   def create
     @path = Path.new(path_params)
     @path.user = current_user
-    st_martin = Point.find(296)
-    opera = Point.find(222)
-    points = [st_martin, opera]
+    # st_martin = Point.find(96)
+    # opera = Point.find(18)
+    points = highlights_pool(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
 
     authorize @path
 
@@ -99,18 +99,32 @@ class PathsController < ApplicationController
     polygon_url = "https://api.mapbox.com/isochrone/v1/mapbox/walking/#{longitude},#{latitude}.json?contours_minutes=#{time}&access_token=#{ENV['MAPBOX_KEY']}"
     data_serialized = URI.parse(polygon_url).read
     data = JSON.parse(data_serialized)
-    coordinates = data["features"][0]["geometry"]["coordinates"]
-    raise
+    array_darray = data["features"][0]["geometry"]["coordinates"]
+    return array_darray
+
+    # res = Faraday.get(url, contours_minutes: 15, polygons: true, access_token: ENV["MAPBOX_TOKEN"])
+    # geojson = JSON.parse(res.body)["features"].first["geometry"].to_json
   end
 
   #Fonction qui doit lister les Highlights situés entre 2 waypoints.
   def highlights_pool(start_longitude, start_latitude, end_longitude, end_latitude)
     walk_time_in_minutes = walking_time(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
 
-    start_polygon = generate_polygon(start_longitude, start_latitude, walk_time_in_minutes)
-    end_polygon = generate_polygon(end_longitude, end_latitude, walk_time_in_minutes)
+    start_polygon_coordinates = [generate_polygon(start_longitude, start_latitude, walk_time_in_minutes)]
+    end_polygon_coordinates = [generate_polygon(end_longitude, end_latitude, walk_time_in_minutes)]
 
+    geojson_start = {
+      type: "Polygon",
+      coordinates: start_polygon_coordinates
+    }.to_json
 
+    geojson_end = {
+      type: "Polygon",
+      coordinates: end_polygon_coordinates
+    }.to_json
+
+    pool_array = Point.where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_start).where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_end)
+    return pool_array
   end
 
   def path_points
