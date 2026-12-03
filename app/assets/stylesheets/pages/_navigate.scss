@@ -9,6 +9,15 @@
   }
 }
 
+.custom-marker {
+    width: 40px;
+    height: 40px;
+    background-image: url('/images/marker.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
 #instructions {
   position: absolute;
   z-index: 100;
@@ -43,6 +52,7 @@
 .instructions-distance {
   font-weight: bold;
   font-size: $h5-font-size;
+  color: $text;
 }
 
 .instruction-step {
@@ -61,7 +71,7 @@
   margin-top: 6px;
   padding-top: 12px;
   border-top: 1px solid $primary-dark;
-  color: $secondary-dark;
+  color: $primary-dark;
   font-size: 12px;
   font-weight: 300;
 }
