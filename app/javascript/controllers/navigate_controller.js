@@ -3,7 +3,9 @@ import { Controller } from "@hotwired/stimulus"
 // Connects to data-controller="navigate"
 export default class extends Controller {
   static targets = ["map", "pathData", "arrivalTime", "instructions", "next"]
-  static values = { points: Array }
+  static values = { points: Array,
+                    markerImage: String
+                  }
 
   connect() {
     this.token = document.querySelector(
@@ -27,8 +29,6 @@ export default class extends Controller {
 
     // Les points sont au format [longitude, latitude]
     const waypoints = this.pointsValue;
-    console.log(waypoints);
-    
 
     this.initItineraries(start_address, end_address, waypoints);
   }
@@ -174,14 +174,40 @@ export default class extends Controller {
     this.startGPS();
   }
 
+  addUserMarker(coordinates) {
+    if (!this.userMarker) {
+      const element = document.createElement("div");
+
+      const img = document.createElement("img");
+      img.src = this.markerImageValue;
+      img.alt = "Ma position";
+      img.style.width = "60px";
+      img.style.height = "60px";
+      img.style.objectFit = "contain";
+
+      element.appendChild(img);
+
+      this.userMarker = new mapboxgl.Marker({
+        element: element,
+        anchor: "center",
+        rotationAlignment: "map",
+        pitchAlignment: "map"
+      })
+        .setLngLat(coordinates)
+        .addTo(this.map);
+    } else {
+      this.userMarker.setLngLat(coordinates);
+    }
+  }
+
   addMainMarkers(start, end) {
     // Marqueur Départ
-    new mapboxgl.Marker({ color: '#10B981' })
+    new mapboxgl.Marker({ color: '#C5BFFF' })
       .setLngLat(start)
       .addTo(this.map);
 
     // Marqueur Arrivée
-    new mapboxgl.Marker({ color: '#EF4444' })
+    new mapboxgl.Marker({ color: '#491BC9' })
       .setLngLat(end)
       .addTo(this.map);
   }
@@ -354,22 +380,6 @@ export default class extends Controller {
 
   updateActiveInstruction() {
     this.displayInstructions();
-  }
-
-  addUserMarker(coordinates) {
-    if (!this.userMarker) {
-      const element = document.createElement("div");
-      element.className = "user-location-marker";
-
-      this.userMarker = new mapboxgl.Marker({
-        element,
-        rotationAlignment: "map"
-      })
-        .setLngLat(coordinates)
-        .addTo(this.map);
-    } else {
-      this.userMarker.setLngLat(coordinates);
-    }
   }
 
   updateMapView(coordinates, heading) {

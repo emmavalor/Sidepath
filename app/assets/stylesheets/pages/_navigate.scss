@@ -9,6 +9,15 @@
   }
 }
 
+.custom-marker {
+    width: 40px;
+    height: 40px;
+    background-image: url('/images/marker.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
 #instructions {
   position: absolute;
   z-index: 100;
@@ -21,30 +30,36 @@
   margin: 20px;
   top: 0;
   padding: 12px;
-  background-color: $text;
-  color: $bg-light;
+  background-color: $bg-light;
+  color: $primary-dark;
   border-radius: 20px;
 }
 
 .instruction-icon {
   padding: 14px;
-  background-color: $progress-fill;
+  background-color: $secondary;
   align-content: center;
   border-radius: 10px;
+  width: 25%;
+  text-align: center;
 
   i {
-    color: $bg-light;
+    color: $primary-dark;
+    font-size: 30px;
   }
 }
 
 .instructions-distance {
   font-weight: bold;
   font-size: $h5-font-size;
+  color: $text;
 }
 
 .instruction-step {
   display: flex;
   align-items: stretch;
+  font-size: 14px;
+  font-weight: 300;
   gap: 15px;
 }
 
@@ -55,8 +70,8 @@
   gap: 12px;
   margin-top: 6px;
   padding-top: 12px;
-  border-top: 1px solid $grey;
-  color: $secondary;
+  border-top: 1px solid $primary-dark;
+  color: $primary-dark;
   font-size: 12px;
   font-weight: 300;
 }
@@ -64,7 +79,7 @@
 .user-location-marker {
   width: 22px;
   height: 22px;
-  background: #4285F4;
+  background: $text;
   border: 4px solid white;
   border-radius: 50%;
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);

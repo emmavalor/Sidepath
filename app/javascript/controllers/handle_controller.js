@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 // Connects to data-controller="handle"
 export default class extends Controller {
-  static targets = ["navProgress", "progressBar"]
+  static targets = ["navNext", "navFooter", "progressBar"]
   static values = {
     length: String
   }
@@ -12,7 +12,8 @@ export default class extends Controller {
   }
 
   toggle() {
-    this.navProgressTarget.classList.toggle("hidden");
+    this.navNextTarget.classList.toggle("hidden");
+    this.navFooterTarget.classList.toggle("hidden");
   }
 
   updateProgressBar() {
