@@ -19,7 +19,7 @@ class PathPolicy < ApplicationPolicy
     record.user == user || user.admin?
   end
 
-  def navigation?
+  def navigate?
     record.user == user
   end
 

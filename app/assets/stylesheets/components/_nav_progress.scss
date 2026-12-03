@@ -1,9 +1,16 @@
 // Bottom sheet shown during navigation
 .nav-sheet {
+  position: relative;
+  z-index: 100;
   padding: 10px 20px 20px;
   background: $bg-light;
   border-radius: 40px 40px 0 0;
   box-shadow: $shadow-card;
+  transition: all 0.4s ease-in-out;
+
+  &.hidden {
+    margin-bottom: -210px;
+  }
 }
 
 .nav-sheet_handle {
@@ -12,6 +19,11 @@
   margin: 0 auto 20px;
   background: $sheet-handle;
   border-radius: 3px;
+
+  &:hover {
+    background: $primary;
+    cursor: pointer;
+  }
 }
 
 .nav-sheet_summary {
@@ -20,6 +32,10 @@
   justify-content: space-between;
   font-size: 16px;
   line-height: 21px;
+
+  p {
+    margin: 0;
+  }
 }
 
 .nav-sheet_duration {
@@ -31,6 +47,7 @@
 
 .nav-sheet_next {
   margin: 16px 0;
+  cursor: pointer;
 }
 
 .nav-sheet_progress {
@@ -41,9 +58,11 @@
 }
 
 .nav-sheet_progress-bar {
+  width: 0;
   height: 100%;
   background: $progress-fill;
   border-radius: 5px;
+  transition: all 0.5s ease;
 }
 
 .nav-sheet_footer {

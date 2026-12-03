@@ -1,7 +1,7 @@
-<div class="your-path-page">
+<div class="your-path-page" data-controller="map" data-map-points-value="<%= @itinerary_points.to_json %>">
   <%= render "shared/breadcrumb" %>
 
-  <div class="path path-address" data-controller="map" data-map-points-value="<%= @itinerary_points.to_json %>">
+  <div class="path path-address">
     <h4 id="start-address"
         class="address"
         data-address="<%= @path.start_address %>"
@@ -20,14 +20,18 @@
   </div>
 
   <div class="path path-data">
-    <p data-map-target="pathData">45 min - 3,5km</p>
+    <p data-map-target="pathData"></p>
   </div>
 
   <div id="map">
   </div>
 
   <div class="path path-btn">
-    <button class="btn btn-primary">Start journey</button>
+    <%= link_to navigate_path_path(@path),
+        class: "btn btn-primary",
+        title: "Start journey" do %>
+      <p>Start journey</p>
+    <% end %>
     <button class="btn btn-outline">Customise</button>
   </div>
 </div>
