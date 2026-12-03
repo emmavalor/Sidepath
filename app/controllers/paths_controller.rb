@@ -3,12 +3,13 @@ class PathsController < ApplicationController
 
   def show
     @page_name = "Your path"
+    path_points
     authorize @path
-    @itinerary_points = ["10 rue des petites écuries 75010 paris", "Opera Comique, 1 place Boieldieu 75002 Paris"]
   end
 
   def new
     @path = Path.new
+    path_points
     authorize @path
   end
 
@@ -42,10 +43,8 @@ class PathsController < ApplicationController
 
   def navigate
     @path = find_path
+    path_points
 
-    @points = @path.points.map do |point|
-      [point.longitude, point.latitude]
-    end
     authorize @path
   end
 
@@ -77,5 +76,11 @@ class PathsController < ApplicationController
 
   def find_path
     @path = Path.find(params[:id])
+  end
+
+  def path_points
+    @points = @path.points.map do |point|
+      [point.longitude, point.latitude]
+    end
   end
 end
