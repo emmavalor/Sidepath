@@ -1,12 +1,4 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+## FULL SEED
 
 POINTS_OF_INTEREST_PARIS_1 = [
   {
@@ -3376,6 +3368,8 @@ SECRETS = [
 ]
 
 
+## ELEMENT
+
 Point.destroy_all
 
 ALL_POINTS = [
@@ -3403,12 +3397,34 @@ ALL_POINTS = [
 
 ALL_POINTS.each do |arrondissement|
   arrondissement.each do |poi|
-    highlight = Point.new(name: poi[:name], description: poi[:description], address: poi[:address], latitude: poi[:latitude], longitude: poi[:longitude], image_url: poi[:image_url], kind: "highlight")
+    highlight = Point.new(
+      name: poi[:name],
+      description: poi[:description],
+      address: poi[:address],
+      latitude: poi[:latitude],
+      longitude: poi[:longitude],
+      image_url: poi[:image_url],
+      kind: "highlight",
+      rating: poi[:rating],
+      admin_recommendation: poi[:admin_recommendation]
+    )
+
     highlight.save!
   end
 end
 
-SECRETS.each do |poi|
-    secret = Point.new(name: poi[:name], description: poi[:description], address: poi[:address], latitude: poi[:latitude], longitude: poi[:longitude], image_url: poi[:image_url], kind: "secret")
-    secret.save!
-  end
+# SECRETS.each do |poi|
+#   secret = Point.new(
+#     name: poi[:name],
+#     description: poi[:description],
+#     address: poi[:address],
+#     latitude: poi[:latitude],
+#     longitude: poi[:longitude],
+#     image_url: poi[:image_url],
+#     kind: "secret",
+#     rating: poi[:rating],
+#     admin_recommendation: poi[:admin_recommendation]
+#   )
+
+#   secret.save!
+# end
