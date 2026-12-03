@@ -35,20 +35,31 @@
                 placeholder: "ex : 12 Quai de Jemmapes, 75010 Paris" %>
 
     <%# 5. Latitude & Longitude côte à côte %>
-    <div class="row">
-      <div class="col-md-6">
-        <%= f.input :latitude,
-                    label: "Latitude",
-                    input_html: { step: :any },
-                    placeholder: "ex : 48.8719" %>
-      </div>
-      <div class="col-md-6">
-        <%= f.input :longitude,
-                    label: "Longitude",
-                    input_html: { step: :any },
-                    placeholder: "ex : 2.3653" %>
+    <div data-controller="point-map">
+      <%# 5b. Map %>
+    <div data-point-map-target="map" style="height: 350px" >
+    </div>               <%# ← NEW (opening) %>
+      <div class="row">
+        <div class="col-md-6">
+          <%= f.input :latitude,
+                      label: "Latitude",
+                      input_html: { step: :any,
+                                    data: { point_map_target: "latitude",
+                                            action: "input->point-map#updatePin" } },
+                      placeholder: "ex : 48.8719" %>
+        </div>
+        <div class="col-md-6">
+          <%= f.input :longitude,
+                      label: "Longitude",
+                      input_html: { step: :any,
+                                    data: { point_map_target: "longitude",
+                                            action: "input->point-map#updatePin" } },
+                      placeholder: "ex : 2.3653" %>
+        </div>
       </div>
     </div>
+
+
 
     <%# 6. Categories (plusieurs choix possibles) %>
     <%= f.input :categories,
