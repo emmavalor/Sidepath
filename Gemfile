@@ -75,3 +75,6 @@ end
 
 # Own gems
 gem "pundit"
+
+#PostGis
+gem 'activerecord-postgis'
