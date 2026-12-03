@@ -6,6 +6,7 @@ class PathsController < ApplicationController
 
   def show
     @page_name = "Your path"
+    path_points
     authorize @path
     @itinerary_points = ["10 rue des petites écuries 75010 paris", "Opera Comique, 1 place Boieldieu 75002 Paris"]
     highlights_pool(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
@@ -13,15 +14,16 @@ class PathsController < ApplicationController
 
   def new
     @path = Path.new
+    path_points
     authorize @path
   end
 
   def create
     @path = Path.new(path_params)
     @path.user = current_user
-    opera = Point.find(18)
-    st_martin = Point.find(96)
-    points = [opera, st_martin]
+    st_martin = Point.find(296)
+    opera = Point.find(222)
+    points = [st_martin, opera]
 
     authorize @path
 
@@ -46,10 +48,8 @@ class PathsController < ApplicationController
 
   def navigate
     @path = find_path
+    path_points
 
-    @points = @path.points.map do |point|
-      [point.longitude, point.latitude]
-    end
     authorize @path
   end
 
@@ -113,4 +113,9 @@ class PathsController < ApplicationController
 
   end
 
+  def path_points
+    @points = @path.points.map do |point|
+      [point.longitude, point.latitude]
+    end
+  end
 end

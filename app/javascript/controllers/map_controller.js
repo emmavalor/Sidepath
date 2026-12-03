@@ -37,13 +37,10 @@ export default class extends Controller {
     // 1. Géocodage des points communs et des étapes intermédiaires
     const start_coordinates = await this.coordinates(start);
     const end_coordinates = await this.coordinates(end);
-    const waypoint_coordinates = await Promise.all(
-      waypoints.map((wp) => this.coordinates(wp))
-    );
 
     const start_coord_array = start_coordinates.split(',').map(Number);
     const end_coord_array = end_coordinates.split(',').map(Number);
-    const waypoints_coord_arrays = waypoint_coordinates.map((wp) => wp.split(',').map(Number));
+    const waypoints_coord_arrays = waypoints;
 
     // 2. Initialisation unique de la carte
     this.map = new mapboxgl.Map({
@@ -69,9 +66,15 @@ export default class extends Controller {
       const directPath = `${start_coordinates};${end_coordinates}`;
       await this.getRoute(directPath, 'route-direct', '#92909B');
 
-      // ITINÉRAIRE 2 : Avec étapes (Départ -> Étape 1 -> Étape 2 -> Arrivée)
-      const detourPoints = [start_coordinates, ...waypoint_coordinates, end_coordinates];
+      // ITINÉRAIRE : Départ -> Étapes -> Arrivée
+      const detourPoints = [
+        start_coordinates,
+        ...waypoints_coord_arrays.map(coord => coord.join(',')),
+        end_coordinates
+      ];
+
       const detourPath = detourPoints.join(';');
+
       await this.getRoute(detourPath, 'route-waypoints', '#614CEA');
     });
   }
