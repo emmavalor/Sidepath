@@ -9,7 +9,7 @@ class PathsController < ApplicationController
     path_points
     authorize @path
     @itinerary_points = ["10 rue des petites écuries 75010 paris", "Opera Comique, 1 place Boieldieu 75002 Paris"]
-    highlights_pool(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
+    # highlights_pool(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
   end
 
   def new
@@ -21,9 +21,9 @@ class PathsController < ApplicationController
   def create
     @path = Path.new(path_params)
     @path.user = current_user
-    st_martin = Point.find(96)
-    opera = Point.find(18)
-    points = [st_martin, opera]
+    # st_martin = Point.find(96)
+    # opera = Point.find(18)
+    points = highlights_pool(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
 
     authorize @path
 
