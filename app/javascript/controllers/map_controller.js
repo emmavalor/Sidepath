@@ -15,7 +15,6 @@ export default class extends Controller {
     const end_address = this.endAddressTarget.dataset.address;
 
     // ⚠️ RENSEIGNE TES POINTS INTERMÉDIAIRES ICI (adresses ou "long,lat")
-    console.log(this.pointsValue);
     const waypoints = this.pointsValue;
 
     this.initItineraries(start_address, end_address, waypoints);
@@ -61,19 +60,19 @@ export default class extends Controller {
 
       // Marqueurs pour les étapes intermédiaires du second itinéraire
       waypoints_coord_arrays.forEach((coord) => {
-        new mapboxgl.Marker({ color: '#E85D04', scale: 0.75 })
+        new mapboxgl.Marker({ color: '#614CEA', scale: 0.75 })
           .setLngLat(coord)
           .addTo(this.map);
       });
 
       // ITINÉRAIRE 1 : Direct (Départ -> Arrivée)
       const directPath = `${start_coordinates};${end_coordinates}`;
-      await this.getRoute(directPath, 'route-direct', '#614CEA');
+      await this.getRoute(directPath, 'route-direct', '#92909B');
 
       // ITINÉRAIRE 2 : Avec étapes (Départ -> Étape 1 -> Étape 2 -> Arrivée)
       const detourPoints = [start_coordinates, ...waypoint_coordinates, end_coordinates];
       const detourPath = detourPoints.join(';');
-      await this.getRoute(detourPath, 'route-waypoints', '#E85D04');
+      await this.getRoute(detourPath, 'route-waypoints', '#614CEA');
     });
   }
 
@@ -134,6 +133,13 @@ export default class extends Controller {
     this.map.fitBounds(bounds, {
       padding: 50
     });
+
+    // Get route duration and distance
+    const duration = Math.round(data.duration / 60);
+    const distance = (data.distance / 1000).toFixed(1);
+
+    // Display route information
+    this.pathDataTarget.textContent = `${duration} min - ${distance} km`;
   }
 
   addMainMarkers(start, end) {
@@ -153,7 +159,7 @@ export default class extends Controller {
 
 
 
-// LE PREMIER CODE D'EMMA : 
+// LE PREMIER CODE D'EMMA :
 
 // import { Controller } from "@hotwired/stimulus"
 
