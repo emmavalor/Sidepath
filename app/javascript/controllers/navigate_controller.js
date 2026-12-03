@@ -18,7 +18,7 @@ export default class extends Controller {
     this.nextTurnDistance = null;
 
     // Saved Highlights for current path
-    this.pointsNotSeen = this.pointsValue[0]
+    this.pointsNotSeen = this.pointsValue
 
     this.allCoordinates = [];
 
@@ -310,7 +310,7 @@ export default class extends Controller {
     navigator.geolocation.getCurrentPosition((position) => {
       const currentLocation = [position.coords.longitude, position.coords.latitude];
 
-      const distance = this.convertDistance(Math.round(this.getDistance(currentLocation, this.pointsNotSeen)))
+      const distance = this.convertDistance(Math.round(this.getDistance(currentLocation, this.pointsNotSeen[0])))
       this.nextTarget.textContent = distance;
     });
 
