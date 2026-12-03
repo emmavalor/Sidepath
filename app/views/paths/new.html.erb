@@ -49,13 +49,13 @@
           </div>
 
           <%# Coordinates shared by both controllers %>
-          <%= hidden_field_tag :start_latitude, nil,
+          <%= f.hidden_field :start_latitude,
             data: {
               geolocation_target: "latitude",
               autocomplete_target: "latitude"
             } %>
 
-          <%= hidden_field_tag :start_longitude, nil,
+          <%= f.hidden_field :start_longitude,
             data: {
               geolocation_target: "longitude",
               autocomplete_target: "longitude"
@@ -103,10 +103,10 @@
           </div>
 
           <%# Destination coordinates %>
-          <%= hidden_field_tag :end_latitude, nil,
+          <%= f.hidden_field :end_latitude,
             data: { autocomplete_target: "latitude" } %>
 
-          <%= hidden_field_tag :end_longitude, nil,
+          <%= f.hidden_field :end_longitude,
             data: { autocomplete_target: "longitude" } %>
 
           <%# Autocomplete suggestions %>
