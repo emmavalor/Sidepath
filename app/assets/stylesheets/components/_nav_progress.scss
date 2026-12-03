@@ -7,10 +7,6 @@
   border-radius: 40px 40px 0 0;
   box-shadow: $shadow-card;
   transition: all 0.4s ease-in-out;
-
-  &.hidden {
-    margin-bottom: -210px;
-  }
 }
 
 .nav-sheet_handle {
@@ -46,12 +42,13 @@
 }
 
 .nav-sheet_next {
-  margin: 16px 0;
+  margin-top: 16px;
   cursor: pointer;
 }
 
 .nav-sheet_progress {
   height: 6px;
+  margin-top: 16px;
   overflow: hidden;
   background: $progress-track;
   border-radius: 5px;
@@ -73,4 +70,8 @@
   font-size: 20px;
   line-height: 26px;
   font-weight: 600;
+}
+
+.hidden {
+  display: none;
 }

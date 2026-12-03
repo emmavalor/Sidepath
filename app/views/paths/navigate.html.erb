@@ -12,7 +12,6 @@
 
   <div class="nav-sheet"
        data-controller="handle"
-       data-handle-target="navProgress"
        data-handle-length-value="<%= @path.points.length %>">
     <div class="nav-sheet_handle"
          data-action="click->handle#toggle"></div>
@@ -22,9 +21,10 @@
       <p data-navigate-target="arrivalTime"></p>
     </div>
 
-    <div class="nav-sheet_next">
+    <div class="nav-sheet_next"
+         data-handle-target="navNext">
       <div class="next-highlight">
-        <img src="https://media.cntraveler.com/photos/5a93281d8087c02669a7dc07/16:9/w_2560,c_limit/Arc%20de%20Triomphe_GettyImages-615063063.jpg" alt="Arc de triomphe">
+        <img src="<%= @path.points[0].image_url %>" alt="<%= @path.points[0].name %>">
         <div>
           <p class="small">Next highlight</p>
           <p class="strong"><%= @path.points[0].name %></p>
@@ -39,7 +39,8 @@
            data-handle-target="progressBar"
            data-action="load->handle#progressBar"></div>
     </div>
-    <div class="nav-sheet_footer">
+    <div class="nav-sheet_footer"
+         data-handle-target="navFooter">
       <p>1 of <%= @path.points.length %> highlights</p>
       <i class="fa-solid fa-chevron-up"></i>
     </div>
