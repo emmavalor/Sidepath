@@ -12,11 +12,29 @@ class Point < ApplicationRecord
   validates :kind, inclusion: { in: ["highlight", "secret"],
                                 message: "%<value> is not a valid point type, please enter highlight or secret" }
 
+  before_save :sync_lonlat, if: :coordinates_changed?
+
   def highlight?
     kind == "highlight"
   end
 
   def secret?
     kind == "secret"
+  end
+
+
+  private
+
+  def coordinates_changed?
+    latitude_changed? || longitude_changed? || (lonlat.nil? && latitude.present? && longitude.present?)
+  end
+
+  def sync_lonlat
+    if latitude.present? && longitude.present?
+      # Format WKT : toujours LONGITUDE en premier, LATITUDE en second
+      self.lonlat = "SRID=4326;POINT(#{longitude} #{latitude})"
+    else
+      self.lonlat = nil
+    end
   end
 end
