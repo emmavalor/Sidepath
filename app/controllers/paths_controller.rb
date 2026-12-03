@@ -16,9 +16,9 @@ class PathsController < ApplicationController
   def create
     @path = Path.new(path_params)
     @path.user = current_user
-    opera = Point.find(18)
-    st_martin = Point.find(96)
-    points = [opera, st_martin]
+    st_martin = Point.find(296)
+    opera = Point.find(222)
+    points = [st_martin, opera]
 
     authorize @path
 
