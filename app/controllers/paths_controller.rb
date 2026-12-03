@@ -1,3 +1,6 @@
+require 'json'
+require 'open-uri'
+
 class PathsController < ApplicationController
   before_action :find_path, only: [:show, :edit, :update, :navigation, :user_highlights, :find_highlight, :find_secret, :next_highlight, :destroy]
 
@@ -5,6 +8,7 @@ class PathsController < ApplicationController
     @page_name = "Your path"
     authorize @path
     @itinerary_points = ["10 rue des petites écuries 75010 paris", "Opera Comique, 1 place Boieldieu 75002 Paris"]
+    highlights_pool(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
   end
 
   def new
@@ -78,4 +82,35 @@ class PathsController < ApplicationController
   def find_path
     @path = Path.find(params[:id])
   end
+
+
+  # 1. Calculer le temps minimal entre les deux points.
+  def walking_time(start_longitude, start_latitude, end_longitude, end_latitude)
+    walking_time_url = "https://api.mapbox.com/directions-matrix/v1/mapbox/walking/#{start_longitude},#{start_latitude};#{end_longitude},#{end_latitude}?access_token=#{ENV['MAPBOX_KEY']}"
+    data_serialized = URI.parse(walking_time_url).read
+    data = JSON.parse(data_serialized)
+    time_in_seconds = data["durations"][0][1]
+    time_in_minutes = (time_in_seconds/60).round
+    return time_in_minutes
+  end
+
+  # 2. Calculer les coordonnées d'un polygon.
+  def generate_polygon(longitude, latitude, time)
+    polygon_url = "https://api.mapbox.com/isochrone/v1/mapbox/walking/#{longitude},#{latitude}.json?contours_minutes=#{time}&access_token=#{ENV['MAPBOX_KEY']}"
+    data_serialized = URI.parse(polygon_url).read
+    data = JSON.parse(data_serialized)
+    coordinates = data["features"][0]["geometry"]["coordinates"]
+    raise
+  end
+
+  #Fonction qui doit lister les Highlights situés entre 2 waypoints.
+  def highlights_pool(start_longitude, start_latitude, end_longitude, end_latitude)
+    walk_time_in_minutes = walking_time(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
+
+    start_polygon = generate_polygon(start_longitude, start_latitude, walk_time_in_minutes)
+    end_polygon = generate_polygon(end_longitude, end_latitude, walk_time_in_minutes)
+
+
+  end
+
 end
