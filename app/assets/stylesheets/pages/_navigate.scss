@@ -12,6 +12,8 @@
 #instructions {
   position: absolute;
   z-index: 100;
+  width: fit-content;
+  height: fit-content;
   display: flex;
   flex-direction: column;
   gap: 6px;
