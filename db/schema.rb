@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_161801) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_093053) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -53,6 +53,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_161801) do
     t.bigint "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.float "end_latitude"
+    t.float "end_longitude"
+    t.float "start_latitude"
+    t.float "start_longitude"
     t.index ["user_id"], name: "index_paths_on_user_id"
   end
 
