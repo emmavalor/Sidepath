@@ -1,5 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 
+// Connects to data-controller="point-map" (points/new form)
+// Part 1: type lat/long in the inputs      -> the pin appears / moves
+// Part 2: click the map or drag the pin    -> the inputs are updated
 export default class extends Controller {
   static targets = ["map", "latitude", "longitude"]
 
@@ -16,11 +19,16 @@ export default class extends Controller {
       center: [2.3488, 48.8534],
       zoom: 12
     });
-    console.log(this.latitudeTarget)
-    console.log(this.longitudeTarget)
+
+    // Pin PART  - Click on the map: write the position in the inputs, then place the pin there
+    this.map.on("click", (event) => {
+      this.updateInputs(event.lngLat)
+      this.updatePin()
+    })
 
   }
 
+  // PART 1 - inputs -> pin
   updatePin() {
     // Lecture Inputs + conversion text a number - Pour mapbox:
     const lat = parseFloat(this.latitudeTarget.value)
@@ -33,11 +41,22 @@ export default class extends Controller {
     if (this.marker) {
       this.marker.setLngLat([lng, lat])
     } else {
-      this.marker = new mapboxgl.Marker({ color: "#614CEA" })
+      this.marker = new mapboxgl.Marker({ color: "#614CEA", draggable: true })
         .setLngLat([lng, lat])
         .addTo(this.map)
+
+      // PART 2 - Pin Part - Drag the pin: when the user lets go, write its new position in the inputs
+      this.marker.on("dragend", () => {
+        this.updateInputs(this.marker.getLngLat())
+      })
     }
     // Go to pin:
     this.map.flyTo({ center: [lng, lat], zoom: 15 })
+  }
+
+  // PART 2 - pin part - Pin -> inputs
+  updateInputs(lngLat) {
+    this.latitudeTarget.value = lngLat.lat.toFixed(6)
+    this.longitudeTarget.value = lngLat.lng.toFixed(6)
   }
 }
