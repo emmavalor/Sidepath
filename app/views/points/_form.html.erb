@@ -1,4 +1,4 @@
-<%= simple_form_for point do |f| %>
+<%= simple_form_for point, html: { class: "point-form" } do |f| %>
   <%= f.error_notification %>
 
   <%= f.input :kind, as: :radio_buttons, label: "Type de point",

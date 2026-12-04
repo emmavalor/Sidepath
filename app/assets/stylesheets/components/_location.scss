@@ -183,3 +183,8 @@
   cursor: not-allowed;
   user-select: none;
 }
+
+.point-form label abbr,
+.point-form legend abbr {
+  display: none;
+}
