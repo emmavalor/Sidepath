@@ -31,11 +31,13 @@ class PointsController < ApplicationController
   end
 
   def update
-    @point = Point.find(params[:id])
-    authorize @point
-    @point.update(point_params)
-    redirect_to point_path(@point)
-
+  @point = Point.find(params[:id])
+  authorize @point
+    if @point.update(point_params)
+      redirect_to point_path(@point)
+    else
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   def destroy
