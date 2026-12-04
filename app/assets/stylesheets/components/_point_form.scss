@@ -1,0 +1,206 @@
+.point-form label abbr,
+.point-form legend abbr {
+  display: none;
+}
+
+// Cases : nos couleurs, jamais le vert Bootstrap
+.point-form .form-check-input.checkbox {
+  width: 1em;
+  height: 1em;
+  background-color: $bg-light;
+  background-image: none;
+  border: 2px solid $primary;
+  border-radius: 4px;
+
+  &:checked,
+  &.is-valid:checked,
+  &.is-invalid:checked {
+    background-color: $primary;
+    border-color: $primary;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100%;
+  }
+
+  &:focus {
+    box-shadow: none;
+  }
+}
+
+// Champs texte "valides" : plus de bordure verte ni de coche verte
+.point-form .form-control.is-valid,
+.point-form .form-select.is-valid {
+  border-color: var(--bs-border-color);
+  background-image: none;
+  padding-right: 0.75rem;
+}
+// Texte des cases : couleur normale, jamais le vert "valide"
+.point-form .form-check-input.is-valid ~ .form-check-label {
+  color: $text;
+}
+
+// Une ligne = case + texte, centrés verticalement
+.point-form .form-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0;
+}
+
+.point-form .form-check-input.checkbox {
+  margin: 0;
+  float: none;
+}
+
+.point-form .form-check-label {
+  margin: 0;
+}
+
+// Toggle Highlight | Secret : curseur violet / jaune
+.kind-toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  background: $tag-bg;
+  border-radius: 999px;
+
+  // le curseur qui glisse
+  &::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 999px;
+    background: $primary;
+    box-shadow: $shadow-card;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+  }
+
+  // Secret sélectionné : le curseur glisse à droite et devient jaune
+  &:has(#point_kind_secret:checked)::before {
+    transform: translateX(100%);
+    background: $primary;
+  }
+}
+
+.kind-toggle__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kind-toggle__option {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0.45rem 1.5rem;
+  text-align: center;
+  color: $text;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+// texte sur le curseur
+.kind-toggle__input:checked + .kind-toggle__option {
+  color: $bg-light;
+}
+
+.kind-toggle__input:focus-visible + .kind-toggle__option {
+  outline: 2px solid $primary-dark;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+// Rating /5 : barre + étoile
+.rating-field__body {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: $bg-light;
+  border: 1px solid $secondary;
+  border-radius: 0.5rem;
+}
+
+.rating-field__star {
+  font-size: 1.1rem;
+  color: $warning;
+}
+
+.rating-field__range {
+  flex: 1;
+  accent-color: $primary;
+  cursor: pointer;
+}
+
+.rating-field__value {
+  min-width: 3rem;
+  font-weight: 600;
+  color: $text;
+  text-align: right;
+}
+
+.rating-field__max {
+  color: $text;
+}
+
+// Cœur "Admin recommendation" : gris éteint, rose allumé
+.heart-toggle {
+  position: relative;
+  display: inline-block;
+}
+
+.heart-toggle__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.heart-toggle__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.5rem 1.1rem;
+  background: $bg-light;
+  border: 1px solid $secondary;
+  border-radius: 999px;
+  color: $text;
+  font-weight: 600;
+  cursor: pointer;
+
+  i {
+    font-size: 1.4rem;
+    color: $sheet-handle;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+}
+
+.heart-toggle__on {
+  display: none;
+}
+
+.heart-toggle__input:checked + .heart-toggle__label {
+  i {
+    color: #E65B78;            // même rose que le cœur de la carte
+    transform: scale(1.15);
+  }
+
+  .heart-toggle__on {
+    display: inline;
+  }
+
+  .heart-toggle__off {
+    display: none;
+  }
+}
+
+.heart-toggle__input:focus-visible + .heart-toggle__label {
+  outline: 2px solid $primary-dark;
+  outline-offset: 2px;
+}
