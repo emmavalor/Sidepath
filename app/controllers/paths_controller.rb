@@ -113,34 +113,35 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   # 3-v1. Shorlister les Highlights situés entre 2 waypoints, pour une topographie complexe.
-  # def highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
-  #   walk_time_in_minutes = walking_time(@path.start_longitude, @path.start_latitude,
-  #                                       @path.end_longitude, @path.end_latitude)
+  def highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
+    walk_time_in_minutes = walking_time(@path.start_longitude, @path.start_latitude,
+                                        @path.end_longitude, @path.end_latitude)
 
-  #   start_polygon_coordinates = [generate_polygon(start_longitude, start_latitude, walk_time_in_minutes)]
-  #   end_polygon_coordinates = [generate_polygon(end_longitude, end_latitude, walk_time_in_minutes)]
+    start_polygon_coordinates = [generate_polygon(start_longitude, start_latitude, walk_time_in_minutes)]
+    end_polygon_coordinates = [generate_polygon(end_longitude, end_latitude, walk_time_in_minutes)]
 
-  #   geojson_start = { type: "Polygon", coordinates: start_polygon_coordinates }.to_json
+    geojson_start = { type: "Polygon", coordinates: start_polygon_coordinates }.to_json
 
-  #   geojson_end = { type: "Polygon", coordinates: end_polygon_coordinates }.to_json
+    geojson_end = { type: "Polygon", coordinates: end_polygon_coordinates }.to_json
 
-  #   pool_array = Point.where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_start)
-  #                     .where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_end)
-  #   return pool_array
-  # end
+    pool_array = Point.where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_start)
+                      .where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_end)
+    return pool_array
+  end
 
   # 3-v2. Shorlister les Highlights situés entre 2 waypoints, pour une topographie simple.
   def highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
     # distance in m between start_address and end_address
-    distance = Geocoder::Calculations.distance_between([start_latitude, start_longitude],
+    start_end_distance = Geocoder::Calculations.distance_between([start_latitude, start_longitude],
                                                        [end_latitude, end_longitude], units: :km)
-    rayon = distance / 2
+    rayon = (start_end_distance / 2)
     # return [latitude, longitude] of middle point from start_address to end_address
     midpoint = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],
                                                          [end_latitude, end_longitude]])
     # find and return Points where long and lat in polygon coord
     pool_array = Point.near(midpoint, rayon, units: :km)
-    return pool_array
+    points = pool_array.reselect('points.*').reorder(nil)
+    return points
   end
 
   # 4. Identifier le waypoint le plus proche parmi une pool de waypoints.
@@ -148,8 +149,9 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     # On classe les points du plus proche au plus loin à vol d'oiseau.
     # Cette méthode Geocoder prend les paramètres dans l'ordre latitude-longitude !!
     # Si utilisation de la method "highlights_pool_complex" utiliser la ligne du dessous et commenter "points_ordered_by_distance = pool"
-    # points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km)
-    points_ordered_by_distance = pool
+    points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km)
+    # points_ordered_by_distance = pool
+
     # On ne considère que les 10 plus proches, et on cherche le plus proche par walking distance.
     parameter_for_mapbox = "#{start_longitude},#{start_latitude};"
     points_ordered_by_distance[0..9].each do |point|
@@ -171,9 +173,27 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     ordered_waypoints = []
     simple_pool = highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
     # initial_pool = highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
+
     next_waypoint = identify_closest_point(start_longitude, start_latitude, simple_pool)
+    ordered_waypoints << next_waypoint
+    # Redéfinir simple_pool depuis le waypoint.
+    simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+
+    until simple_pool.empty?
+      # Exclure le waypoint actuel pour qu'il ne se rappelle pas lui-même.
+      simple_pool -= [next_waypoint]
+      # Retransformer simple_pool en un objt ActiveRecord.
+      ids = simple_pool.pluck(:id)
+      simple_pool = Point.where(id: ids)
+      # Chercher le prochain waypoint et le stocker.
+      next_waypoint = identify_closest_point(next_waypoint.longitude, next_waypoint.latitude, simple_pool)
+      ordered_waypoints << next_waypoint
+      # Redéfinir simple_pool depuis le waypoint.
+      simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+
+    end
 
     # En attendant d'avoir complété la fonction on renvoie la liste non-ordonnée
-    return simple_pool
+    return ordered_waypoints
   end
 end
