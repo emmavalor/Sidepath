@@ -87,22 +87,26 @@
     const categoryIcons = {
       "architecture": "fa-building",
       "history": "fa-landmark",
-      "memory": "fa-monument",
+      "memory": "fa-brain",
       "industry": "fa-industry",
-      "legend": "fa-book-open",
+      "legend": "fa-dragon",
       "literature": "fa-book",
       "art": "fa-palette",
       "cinema": "fa-film",
       "music": "fa-music",
+      "personality": "fa-user",
       "notable person": "fa-user",
       "passage & courtyard": "fa-door-open",
       "nature": "fa-leaf",
       "sport": "fa-futbol",
       "science": "fa-flask",
-      "religion": "fa-church",
+      "religion": "fa-place-of-worship",
       "politics": "fa-landmark",
       "food": "fa-utensils",
+      "fun fact": "fa-lightbulb",
+      "transport": "fa-train",
       "viewpoint": "fa-binoculars",
+      "street art": "fa-spray-can",
       "culture": "fa-masks-theater",
       "monument": "fa-monument",
       "other": "fa-location-dot"
@@ -139,55 +143,36 @@
 
     // POPUP CONTENT
     function createPopupContent(point, popup) {
-      // SECRET CARD
-      if (point.kind === "secret") {
-        const card = document.createElement("div");
-        card.className = "gem-card";
-
-        const header = document.createElement("header");
-
-        const gemIcon = document.createElement("i");
-        gemIcon.className = "fa-regular fa-gem";
-
-        const title = document.createElement("h4");
-        title.textContent = "Gem along the way";
-
-        const closeButton = document.createElement("button");
-        closeButton.type = "button";
-        closeButton.setAttribute("aria-label", "Close popup");
-        closeButton.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-        closeButton.addEventListener("click", () => popup.remove());
-
-        header.append(gemIcon, title, closeButton);
-
-        const description = document.createElement("p");
-        description.textContent = point.description || "";
-
-        card.append(header, description);
-
-        if (point.image_url) {
-          const image = document.createElement("img");
-          image.src = point.image_url;
-          image.alt = "";
-          image.loading = "lazy";
-          card.appendChild(image);
-        }
-
-        return card;
-      }
-
       // HIGHLIGHT CARD
       const card = document.createElement("div");
-      card.className = "highlight-popup-card";
+      card.className = point.kind === "secret"
+        ? "highlight-popup-card highlight-popup-card--secret"
+        : "highlight-popup-card";
 
       // IMAGE
       if (point.image_url) {
         const image = document.createElement("img");
         image.className = "highlight-popup-card__image";
+        image.alt = point.name ? `Photo of ${point.name}` : "";
+        image.loading = "eager";
+
+        // Reserve no layout space while loading. Insert the image only after
+        // the browser confirms it loaded, so broken URLs never flash or shrink
+        // the popup. The comment keeps the image in its intended first position.
+        const imagePlaceholder = document.createComment("image-placeholder");
+        card.appendChild(imagePlaceholder);
+
+        image.addEventListener("load", () => {
+          if (imagePlaceholder.parentNode === card) {
+            card.replaceChild(image, imagePlaceholder);
+          }
+        }, { once: true });
+
+        image.addEventListener("error", () => {
+          imagePlaceholder.remove();
+        }, { once: true });
+
         image.src = point.image_url;
-        image.alt = "";
-        image.loading = "lazy";
-        card.appendChild(image);
       }
 
       // CATEGORY
@@ -223,8 +208,8 @@
 
       card.appendChild(titleRow);
 
-      // RATING
-      if (point.rating != null && point.rating !== "") {
+      // RATING — HIGHLIGHTS ONLY
+      if (point.kind === "highlight" && point.rating != null && point.rating !== "") {
         const rating = document.createElement("div");
         rating.className = "highlight-popup-card__rating";
 
@@ -258,8 +243,11 @@
       // EDIT BUTTON - ADD THE EDIT URL WHEN THE ROUTE IS READY
       const editButton = document.createElement("a");
       editButton.className = "highlight-popup-card__edit";
-      editButton.href = "#";
-      editButton.textContent = "Edit highlight";
+      editButton.href = `/points/${point.id}/edit`;
+
+      const pointType = point.kind === "secret" ? "secret" : "highlight";
+      editButton.textContent = `Edit ${pointType}`;
+
       card.appendChild(editButton);
 
       return card;
@@ -431,11 +419,92 @@
               "#6C4CE4"
             ],
 
-            "circle-stroke-width": 2,
+            "circle-stroke-width": 0,
             "circle-stroke-color": "#FFFFFF",
-            "circle-opacity": 1
+            "circle-opacity": 0,
+            "circle-stroke-opacity": 0
           }
         });
+
+        // HTML markers for individual points. Keep the GeoJSON source clustered,
+        // but replace the visible circles with the custom Font Awesome markers.
+        const pointMarkers = new Map();
+        let visiblePointIds = new Set();
+
+        // Keep only one popup open at a time.
+        let currentPopup = null;
+
+        function closeCurrentPopup() {
+          if (currentPopup) {
+            currentPopup.remove();
+            currentPopup = null;
+          }
+        }
+
+        validPoints.forEach((point) => {
+          const pointId = String(point.id);
+          const coordinates = [Number(point.longitude), Number(point.latitude)];
+          const markerElement = createMarkerElement(point);
+          markerElement.style.display = "none";
+          markerElement.setAttribute("role", "button");
+          markerElement.setAttribute("tabindex", "0");
+          markerElement.setAttribute("aria-label", point.name || "Map point");
+
+          const marker = new mapboxgl.Marker({
+            element: markerElement,
+            anchor: "center"
+          })
+            .setLngLat(coordinates)
+            .addTo(map);
+
+          const openPointPopup = (event) => {
+            event.stopPropagation();
+
+            closeCurrentPopup();
+
+            const popup = new mapboxgl.Popup({
+              offset: 12,
+              maxWidth: "420px",
+              closeButton: false,
+              className: point.kind === "secret"
+                ? "secret-popup"
+                : "highlight-popup"
+            });
+
+            currentPopup = popup;
+            popup.on("close", () => {
+              if (currentPopup === popup) currentPopup = null;
+            });
+
+            popup
+              .setLngLat(coordinates)
+              .setDOMContent(createPopupContent(point, popup))
+              .addTo(map);
+          };
+
+          markerElement.addEventListener("click", openPointPopup);
+          markerElement.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openPointPopup(event);
+            }
+          });
+
+          pointMarkers.set(pointId, markerElement);
+        });
+
+        function updateCustomMarkersVisibility() {
+          // Clusters are shown through zoom 14. Custom markers replace them above it.
+          const showMarkers = map.getZoom() > 14;
+
+          pointMarkers.forEach((element, pointId) => {
+            element.style.display = showMarkers && visiblePointIds.has(pointId)
+              ? "flex"
+              : "none";
+          });
+        }
+
+        map.on("zoom", updateCustomMarkersVisibility);
 
         function getSelectedKind() {
           return document.querySelector(
@@ -492,6 +561,11 @@
             type: "FeatureCollection",
             features: filteredFeatures
           });
+
+          visiblePointIds = new Set(
+            filteredFeatures.map((feature) => String(feature.properties.id))
+          );
+          updateCustomMarkersVisibility();
 
           pointsCount.textContent = `${filteredFeatures.length} points`;
 
@@ -556,6 +630,8 @@
 
           const point = feature.properties;
 
+          closeCurrentPopup();
+
           const popup = new mapboxgl.Popup({
             offset: 12,
             maxWidth: "420px",
@@ -563,6 +639,11 @@
             className: point.kind === "secret"
               ? "secret-popup"
               : "highlight-popup"
+          });
+
+          currentPopup = popup;
+          popup.on("close", () => {
+            if (currentPopup === popup) currentPopup = null;
           });
 
           popup
@@ -589,6 +670,7 @@
 
         updateCategoryOptions("highlight");
         applyFilters(false);
+        updateCustomMarkersVisibility();
 
         map.fitBounds(
           [
