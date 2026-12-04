@@ -87,6 +87,7 @@ test:
 production:
   primary:
     <<: *default
+    adapter: postgis
     url: <%= ENV["DATABASE_URL"] %>
   cache:
     <<: *default

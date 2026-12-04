@@ -79,4 +79,6 @@ gem "geocoder"
 gem 'pry-byebug'
 
 # PostGis
-gem 'activerecord-postgis'
+# gem 'activerecord-postgis'
+gem 'activerecord-postgis-adapter'
+gem 'rgeo'

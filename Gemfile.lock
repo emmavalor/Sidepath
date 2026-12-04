@@ -64,11 +64,9 @@ GEM
       activemodel (= 8.1.4.1)
       activesupport (= 8.1.4.1)
       timeout (>= 0.4.0)
-    activerecord-postgis (0.6.2)
-      activerecord (>= 8.1.0, < 8.3)
-      pg
-      rgeo (>= 3.1.0)
-      rgeo-activerecord (>= 8.0)
+    activerecord-postgis-adapter (11.1.1)
+      activerecord (~> 8.1.0)
+      rgeo-activerecord (~> 8.1.0)
     activestorage (8.1.4.1)
       actionpack (= 8.1.4.1)
       activejob (= 8.1.4.1)
@@ -472,7 +470,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  activerecord-postgis
+  activerecord-postgis-adapter
   autoprefixer-rails
   bootsnap
   bootstrap (~> 5.3)
@@ -493,6 +491,7 @@ DEPENDENCIES
   puma (>= 5.0)
   pundit
   rails (~> 8.1.4, >= 8.1.4.1)
+  rgeo
   rubocop-rails-omakase
   sassc-rails
   selenium-webdriver
@@ -518,7 +517,7 @@ CHECKSUMS
   activejob (8.1.4.1) sha256=82c4c9311ea1016d5f7f134a0c5f9b6527cad5a6237f5f3f60aa17984ef36229
   activemodel (8.1.4.1) sha256=063caf105372fbc98b2d789e4be23de63ac5c043f7d9330f04e2caddb7012805
   activerecord (8.1.4.1) sha256=bd65599ca0b5d210937f835d42c7aff69d271741c75aab022730be6cbce67e87
-  activerecord-postgis (0.6.2) sha256=17d86a2a601781e714e09454f29cff65eb443b9db4951c5f5bda761e44de0cf8
+  activerecord-postgis-adapter (11.1.1) sha256=ae2b9bd88c9ed7bfd21583bf233345cd0f1cd58d3ef96d78d001470f944fbac2
   activestorage (8.1.4.1) sha256=0f4e2f114f3584723a80a2c089aacc6170e765a0b2c385c9782e26ed78f05c66
   activesupport (8.1.4.1) sha256=16ac4f341ca65c85a1fcdb8ac73f68891aae9e3c4a6f9c3a27daed8b00017ed7
   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
