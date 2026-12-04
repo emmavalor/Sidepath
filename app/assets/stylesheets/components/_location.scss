@@ -175,3 +175,11 @@
 .location-input label abbr {
   display: none;
 }
+
+.coordinates-field[readonly] {
+  background-color: $sheet-handle;
+  color: $text;
+  border-color: $secondary;
+  cursor: not-allowed;
+  user-select: none;
+}
