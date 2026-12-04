@@ -33,11 +33,24 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def edit
+    @page_name = "Customise your journey"
+    @points = @path.points.includes(:categories)
     authorize @path
   end
 
   def update
     authorize @path
+    kept_ids = Array(params.dig(:path, :point_ids)).reject(&:blank?)
+
+    if kept_ids.empty?
+      @page_name = "Customise your journey"
+      @points = @path.points.includes(:categories)
+      flash.now[:alert] = "Keep at least one highlight on your path."
+      render :edit, status: :unprocessable_entity
+    else
+      @path.path_points.where.not(point_id: kept_ids).destroy_all
+      redirect_to path_path(@path)
+    end
   end
 
   def navigate
