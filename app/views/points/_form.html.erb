@@ -12,34 +12,36 @@
               input_html: { rows: 4 },
               placeholder: "Décris ce lieu et pourquoi il vaut le détour..." %>
 
-  <%# Bloc adresse + carte + coordonnées : tout est piloté par points-form-map %>
-  <div data-controller="points-form-map">
-    <div class="position-relative">
-      <%= f.input :address, label: "Adresse",
-                  placeholder: "ex : 12 Quai de Jemmapes, 75010 Paris",
-                  input_html: { autocomplete: "off",
-                                data: { points_form_map_target: "address",
-                                        action: "input->points-form-map#search keydown.enter->points-form-map#preventSubmit" } } %>
-      <div class="autocomplete-suggestions" data-points-form-map-target="suggestions"></div>
+  <%# === Bloc adresse + carte + coordonnées (celui que vous avez déjà) === %>
+  <div data-controller="points-form-map"
+     data-action="keydown->points-form-map#preventSubmit">
+
+  <div class="position-relative">
+    <%= f.input :address, label: "Adresse",
+                placeholder: "ex : 12 Quai de Jemmapes, 75010 Paris",
+                input_html: { autocomplete: "off",
+                              data: { points_form_map_target: "input",
+                                      action: "input->points-form-map#search" } } %>
+    <div class="autocomplete-suggestions" data-points-form-map-target="suggestions"></div>
+  </div>
+
+  <div data-points-form-map-target="mapPointsForm" class="mb-3" style="height: 350px"></div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <%= f.input :latitude, label: "Latitude", placeholder: "ex : 48.8719",
+                  input_html: { step: :any,
+                                data: { points_form_map_target: "latitude",
+                                        action: "input->points-form-map#updatePin" } } %>
     </div>
-
-    <div data-points-form-map-target="mapPointsForm" class="mb-3" style="height: 350px"></div>
-
-    <div class="row">
-      <div class="col-md-6">
-        <%= f.input :latitude, label: "Latitude", placeholder: "ex : 48.8719",
-                    input_html: { step: :any,
-                                  data: { points_form_map_target: "latitude",
-                                          action: "input->points-form-map#placePinFromInputs" } } %>
-      </div>
-      <div class="col-md-6">
-        <%= f.input :longitude, label: "Longitude", placeholder: "ex : 2.3653",
-                    input_html: { step: :any,
-                                  data: { points_form_map_target: "longitude",
-                                          action: "input->points-form-map#placePinFromInputs" } } %>
-      </div>
+    <div class="col-md-6">
+      <%= f.input :longitude, label: "Longitude", placeholder: "ex : 2.3653",
+                  input_html: { step: :any,
+                                data: { points_form_map_target: "longitude",
+                                        action: "input->points-form-map#updatePin" } } %>
     </div>
   </div>
+</div>
 
   <%= f.input :categories, as: :check_boxes, label: "Catégories",
               collection: ["Architecture", "Street Art", "Gastronomie", "Nature", "Histoire", "Insolite"],
