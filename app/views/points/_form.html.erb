@@ -1,9 +1,15 @@
 <%= simple_form_for point, html: { class: "point-form" } do |f| %>
   <%= f.error_notification %>
-    <%= f.input :kind, as: :radio_buttons, label: "Type of point",
-            collection: [["Highlight", "highlight"], ["Secret", "secret"]],
-            checked: point.kind.presence || "highlight",
-            input_html: { class: "checkbox" } %>
+    <div class="mb-3">
+      <label class="form-label"></label>
+      <div class="kind-toggle">
+        <%= f.radio_button :kind, "highlight", checked: point.kind != "secret", class: "kind-toggle__input" %>
+        <label for="point_kind_highlight" class="kind-toggle__option">Highlight</label>
+
+        <%= f.radio_button :kind, "secret", checked: point.kind == "secret", class: "kind-toggle__input" %>
+        <label for="point_kind_secret" class="kind-toggle__option">Secret</label>
+      </div>
+    </div>
 
   <%= f.input :name, label: "Nom du lieu", placeholder: "ex : Canal Saint-Martin" %>
 

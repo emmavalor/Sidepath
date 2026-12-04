@@ -242,3 +242,62 @@
 .point-form .form-check-label {
   margin: 0;
 }
+
+// Toggle Highlight | Secret : curseur violet / jaune
+.kind-toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  background: $tag-bg;
+  border-radius: 999px;
+
+  // le curseur qui glisse
+  &::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 999px;
+    background: $primary;
+    box-shadow: $shadow-card;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+  }
+
+  // Secret sélectionné : le curseur glisse à droite et devient jaune
+  &:has(#point_kind_secret:checked)::before {
+    transform: translateX(100%);
+    background: $primary;
+  }
+}
+
+.kind-toggle__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kind-toggle__option {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0.45rem 1.5rem;
+  text-align: center;
+  color: $text;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+// texte sur le curseur
+.kind-toggle__input:checked + .kind-toggle__option {
+  color: $bg-light;
+}
+
+.kind-toggle__input:focus-visible + .kind-toggle__option {
+  outline: 2px solid $primary-dark;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
