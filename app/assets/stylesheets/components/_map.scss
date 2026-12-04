@@ -1,6 +1,20 @@
-#map {
-  width: 100%;
-  height: 55vh !important;
+// Map de la page Points : full screen
+.points-map-page {
+  #map {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh !important;
+  }
+}
+
+// Map de la page Path : hauteur limitée
+.your-path-page {
+  #map {
+    position: relative;
+    width: 100%;
+    height: 55vh !important;
+  }
 }
 
 #navigate_map {

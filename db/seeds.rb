@@ -1,5 +1,8 @@
-# Generated from sidepath_points_final_images_categorized.csv
-# Keep the original POINTS_OF_INTEREST_PARIS_X structure.
+puts "Cleaning database..."
+
+CategoryPoint.delete_all
+PathPoint.delete_all
+Point.delete_all
 
 POINTS_OF_INTEREST_PARIS_1 = [
   {
@@ -27663,26 +27666,6 @@ POINTS_OF_INTEREST_PARIS_20 = [
   }
 ]
 
-SECRETS_FROM_CSV = [
-  {
-    name: "Les Dalles de la Guillotine (Ancienne Prison de la Grande Roquette)",
-    rating: 3.6,
-    admin_recommendation: true,
-    category: "Architecture",
-    description: <<~DESC.strip,
-      Au croisement de la rue de la Roquette et de la rue Croix-Faubin, juste en face de l'entrée du square de la Roquette, baissez les yeux vers la chaussée pour observer un vestige historique discret et saisissant : les cinq dalles de pierre de la guillotine !
-      C'est à cet endroit précis, devant le portail monumental de l'ancienne prison de la Grande Roquette démolie en 1900, que se dressait l'échafaud pour les exécutions capitales publiques entre 1851 et 1899.
-      Ces cinq dalles rectangulaires incrustées dans le bitume au niveau du passage piéton servaient d'assise stable aux montants de bois de la « Veuve » afin d'éviter qu'elle ne s'enfonce dans les pavés lors des exécutions à l'aube.
-      En levant les yeux en face vers le square, remarquez également le porche d'entrée monumental de l'ancienne prison de la Petite Roquette, seul vestige architectural encore debout de cet ensemble carcéral mythique.
-      Un témoignage insolite et glaçant du vieux Paris judiciaire à observer librement en pleine rue.
-    DESC
-    address: "166 Rue de la Roquette, 75011 Paris",
-    latitude: 48.8576,
-    longitude: 2.3849,
-    image_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Dalles%20guillotine%20Roquette%20Paris.jpg"
-  }
-]
-
 ALL_POINTS = [
   POINTS_OF_INTEREST_PARIS_1,
   POINTS_OF_INTEREST_PARIS_2,
@@ -27731,10 +27714,6 @@ ALL_POINTS.each do |arrondissement|
   arrondissement.each do |poi|
     create_sidepath_point(poi, "highlight")
   end
-end
-
-SECRETS_FROM_CSV.each do |poi|
-  create_sidepath_point(poi, "secret")
 end
 
 # Load the other curated secrets, as in the original seed.
