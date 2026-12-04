@@ -16,12 +16,13 @@
   background: $grey;
 }
 
-#map {
-  position: absolute;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
+.points-map-page {
+  #map {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+  }
 }
 
 // MAP FILTERS
@@ -324,11 +325,51 @@
   opacity: 0.9;
 }
 
-// SECRET POPUP CARD
+// SECRET POPUP — SAME CARD, SECONDARY PURPLE BACKGROUND
 
-.mapboxgl-popup.secret-popup .gem-card {
-  margin: 0;
-  border-radius: 24px;
+.highlight-popup-card--secret {
+  color: #FFFFFF;
+  background: $text;
+}
+
+.highlight-popup-card--secret .highlight-popup-card__category {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.highlight-popup-card--secret .highlight-popup-card__category i {
+  color: #FFFFFF;
+}
+
+.highlight-popup-card--secret .highlight-popup-card__title-row h3 {
+  color: #FFFFFF;
+}
+
+.highlight-popup-card--secret .highlight-popup-card__rating {
+  color: #FFFFFF;
+}
+
+.highlight-popup-card--secret .highlight-popup-card__description {
+  color: #FFFFFF;
+}
+
+.highlight-popup-card--secret .highlight-popup-card__read-more {
+  color: #FFFFFF;
+}
+
+.highlight-popup-card--secret .highlight-popup-card__edit {
+  color: $text;
+  background: #FFFFFF;
+}
+
+.highlight-popup-card--secret .highlight-popup-card__edit:hover {
+  color: $text;
+  opacity: 0.9;
+}
+
+// Keep the popup container purple as well
+.mapboxgl-popup.secret-popup .mapboxgl-popup-content {
+  background: $text;
 }
 
 // MOBILE
