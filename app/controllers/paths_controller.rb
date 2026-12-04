@@ -114,21 +114,21 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   # 3-v1. Shorlister les Highlights situés entre 2 waypoints, pour une topographie complexe.
-  # def highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
-  #   walk_time_in_minutes = walking_time(@path.start_longitude, @path.start_latitude,
-  #                                       @path.end_longitude, @path.end_latitude)
+  def highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
+    walk_time_in_minutes = walking_time(@path.start_longitude, @path.start_latitude,
+                                        @path.end_longitude, @path.end_latitude)
 
-  #   start_polygon_coordinates = [generate_polygon(start_longitude, start_latitude, walk_time_in_minutes)]
-  #   end_polygon_coordinates = [generate_polygon(end_longitude, end_latitude, walk_time_in_minutes)]
+    start_polygon_coordinates = [generate_polygon(start_longitude, start_latitude, walk_time_in_minutes)]
+    end_polygon_coordinates = [generate_polygon(end_longitude, end_latitude, walk_time_in_minutes)]
 
-  #   geojson_start = { type: "Polygon", coordinates: start_polygon_coordinates }.to_json
+    geojson_start = { type: "Polygon", coordinates: start_polygon_coordinates }.to_json
 
-  #   geojson_end = { type: "Polygon", coordinates: end_polygon_coordinates }.to_json
+    geojson_end = { type: "Polygon", coordinates: end_polygon_coordinates }.to_json
 
-  #   pool_array = Point.where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_start)
-  #                     .where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_end)
-  #   return pool_array
-  # end
+    pool_array = Point.where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_start)
+                      .where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_end)
+    return pool_array
+  end
 
   # 3-v2. Shorlister les Highlights situés entre 2 waypoints, pour une topographie simple.
   def highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
@@ -174,13 +174,21 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
     next_waypoint = identify_closest_point(start_longitude, start_latitude, simple_pool)
     ordered_waypoints << next_waypoint
+    # Redéfinir simple_pool depuis le waypoint.
+    simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
 
-    until simple_pool.empty? || (ordered_waypoints.size > 5)
-      simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
-      # simple_pool = simple_pool.reject { |p| p == next_waypoint }
+    until simple_pool.empty?
+      # Exclure le waypoint actuel pour qu'il ne se rappelle pas lui-même.
+      simple_pool -= [next_waypoint]
+      # Retransformer simple_pool en un objt ActiveRecord.
+      ids = simple_pool.pluck(:id)
+      simple_pool = Point.where(id: ids)
+      # Chercher le prochain waypoint et le stocker.
       next_waypoint = identify_closest_point(next_waypoint.longitude, next_waypoint.latitude, simple_pool)
       ordered_waypoints << next_waypoint
-      raise
+      # Redéfinir simple_pool depuis le waypoint.
+      simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+
     end
 
     # En attendant d'avoir complété la fonction on renvoie la liste non-ordonnée

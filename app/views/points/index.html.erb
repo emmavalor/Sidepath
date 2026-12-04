@@ -8,6 +8,7 @@
     kind: point.kind,
     category: point.categories.first&.name || "Other",
     rating: point.rating,
+    admin_recommendation: point.admin_recommendation,
     address: point.address,
     description: point.description,
     image_url: point.image_url,
@@ -40,20 +41,26 @@
 
     <div class="points-map-filters__category">
       <label for="filter-category">Category</label>
-      <select id="filter-category">
-        <option value="all">All categories</option>
-      </select>
+      <div class="points-map-select">
+        <select id="filter-category">
+          <option value="all">All categories</option>
+        </select>
+        <i class="fa-solid fa-chevron-down points-map-select__icon" aria-hidden="true"></i>
+      </div>
     </div>
 
     <div class="points-map-filters__rating">
       <label for="filter-rating">Rating</label>
-      <select id="filter-rating">
-        <option value="0">All ratings</option>
-        <option value="3">3+ / 5</option>
-        <option value="3.5">3.5+ / 5</option>
-        <option value="4">4+ / 5</option>
-        <option value="4.5">4.5+ / 5</option>
-      </select>
+      <div class="points-map-select">
+        <select id="filter-rating">
+          <option value="0">All ratings</option>
+          <option value="3">3+ / 5</option>
+          <option value="3.5">3.5+ / 5</option>
+          <option value="4">4+ / 5</option>
+          <option value="4.5">4.5+ / 5</option>
+        </select>
+        <i class="fa-solid fa-chevron-down points-map-select__icon" aria-hidden="true"></i>
+      </div>
     </div>
 
     <p id="points-count" class="points-map-filters__count">
@@ -130,60 +137,132 @@
       return marker;
     }
 
-    function createPopupContent(point) {
-      const content = document.createElement("div");
-      content.className = "point-map-popup";
+    // POPUP CONTENT
+    function createPopupContent(point, popup) {
+      // SECRET CARD
+      if (point.kind === "secret") {
+        const card = document.createElement("div");
+        card.className = "gem-card";
 
+        const header = document.createElement("header");
+
+        const gemIcon = document.createElement("i");
+        gemIcon.className = "fa-regular fa-gem";
+
+        const title = document.createElement("h4");
+        title.textContent = "Gem along the way";
+
+        const closeButton = document.createElement("button");
+        closeButton.type = "button";
+        closeButton.setAttribute("aria-label", "Close popup");
+        closeButton.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        closeButton.addEventListener("click", () => popup.remove());
+
+        header.append(gemIcon, title, closeButton);
+
+        const description = document.createElement("p");
+        description.textContent = point.description || "";
+
+        card.append(header, description);
+
+        if (point.image_url) {
+          const image = document.createElement("img");
+          image.src = point.image_url;
+          image.alt = "";
+          image.loading = "lazy";
+          card.appendChild(image);
+        }
+
+        return card;
+      }
+
+      // HIGHLIGHT CARD
+      const card = document.createElement("div");
+      card.className = "highlight-popup-card";
+
+      // IMAGE
       if (point.image_url) {
         const image = document.createElement("img");
-        image.className = "point-map-popup__image";
+        image.className = "highlight-popup-card__image";
         image.src = point.image_url;
-        image.alt = point.name || "";
+        image.alt = "";
         image.loading = "lazy";
-        content.appendChild(image);
+        card.appendChild(image);
       }
+
+      // CATEGORY
+      const category = document.createElement("div");
+      category.className = "highlight-popup-card__category";
+
+      const categoryIcon = document.createElement("i");
+      categoryIcon.className = `fa-solid ${iconForCategory(point.category)}`;
+
+      const categoryName = document.createElement("span");
+      categoryName.textContent = point.category || "Other";
+
+      category.append(categoryIcon, categoryName);
+      card.appendChild(category);
+
+      // TITLE AND RECOMMENDATION HEART
+      const titleRow = document.createElement("div");
+      titleRow.className = "highlight-popup-card__title-row";
 
       const title = document.createElement("h3");
       title.textContent = point.name || "Untitled";
-      content.appendChild(title);
+      titleRow.appendChild(title);
 
+      if (
+        point.admin_recommendation === true ||
+        point.admin_recommendation === "true"
+      ) {
+        const heart = document.createElement("i");
+        heart.className = "fa-solid fa-heart highlight-popup-card__heart";
+        heart.setAttribute("aria-label", "Admin recommended");
+        titleRow.appendChild(heart);
+      }
+
+      card.appendChild(titleRow);
+
+      // RATING
       if (point.rating != null && point.rating !== "") {
-        const rating = document.createElement("p");
-        rating.className = "point-map-popup__rating";
-        rating.textContent = `★ ${point.rating} / 5`;
-        content.appendChild(rating);
+        const rating = document.createElement("div");
+        rating.className = "highlight-popup-card__rating";
+
+        const star = document.createElement("i");
+        star.className = "fa-solid fa-star";
+
+        const ratingValue = document.createElement("span");
+        ratingValue.textContent = `${point.rating} / 5`;
+
+        rating.append(star, ratingValue);
+        card.appendChild(rating);
       }
 
-      if (point.category) {
-        const category = document.createElement("p");
-        category.className = "point-map-popup__category";
-        category.textContent = point.category;
-        content.appendChild(category);
-      }
+      // SHORT DESCRIPTION WITH READ MORE
+      const description = document.createElement("p");
+      description.className = "highlight-popup-card__description";
+      description.textContent = point.description || "";
 
-      if (point.address) {
-        const address = document.createElement("p");
-        address.className = "point-map-popup__address";
-        address.textContent = point.address;
-        content.appendChild(address);
-      }
+      const readMore = document.createElement("button");
+      readMore.type = "button";
+      readMore.className = "highlight-popup-card__read-more";
+      readMore.textContent = "Read more";
 
-      if (point.description) {
-        const description = document.createElement("p");
-        description.className = "point-map-popup__description";
-        description.textContent = point.description;
-        content.appendChild(description);
-      }
+      readMore.addEventListener("click", () => {
+        const expanded = description.classList.toggle("is-expanded");
+        readMore.textContent = expanded ? "Read less" : "Read more";
+      });
 
-      if (point.url) {
-        const link = document.createElement("a");
-        link.className = "point-map-popup__link";
-        link.href = point.url;
-        link.textContent = "Discover more";
-        content.appendChild(link);
-      }
+      card.append(description, readMore);
 
-      return content;
+      // EDIT BUTTON - ADD THE EDIT URL WHEN THE ROUTE IS READY
+      const editButton = document.createElement("a");
+      editButton.className = "highlight-popup-card__edit";
+      editButton.href = "#";
+      editButton.textContent = "Edit highlight";
+      card.appendChild(editButton);
+
+      return card;
     }
 
     function initializePointsMap() {
@@ -254,6 +333,7 @@
           kind: point.kind || "highlight",
           category: point.category || "Other",
           rating: Number(point.rating) || 0,
+          admin_recommendation: point.admin_recommendation,
           address: point.address || "",
           description: point.description || "",
           image_url: point.image_url || "",
@@ -476,12 +556,18 @@
 
           const point = feature.properties;
 
-          new mapboxgl.Popup({
+          const popup = new mapboxgl.Popup({
             offset: 12,
-            maxWidth: "300px"
-          })
+            maxWidth: "420px",
+            closeButton: false,
+            className: point.kind === "secret"
+              ? "secret-popup"
+              : "highlight-popup"
+          });
+
+          popup
             .setLngLat(feature.geometry.coordinates)
-            .setDOMContent(createPopupContent(point))
+            .setDOMContent(createPopupContent(point, popup))
             .addTo(map);
         });
 
