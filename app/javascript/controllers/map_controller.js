@@ -48,7 +48,7 @@ export default class extends Controller {
       container: 'map',
       style: 'mapbox://styles/mapbox/streets-v12',
       center: start_coord_array,
-      zoom: 12
+      zoom: 14
     });
 
     this.map.on('load', async () => {

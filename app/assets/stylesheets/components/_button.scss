@@ -3,11 +3,11 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 50px;
+  min-height: 45px;
   padding: 12px 24px;
   border-radius: $btn-border-radius;
   font-size: $font-size-base;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
 
@@ -18,7 +18,7 @@
 
   &:hover {
     box-shadow: $box-shadow;
-    transform: scale(1.02);
+    transform: scale(0.98);
   }
 
   &:disabled {
@@ -55,7 +55,7 @@
 .btn-outline {
   background: $bg-light;
   color: $primary;
-  border: 1px solid $primary;
+  border: 1.5px solid $primary;
 
   &:hover {
     background: $tag-bg;
