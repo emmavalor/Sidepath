@@ -16,7 +16,18 @@
   <%= f.input :description, as: :text, label: "Description",
               input_html: { rows: 4 },
               placeholder: "Décris ce lieu et pourquoi il vaut le détour..." %>
-
+      <div class="rating-field mb-3">
+    <label class="form-label" for="point_rating">Rating</label>
+    <div class="rating-field__body">
+      <i class="fa-solid fa-star rating-field__star"></i>
+      <%= f.range_field :rating, min: 0, max: 5, step: 0.1,
+                        value: point.rating || 0,
+                        class: "rating-field__range",
+                        oninput: "this.nextElementSibling.value = parseFloat(this.value).toFixed(1)" %>
+      <output class="rating-field__value"><%= number_with_precision(point.rating || 0, precision: 1) %></output>
+      <span class="rating-field__max">/ 5</span>
+    </div>
+  </div>
   <%# === Bloc adresse + carte + coordonnées (celui que vous avez déjà) === %>
   <div data-controller="points-form-map"
      data-action="keydown->points-form-map#preventSubmit">
