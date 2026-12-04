@@ -1,5 +1,6 @@
 require 'json'
 require 'open-uri'
+require 'pry-byebug'
 
 class PathsController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :find_path, only: [:show, :edit, :update, :navigation, :user_highlights, :find_highlight, :find_secret, :next_highlight, :destroy] # rubocop:disable Layout/LineLength,Style/SymbolArray
@@ -132,24 +133,23 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   # 3-v2. Shorlister les Highlights situés entre 2 waypoints, pour une topographie simple.
   def highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
     # distance in m between start_address and end_address
-    distance = Geocoder::Calculations.distance_between([start_latitude, start_longitude],
+    start_end_distance = Geocoder::Calculations.distance_between([start_latitude, start_longitude],
                                                        [end_latitude, end_longitude], units: :km)
-    rayon = distance / 2
+    rayon = start_end_distance / 2
     # return [latitude, longitude] of middle point from start_address to end_address
     midpoint = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],
                                                          [end_latitude, end_longitude]])
     # find and return Points where long and lat in polygon coord
     pool_array = Point.near(midpoint, rayon, units: :km)
-    return pool_array
+    points = pool_array.reselect('points.*').reorder(nil)
+    return points
   end
 
   # 4. Identifier le waypoint le plus proche parmi une pool de waypoints.
   def identify_closest_point(start_longitude, start_latitude, pool)
     # On classe les points du plus proche au plus loin à vol d'oiseau.
     # Cette méthode Geocoder prend les paramètres dans l'ordre latitude-longitude !!
-    # Si utilisation de la method "highlights_pool_complex" utiliser la ligne du dessous et commenter "points_ordered_by_distance = pool"
-    # points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km)
-    points_ordered_by_distance = pool
+    points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km)
     # On ne considère que les 10 plus proches, et on cherche le plus proche par walking distance.
     parameter_for_mapbox = "#{start_longitude},#{start_latitude};"
     points_ordered_by_distance[0..9].each do |point|
@@ -171,9 +171,19 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     ordered_waypoints = []
     simple_pool = highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
     # initial_pool = highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
+
     next_waypoint = identify_closest_point(start_longitude, start_latitude, simple_pool)
+    ordered_waypoints << next_waypoint
+
+    until simple_pool.empty? || (ordered_waypoints.size > 5)
+      simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+      # simple_pool = simple_pool.reject { |p| p == next_waypoint }
+      next_waypoint = identify_closest_point(next_waypoint.longitude, next_waypoint.latitude, simple_pool)
+      ordered_waypoints << next_waypoint
+      raise
+    end
 
     # En attendant d'avoir complété la fonction on renvoie la liste non-ordonnée
-    return simple_pool
+    return ordered_waypoints
   end
 end
