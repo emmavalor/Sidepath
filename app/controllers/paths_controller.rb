@@ -78,12 +78,6 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     @path = Path.find(params[:id])
   end
 
-  def path_points
-    @points = @path.points.map do |point|
-      [point.longitude, point.latitude]
-    end
-  end
-
   def create_path_points(points)
     points.each do |point|
       PathPoint.create!(point: point, path: @path)
@@ -91,7 +85,13 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     return points
   end
 
-  # CI-DESSOUS CALCUL DE L'ITINERAIRE
+  def path_points
+    @points = @path.points.map do |point|
+      [point.longitude, point.latitude]
+    end
+  end
+
+  # ITINIRARY CALCUL
 
   # 1. Calculer le temps minimal entre les deux points.
   def walking_time(start_longitude, start_latitude, end_longitude, end_latitude)
@@ -110,51 +110,70 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     data = JSON.parse(data_serialized)
     array_darray = data["features"][0]["geometry"]["coordinates"]
     return array_darray
-
-    # res = Faraday.get(url, contours_minutes: 15, polygons: true, access_token: ENV["MAPBOX_TOKEN"])
-    # geojson = JSON.parse(res.body)["features"].first["geometry"].to_json
   end
 
   # 3-v1. Shorlister les Highlights situés entre 2 waypoints, pour une topographie complexe.
-  def highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
-    walk_time_in_minutes = walking_time(@path.start_longitude, @path.start_latitude,
-                                        @path.end_longitude, @path.end_latitude)
+  # def highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
+  #   walk_time_in_minutes = walking_time(@path.start_longitude, @path.start_latitude,
+  #                                       @path.end_longitude, @path.end_latitude)
 
-    start_polygon_coordinates = [generate_polygon(start_longitude, start_latitude, walk_time_in_minutes)]
-    end_polygon_coordinates = [generate_polygon(end_longitude, end_latitude, walk_time_in_minutes)]
+  #   start_polygon_coordinates = [generate_polygon(start_longitude, start_latitude, walk_time_in_minutes)]
+  #   end_polygon_coordinates = [generate_polygon(end_longitude, end_latitude, walk_time_in_minutes)]
 
-    geojson_start = { type: "Polygon", coordinates: start_polygon_coordinates }.to_json
+  #   geojson_start = { type: "Polygon", coordinates: start_polygon_coordinates }.to_json
 
-    geojson_end = { type: "Polygon", coordinates: end_polygon_coordinates }.to_json
+  #   geojson_end = { type: "Polygon", coordinates: end_polygon_coordinates }.to_json
 
-    pool_array = Point.where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_start)
-                      .where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_end)
-    return pool_array
-  end
+  #   pool_array = Point.where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_start)
+  #                     .where("ST_Covers(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)::geography, lonlat)", geojson_end)
+  #   return pool_array
+  # end
 
   # 3-v2. Shorlister les Highlights situés entre 2 waypoints, pour une topographie simple.
   def highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
-    # find distance between start_address and end_address
-    # place middle point of that distance
-    # generate circle from this point with start_address <-> end_address distance's
-    # find Points with PostGIS
-    # return points array
+    # distance in m between start_address and end_address
+    distance = Geocoder::Calculations.distance_between([start_latitude, start_longitude],
+                                                       [end_latitude, end_longitude], units: :km)
+    rayon = distance / 2
+    # return [latitude, longitude] of middle point from start_address to end_address
+    midpoint = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],
+                                                         [end_latitude, end_longitude]])
+    # find and return Points where long and lat in polygon coord
+    pool_array = Point.near(midpoint, rayon, units: :km)
+    return pool_array
   end
 
   # 4. Identifier le waypoint le plus proche parmi une pool de waypoints.
   def identify_closest_point(start_longitude, start_latitude, pool)
-    if pool.size > 24 #On ne peut pas appeler Mapbox.matrix pour plus de 25 points.
-
+    # On classe les points du plus proche au plus loin à vol d'oiseau.
+    # Cette méthode Geocoder prend les paramètres dans l'ordre latitude-longitude !!
+    # Si utilisation de la method "highlights_pool_complex" utiliser la ligne du dessous et commenter "points_ordered_by_distance = pool"
+    # points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km)
+    points_ordered_by_distance = pool
+    # On ne considère que les 10 plus proches, et on cherche le plus proche par walking distance.
+    parameter_for_mapbox = "#{start_longitude},#{start_latitude};"
+    points_ordered_by_distance[0..9].each do |point|
+      parameter_for_mapbox += "#{point.longitude},#{point.latitude};"
     end
+    parameter_for_mapbox.chop!
+
+    walking_time_url = "https://api.mapbox.com/directions-matrix/v1/mapbox/walking/#{parameter_for_mapbox}?access_token=#{ENV['MAPBOX_KEY']}"
+    data_serialized = URI.parse(walking_time_url).read
+    data = JSON.parse(data_serialized)
+    time_in_seconds_from_start = data["durations"][0]
+
+    index_closest_point = time_in_seconds_from_start.index(time_in_seconds_from_start.min)
+    return points_ordered_by_distance[index_closest_point]
   end
 
   # X. Mettre des waypoints shortlisté dans l'ordre pour l'itinéraire.
   def ordered_highlights(start_longitude, start_latitude, end_longitude, end_latitude)
     ordered_waypoints = []
-    initial_pool = highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
-    # next_waypoint = identify_closest_point (start_longitude, start_latitude, initial_pool)
+    simple_pool = highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
+    # initial_pool = highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
+    next_waypoint = identify_closest_point(start_longitude, start_latitude, simple_pool)
 
     # En attendant d'avoir complété la fonction on renvoie la liste non-ordonnée
-    return initial_pool
+    return simple_pool
   end
 end

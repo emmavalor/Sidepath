@@ -77,5 +77,5 @@ end
 gem "pundit"
 gem "geocoder"
 
-#PostGis
+# PostGis
 gem 'activerecord-postgis'
