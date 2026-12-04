@@ -29,18 +29,16 @@
 
   <div class="row">
     <div class="col-md-6">
-      <%= f.input :latitude, label: "Latitude", placeholder: "ex : 48.8719",
-                  input_html: { step: :any,
-                                data: { points_form_map_target: "latitude",
-                                        action: "input->points-form-map#updatePin" } } %>
+      <%= f.input :latitude, label: "Latitude",
+                  input_html: { readonly: true, tabindex: -1, class: "coordinates-field",
+                                data: { points_form_map_target: "latitude" } } %>
     </div>
     <div class="col-md-6">
-      <%= f.input :longitude, label: "Longitude", placeholder: "ex : 2.3653",
-                  input_html: { step: :any,
-                                data: { points_form_map_target: "longitude",
-                                        action: "input->points-form-map#updatePin" } } %>
+      <%= f.input :longitude, label: "Longitude",
+                  input_html: { readonly: true, tabindex: -1, class: "coordinates-field",
+                                data: { points_form_map_target: "longitude" } } %>
     </div>
-  </div>
+</div>
 </div>
 
   <%= f.input :categories, as: :check_boxes, label: "Catégories",
