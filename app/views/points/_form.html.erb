@@ -1,6 +1,6 @@
 <%= simple_form_for point, html: { class: "point-form" } do |f| %>
   <%= f.error_notification %>
-    <%= f.input :categories, as: :check_boxes, label: "Type of point",
+    <%= f.input :kind, as: :check_boxes, label: "Type of point",
                 collection: [["Highlight", "highlight"], ["Secret", "secret"]],
                 include_hidden: false %>
 
