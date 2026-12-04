@@ -32,6 +32,6 @@
         title: "Start journey" do %>
       <p>Start journey</p>
     <% end %>
-    <button class="btn btn-outline">Customise</button>
+    <%= link_to "Customise", edit_path_path(@path), class: "btn btn-outline" %>
   </div>
 </div>
