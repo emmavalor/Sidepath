@@ -334,3 +334,59 @@
 .rating-field__max {
   color: $text;
 }
+
+// Cœur "Admin recommendation" : gris éteint, rose allumé
+.heart-toggle {
+  position: relative;
+  display: inline-block;
+}
+
+.heart-toggle__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.heart-toggle__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.5rem 1.1rem;
+  background: $bg-light;
+  border: 1px solid $secondary;
+  border-radius: 999px;
+  color: $text;
+  font-weight: 600;
+  cursor: pointer;
+
+  i {
+    font-size: 1.4rem;
+    color: $sheet-handle;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+}
+
+.heart-toggle__on {
+  display: none;
+}
+
+.heart-toggle__input:checked + .heart-toggle__label {
+  i {
+    color: #E65B78;            // même rose que le cœur de la carte
+    transform: scale(1.15);
+  }
+
+  .heart-toggle__on {
+    display: inline;
+  }
+
+  .heart-toggle__off {
+    display: none;
+  }
+}
+
+.heart-toggle__input:focus-visible + .heart-toggle__label {
+  outline: 2px solid $primary-dark;
+  outline-offset: 2px;
+}

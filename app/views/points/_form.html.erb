@@ -32,6 +32,18 @@
   <div data-controller="points-form-map"
      data-action="keydown->points-form-map#preventSubmit">
 
+    <div class="mb-3">
+      <label class="form-label">Admin recommendation</label>
+      <div class="heart-toggle">
+        <%= f.check_box :admin_recommendation, class: "heart-toggle__input" %>
+        <label for="point_admin_recommendation" class="heart-toggle__label">
+          <i class="fa-solid fa-heart"></i>
+          <span class="heart-toggle__off">Not recommended</span>
+          <span class="heart-toggle__on">Recommended</span>
+        </label>
+      </div>
+    </div>
+
   <div class="position-relative">
     <%= f.input :address, label: "Address",
                 placeholder: "ex : 12 Quai de Jemmapes, 75010 Paris",
