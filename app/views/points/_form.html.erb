@@ -1,23 +1,51 @@
-<%= simple_form_for point do |f| %>
+<%= simple_form_for point, html: { class: "point-form" } do |f| %>
   <%= f.error_notification %>
+    <div class="mb-3">
+      <label class="form-label"></label>
+      <div class="kind-toggle">
+        <%= f.radio_button :kind, "highlight", checked: point.kind != "secret", class: "kind-toggle__input" %>
+        <label for="point_kind_highlight" class="kind-toggle__option">Highlight</label>
 
-  <%= f.input :kind, as: :radio_buttons, label: "Type de point",
-              collection: [["Highlight", "highlight"], ["Secret", "secret"]],
-              checked: point.kind.presence || "highlight",
-              wrapper_html: { class: "mb-3" } %>
+        <%= f.radio_button :kind, "secret", checked: point.kind == "secret", class: "kind-toggle__input" %>
+        <label for="point_kind_secret" class="kind-toggle__option">Secret</label>
+      </div>
+    </div>
 
-  <%= f.input :name, label: "Nom du lieu", placeholder: "ex : Canal Saint-Martin" %>
+  <%= f.input :name, label: "POI Name", placeholder: "ex : Canal Saint-Martin" %>
 
   <%= f.input :description, as: :text, label: "Description",
               input_html: { rows: 4 },
               placeholder: "Décris ce lieu et pourquoi il vaut le détour..." %>
-
+      <div class="rating-field mb-3">
+    <label class="form-label" for="point_rating">Rating</label>
+    <div class="rating-field__body">
+      <i class="fa-solid fa-star rating-field__star"></i>
+      <%= f.range_field :rating, min: 0, max: 5, step: 0.1,
+                        value: point.rating || 0,
+                        class: "rating-field__range",
+                        oninput: "this.nextElementSibling.value = parseFloat(this.value).toFixed(1)" %>
+      <output class="rating-field__value"><%= number_with_precision(point.rating || 0, precision: 1) %></output>
+      <span class="rating-field__max">/ 5</span>
+    </div>
+  </div>
   <%# === Bloc adresse + carte + coordonnées (celui que vous avez déjà) === %>
   <div data-controller="points-form-map"
      data-action="keydown->points-form-map#preventSubmit">
 
+    <div class="mb-3">
+      <label class="form-label">Admin recommendation</label>
+      <div class="heart-toggle">
+        <%= f.check_box :admin_recommendation, class: "heart-toggle__input" %>
+        <label for="point_admin_recommendation" class="heart-toggle__label">
+          <i class="fa-solid fa-heart"></i>
+          <span class="heart-toggle__off">Not recommended</span>
+          <span class="heart-toggle__on">Recommended</span>
+        </label>
+      </div>
+    </div>
+
   <div class="position-relative">
-    <%= f.input :address, label: "Adresse",
+    <%= f.input :address, label: "Address",
                 placeholder: "ex : 12 Quai de Jemmapes, 75010 Paris",
                 input_html: { autocomplete: "off",
                               data: { points_form_map_target: "input",
@@ -41,14 +69,15 @@
 </div>
 </div>
 
-  <%= f.input :categories, as: :check_boxes, label: "Catégories",
-              collection: ["Architecture", "Street Art", "Gastronomie", "Nature", "Histoire", "Insolite"],
-              include_hidden: false %>
+  <%= f.association :categories, as: :check_boxes, label: "Categories",
+                  collection: Category.order(:name), label_method: :name,
+                  include_hidden: false,
+                  input_html: { class: "checkbox" } %>
 
-  <%= f.input :image_url, as: :url, label: "URL de l'image", placeholder: "https://..." %>
+  <%= f.input :image_url, as: :url, label: "Image URL", placeholder: "https://..." %>
 
   <div class="d-flex gap-2 mt-4">
     <%= f.button :submit, submit_label, class: "btn btn-primary" %>
-    <%= link_to "Annuler", cancel_path, class: "btn btn-outline-secondary" %>
+    <%= link_to "Cancel", cancel_path, class: "btn btn-outline-secondary" %>
   </div>
 <% end %>

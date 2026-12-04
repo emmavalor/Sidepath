@@ -11,9 +11,13 @@ class Point < ApplicationRecord
   validates :address, presence: true, if: :highlight?
   validates :image_url, presence: true, unless: :secret?
   validates :latitude, :longitude, numericality: true
-  validates :rating, numericality: true, allow_nil: true
+  validates :rating, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 5 }, allow_nil: true
   validates :kind, inclusion: { in: ["highlight", "secret"],
                                 message: "%<value> is not a valid point type, please enter highlight or secret" }
+
+  validates :description, length: { minimum: 700, maximum: 7000 }, if: :highlight?
+  validates :description, length: { minimum: 200, maximum: 700 },  if: :secret?
+
 
   before_save :sync_lonlat, if: :coordinates_changed?
 

@@ -14,12 +14,13 @@
         <p class="point-description"><%= @point.description %></p>
         <h5>Coordinates : <%= @point.latitude %>, <%= @point.longitude %></h5>
         <h5>Categories :</h5>
-          <% if @point.categories.present? %>
-            @point.categories.each do |category|
-              <p><%= category %></p>
-          <% else %>
-            <p>No categories yet</p>
+        <% if @point.categories.any? %>
+          <% @point.categories.each do |category| %>
+            <p><%= category.name %></p>
           <% end %>
+        <% else %>
+          <p>No categories yet</p>
+        <% end %>
       </div>
     </div>
 
