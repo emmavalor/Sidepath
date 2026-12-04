@@ -1,0 +1,25 @@
+.highlight-map-marker {
+  box-sizing: border-box;
+  position: relative;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #6546E8;
+  border: 2px solid #6546E8;
+  border-radius: 50%;
+
+  color: #FCFBFC;
+  font-size: 20px;
+
+  cursor: pointer;
+
+  i {
+    display: block;
+    line-height: 1;
+  }
+}
