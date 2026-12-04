@@ -1,0 +1,20 @@
+// Page Customise : liste des highlights
+.customise-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.customise-heading {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: $text;
+}
+
+.customise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

@@ -1,2 +1,27 @@
-<h1>Paths#edit</h1>
-<p>Find me in app/views/paths/edit.html.erb</p>
+<div class="your-path-page">
+  <%= render "shared/breadcrumb", back_path: path_path(@path) %>
+
+  <%= form_with model: @path, url: path_path(@path), method: :patch, class: "path customise-form" do |f| %>
+    <%= hidden_field_tag "path[point_ids][]", "" %>
+
+    <h2 class="customise-heading"><%= pluralize(@points.size, "highlight") %> on your route</h2>
+
+    <div class="customise-list">
+      <% @points.each do |point| %>
+        <label class="highlight-selected" for="point_<%= point.id %>">
+          <% if point.image_url.present? %>
+            <img src="<%= point.image_url %>" alt="<%= point.name %>">
+          <% end %>
+          <div>
+            <h5><%= point.name %></h5>
+            <p><%= point.categories.first&.name || "Other" %></p>
+          </div>
+          <%= check_box_tag "path[point_ids][]", point.id, true,
+                            id: "point_#{point.id}", class: "checkbox" %>
+        </label>
+      <% end %>
+    </div>
+
+    <%= f.submit "Update path", class: "btn btn-primary" %>
+  <% end %>
+</div>
