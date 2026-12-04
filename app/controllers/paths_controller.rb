@@ -8,7 +8,7 @@ class PathsController < ApplicationController
     @page_name = "Your path"
     path_points
     authorize @path
-    highlights_pool(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
+
   end
 
   def new
@@ -22,7 +22,7 @@ class PathsController < ApplicationController
     @path.user = current_user
     # st_martin = Point.find(96)
     # opera = Point.find(18)
-    points = highlights_pool(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
+    points = ordered_highlights(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
 
     authorize @path
 
@@ -82,6 +82,15 @@ class PathsController < ApplicationController
     @path = Path.find(params[:id])
   end
 
+  def path_points
+    @points = @path.points.map do |point|
+      [point.longitude, point.latitude]
+    end
+  end
+
+
+  # CI-DESSOUS CALCUL DE L'ITINERAIRE
+
   # 1. Calculer le temps minimal entre les deux points.
   def walking_time(start_longitude, start_latitude, end_longitude, end_latitude)
     walking_time_url = "https://api.mapbox.com/directions-matrix/v1/mapbox/walking/#{start_longitude},#{start_latitude};#{end_longitude},#{end_latitude}?access_token=#{ENV['MAPBOX_KEY']}"
@@ -104,8 +113,8 @@ class PathsController < ApplicationController
     # geojson = JSON.parse(res.body)["features"].first["geometry"].to_json
   end
 
-  # Fonction qui doit lister les Highlights situés entre 2 waypoints.
-  def highlights_pool(start_longitude, start_latitude, end_longitude, end_latitude)
+  # 3-v1. Shorlister les Highlights situés entre 2 waypoints, pour une topographie complexe.
+  def highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
     walk_time_in_minutes = walking_time(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
 
     start_polygon_coordinates = [generate_polygon(start_longitude, start_latitude, walk_time_in_minutes)]
@@ -125,9 +134,30 @@ class PathsController < ApplicationController
     return pool_array
   end
 
-  def path_points
-    @points = @path.points.map do |point|
-      [point.longitude, point.latitude]
+  # 3-v2. Shorlister les Highlights situés entre 2 waypoints, pour une topographie simple.
+  def highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
+
+  end
+
+  # 4. Identifier le waypoint le plus proche parmi une pool de waypoints.
+  def identify_closest_point(start_longitude, start_latitude, pool)
+
+    if pool.size > 24 #On ne peut pas appeler Mapbox.matrix pour plus de 25 points.
+
     end
   end
+
+  # X. Mettre des waypoints shortlisté dans l'ordre pour l'itinéraire.
+  def ordered_highlights(start_longitude, start_latitude, end_longitude, end_latitude)
+
+    ordered_waypoints = []
+    initial_pool = highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
+    # next_waypoint = identify_closest_point (start_longitude, start_latitude, initial_pool)
+
+
+    # En attendant d'avoir complété la fonction on renvoie la liste non-ordonnée
+    return initial_pool
+
+  end
+
 end
