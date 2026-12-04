@@ -1,8 +1,9 @@
 <%= simple_form_for point, html: { class: "point-form" } do |f| %>
   <%= f.error_notification %>
-    <%= f.input :kind, as: :check_boxes, label: "Type of point",
-                collection: [["Highlight", "highlight"], ["Secret", "secret"]],
-                include_hidden: false %>
+    <%= f.input :kind, as: :radio_buttons, label: "Type of point",
+            collection: [["Highlight", "highlight"], ["Secret", "secret"]],
+            checked: point.kind.presence || "highlight",
+            input_html: { class: "checkbox" } %>
 
   <%= f.input :name, label: "Nom du lieu", placeholder: "ex : Canal Saint-Martin" %>
 
@@ -39,9 +40,10 @@
 </div>
 </div>
 
-  <%= f.input :categories, as: :check_boxes, label: "Catégories",
-              collection: ["Architecture", "Street Art", "Gastronomie", "Nature", "Histoire", "Insolite"],
-              include_hidden: false %>
+  <%= f.association :categories, as: :check_boxes, label: "Categories",
+                  collection: Category.order(:name), label_method: :name,
+                  include_hidden: false,
+                  input_html: { class: "checkbox" } %>
 
   <%= f.input :image_url, as: :url, label: "URL de l'image", placeholder: "https://..." %>
 

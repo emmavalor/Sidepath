@@ -189,9 +189,56 @@
   display: none;
 }
 
-.point-form .checkbox {
-  width: 18px;
-  height: 18px;
-  border-width: 2px;
-  border-radius: 5px;
+// Cases : nos couleurs, jamais le vert Bootstrap
+.point-form .form-check-input.checkbox {
+  width: 1em;
+  height: 1em;
+  background-color: $bg-light;
+  background-image: none;
+  border: 2px solid $primary;
+  border-radius: 4px;
+
+  &:checked,
+  &.is-valid:checked,
+  &.is-invalid:checked {
+    background-color: $primary;
+    border-color: $primary;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100%;
+  }
+
+  &:focus {
+    box-shadow: none;
+  }
+}
+
+// Champs texte "valides" : plus de bordure verte ni de coche verte
+.point-form .form-control.is-valid,
+.point-form .form-select.is-valid {
+  border-color: var(--bs-border-color);
+  background-image: none;
+  padding-right: 0.75rem;
+}
+// Texte des cases : couleur normale, jamais le vert "valide"
+.point-form .form-check-input.is-valid ~ .form-check-label {
+  color: $text;
+}
+
+// Une ligne = case + texte, centrés verticalement
+.point-form .form-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0;
+}
+
+.point-form .form-check-input.checkbox {
+  margin: 0;
+  float: none;
+}
+
+.point-form .form-check-label {
+  margin: 0;
 }
