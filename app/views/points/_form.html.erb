@@ -1,10 +1,8 @@
 <%= simple_form_for point, html: { class: "point-form" } do |f| %>
   <%= f.error_notification %>
-
-  <%= f.input :kind, as: :radio_buttons, label: "Type de point",
-              collection: [["Highlight", "highlight"], ["Secret", "secret"]],
-              checked: point.kind.presence || "highlight",
-              wrapper_html: { class: "mb-3" } %>
+    <%= f.input :categories, as: :check_boxes, label: "Type of point",
+                collection: [["Highlight", "highlight"], ["Secret", "secret"]],
+                include_hidden: false %>
 
   <%= f.input :name, label: "Nom du lieu", placeholder: "ex : Canal Saint-Martin" %>
 
