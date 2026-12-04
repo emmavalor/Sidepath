@@ -76,6 +76,7 @@ end
 # Own gems
 gem "pundit"
 gem "geocoder"
+gem 'pry-byebug'
 
 # PostGis
 gem 'activerecord-postgis'

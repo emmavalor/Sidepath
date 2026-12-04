@@ -1,5 +1,6 @@
 require 'json'
 require 'open-uri'
+require 'pry-byebug'
 
 class PathsController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :find_path, only: [:show, :edit, :update, :navigation, :user_highlights, :find_highlight, :find_secret, :next_highlight, :destroy] # rubocop:disable Layout/LineLength,Style/SymbolArray
@@ -134,7 +135,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     # distance in m between start_address and end_address
     start_end_distance = Geocoder::Calculations.distance_between([start_latitude, start_longitude],
                                                        [end_latitude, end_longitude], units: :km)
-    rayon = (start_end_distance / 2)
+    rayon = start_end_distance / 2
     # return [latitude, longitude] of middle point from start_address to end_address
     midpoint = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],
                                                          [end_latitude, end_longitude]])
@@ -148,10 +149,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   def identify_closest_point(start_longitude, start_latitude, pool)
     # On classe les points du plus proche au plus loin à vol d'oiseau.
     # Cette méthode Geocoder prend les paramètres dans l'ordre latitude-longitude !!
-    # Si utilisation de la method "highlights_pool_complex" utiliser la ligne du dessous et commenter "points_ordered_by_distance = pool"
     points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km)
-    # points_ordered_by_distance = pool
-
     # On ne considère que les 10 plus proches, et on cherche le plus proche par walking distance.
     parameter_for_mapbox = "#{start_longitude},#{start_latitude};"
     points_ordered_by_distance[0..9].each do |point|
