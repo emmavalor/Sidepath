@@ -197,4 +197,72 @@ export default class extends Controller {
       this.showInstruction();
     }
   }
+
+    // =========================================
+  // Secret Markers
+  // =========================================
+
+  addSecretMarkers(secrets) {
+    secrets.forEach((secret) => {
+      const markerElement = document.createElement("div");
+
+      markerElement.className = "secret-map-marker";
+      markerElement.innerHTML = '<i class="fa-regular fa-gem"></i>';
+
+      new mapboxgl.Marker({
+        element: markerElement,
+        anchor: "center"
+      })
+        .setLngLat([secret.longitude, secret.latitude])
+        .addTo(this.map);
+    });
+  }
+
+  // =========================================
+  // Highlight Markers
+  // =========================================
+
+  addHighlightMarkers(highlights) {
+    const categoryIcons = {
+      "Architecture": "fa-building",
+      "History": "fa-book-open",
+      "Memory": "fa-monument",
+      "Industry": "fa-industry",
+      "Legend": "fa-dragon",
+      "Literature": "fa-book",
+      "Art": "fa-palette",
+      "Cinema": "fa-film",
+      "Music": "fa-music",
+      "Personality": "fa-user",
+      "Passage & Courtyard": "fa-door-open",
+      "Nature": "fa-leaf",
+      "Sport": "fa-futbol",
+      "Science": "fa-flask",
+      "Religion": "fa-place-of-worship",
+      "Politics": "fa-landmark",
+      "Food": "fa-utensils",
+      "Fun Fact": "fa-lightbulb",
+      "Transport": "fa-train",
+      "Viewpoint": "fa-binoculars",
+      "Street Art": "fa-spray-can"
+    };
+
+    highlights.forEach((highlight) => {
+      const markerElement = document.createElement("div");
+
+      markerElement.className = "highlight-map-marker";
+
+      const category = highlight.category?.toLowerCase();
+      const iconClass = categoryIcons[highlight.category] || "fa-location-dot";
+
+      markerElement.innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
+
+      new mapboxgl.Marker({
+        element: markerElement,
+        anchor: "center"
+      })
+        .setLngLat([highlight.longitude, highlight.latitude])
+        .addTo(this.map);
+    });
+  }
 }
