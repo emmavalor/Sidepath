@@ -84,3 +84,25 @@
   border-radius: 50%;
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
 }
+
+.nav-recenter {
+  position: absolute;
+  top: 20px;
+  right: 10px;
+  z-index: 100;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $bg-light;
+  color: $primary;
+  border: 1px solid $tag-bg;
+  border-radius: 12px;
+  box-shadow: $shadow-card;
+  cursor: pointer;
+}
+
+.container_navigate .nav-sheet_summary {
+  padding-right: 56px;
+}

@@ -15,6 +15,13 @@
   <div class="nav-sheet"
        data-controller="handle"
        data-handle-length-value="<%= @path.points.length %>">
+
+       <button type="button" class="nav-recenter"
+          data-action="click->navigate#recenter"
+          aria-label="Back to my position">
+          <i class="fa-solid fa-location-crosshairs"></i>
+        </button>
+
     <div class="nav-sheet_handle"
          data-action="click->handle#toggle"></div>
     <div class="nav-sheet_summary">

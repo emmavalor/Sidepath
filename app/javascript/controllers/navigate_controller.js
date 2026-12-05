@@ -382,6 +382,11 @@ export default class extends Controller {
     this.displayInstructions();
   }
 
+  recenter() {
+    if (!this.userMarker) return;
+    this.map.easeTo({ center: this.userMarker.getLngLat(), zoom: 17, duration: 800 });
+  }
+
   updateMapView(coordinates, heading) {
     this.map.easeTo({
       center: coordinates,
