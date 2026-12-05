@@ -77,6 +77,7 @@ end
 gem "pundit"
 gem "geocoder"
 gem 'pry-byebug'
+gem "ruby-vips", "~> 2.3"
 
 # PostGis
 # gem 'activerecord-postgis'
