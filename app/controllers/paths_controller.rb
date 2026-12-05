@@ -162,7 +162,10 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   def identify_closest_point(start_longitude, start_latitude, pool)
     # On classe les points du plus proche au plus loin à vol d'oiseau.
     # Cette méthode Geocoder prend les paramètres dans l'ordre latitude-longitude !!
-    points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km)
+    # points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km)
+    points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km).limit(10).to_a
+    return nil if points_ordered_by_distance.empty?
+
     # On ne considère que les 10 plus proches, et on cherche le plus proche par walking distance.
     parameter_for_mapbox = "#{start_longitude},#{start_latitude};"
     points_ordered_by_distance[0..9].each do |point|
@@ -186,6 +189,8 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     # initial_pool = highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
 
     next_waypoint = identify_closest_point(start_longitude, start_latitude, simple_pool)
+    return ordered_waypoints if next_waypoint.nil?
+
     ordered_waypoints << next_waypoint
     # Redéfinir simple_pool depuis le waypoint.
     simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
@@ -198,6 +203,8 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
       simple_pool = Point.where(id: ids)
       # Chercher le prochain waypoint et le stocker.
       next_waypoint = identify_closest_point(next_waypoint.longitude, next_waypoint.latitude, simple_pool)
+      break if next_waypoint.nil?
+
       ordered_waypoints << next_waypoint
       # Redéfinir simple_pool depuis le waypoint.
       simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
