@@ -163,17 +163,17 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     # On classe les points du plus proche au plus loin à vol d'oiseau.
     # Cette méthode Geocoder prend les paramètres dans l'ordre latitude-longitude !!
     # points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km)
-    points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km).limit(10).to_a
+    points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km).limit(4).to_a
     return nil if points_ordered_by_distance.empty?
 
     # On ne considère que les 10 plus proches, et on cherche le plus proche par walking distance.
     parameter_for_mapbox = "#{start_longitude},#{start_latitude};"
-    points_ordered_by_distance[0..9].each do |point|
+    points_ordered_by_distance[0..3].each do |point|
       parameter_for_mapbox += "#{point.longitude},#{point.latitude};"
     end
     parameter_for_mapbox.chop!
 
-    walking_time_url = "https://api.mapbox.com/directions-matrix/v1/mapbox/walking/#{parameter_for_mapbox}?access_token=#{ENV['MAPBOX_KEY']}"
+    walking_time_url = "https://api.mapbox.com/directions-matrix/v1/mapbox/walking/#{parameter_for_mapbox}?sources=0&destinations=1;2;3;4&access_token=#{ENV['MAPBOX_KEY']}"
     data_serialized = URI.parse(walking_time_url).read
     data = JSON.parse(data_serialized)
     time_in_seconds_from_start = data["durations"][0]
@@ -187,7 +187,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     # On classe les points du plus proche au plus loin à vol d'oiseau.
     # Cette méthode Geocoder prend les paramètres dans l'ordre latitude-longitude !!
     # points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km)
-    points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km).limit(10).to_a
+    points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km).limit(5).to_a
 
     # On retourne le plus proche
     return points_ordered_by_distance[0]
@@ -207,6 +207,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
 
     until simple_pool.empty?
+
       # Exclure le waypoint actuel pour qu'il ne se rappelle pas lui-même.
       simple_pool -= [next_waypoint]
       # Retransformer simple_pool en un objt ActiveRecord.
