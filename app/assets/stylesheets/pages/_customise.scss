@@ -7,14 +7,26 @@
 
 .customise-heading {
   margin: 0;
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 500;
   line-height: 1.2;
   color: $text;
+  text-align: center;
 }
 
 .customise-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.customise-list .highlight-selected {
+  box-shadow: $shadow-card;
+
+  // Titre sur 1 ligne, coupé par "…" : toutes les cartes ont la même hauteur
+  h5 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
 }

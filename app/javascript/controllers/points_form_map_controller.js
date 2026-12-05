@@ -18,6 +18,10 @@ export default class extends AutocompleteController {
       zoom: 12
     })
 
+    this.map.addControl(new mapboxgl.GeolocateControl({
+      positionOptions: { enableHighAccuracy: true }
+    }), "top-right")
+
     // Clic sur la carte : écrit la position dans les champs, puis place le pin
     this.map.on("click", (event) => {
       this.updateInputs(event.lngLat)
