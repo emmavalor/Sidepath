@@ -15,8 +15,8 @@ class Point < ApplicationRecord
   validates :kind, inclusion: { in: ["highlight", "secret"],
                                 message: "%<value> is not a valid point type, please enter highlight or secret" }
 
-  validates :description, length: { minimum: 700, maximum: 7000 }, if: :highlight?
-  validates :description, length: { minimum: 200, maximum: 700 },  if: :secret?
+  # validates :description, length: { minimum: 700, maximum: 7000 }, if: :highlight?
+  # validates :description, length: { minimum: 200, maximum: 700 },  if: :secret?
 
 
   before_save :sync_lonlat, if: :coordinates_changed?
