@@ -158,8 +158,8 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     return points
   end
 
-  # 4. Identifier le waypoint le plus proche parmi une pool de waypoints.
-  def identify_closest_point(start_longitude, start_latitude, pool)
+  # 4-v1. Identifier le waypoint le plus proche parmi une pool de waypoints (par walking time)
+  def identify_closest_point_complex(start_longitude, start_latitude, pool)
     # On classe les points du plus proche au plus loin à vol d'oiseau.
     # Cette méthode Geocoder prend les paramètres dans l'ordre latitude-longitude !!
     # points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km)
@@ -180,6 +180,17 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
     index_closest_point = time_in_seconds_from_start.index(time_in_seconds_from_start.min)
     return points_ordered_by_distance[index_closest_point]
+  end
+
+  # 4-v2. Identifier le waypoint le plus proche parmi une pool de waypoint (par vol d'oiseau)
+  def identify_closest_point(start_longitude, start_latitude, pool)
+    # On classe les points du plus proche au plus loin à vol d'oiseau.
+    # Cette méthode Geocoder prend les paramètres dans l'ordre latitude-longitude !!
+    # points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km)
+    points_ordered_by_distance = pool.near([start_latitude, start_longitude], 2, units: :km).limit(10).to_a
+
+    # On retourne le plus proche
+    return points_ordered_by_distance[0]
   end
 
   # X. Mettre des waypoints shortlisté dans l'ordre pour l'itinéraire.
