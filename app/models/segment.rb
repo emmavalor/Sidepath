@@ -1,5 +1,6 @@
 class Segment < ApplicationRecord
-  has_many :points, dependent: :nullify # ou :destroy si supprimer le segment supprime les points
+  belongs_to :point_a, class_name: "Point"
+  belongs_to :point_b, class_name: "Point"
 
   validate :must_have_two_distinct_points
 

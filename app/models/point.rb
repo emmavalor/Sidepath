@@ -6,7 +6,9 @@ class Point < ApplicationRecord
   has_many :category_points
   has_many :categories, through: :category_points
   has_many :collection_secrets
-  belongs_to :segment, optional: true
+
+  has_many :segments_as_point_a, class_name: "Segment", foreign_key: :point_a_id, dependent: :destroy
+  has_many :segments_as_point_b, class_name: "Segment", foreign_key: :point_b_id, dependent: :destroy
 
   validates :name, :description, :latitude, :longitude, :kind, presence: true
   validates :address, presence: true, if: :highlight?
@@ -30,12 +32,17 @@ class Point < ApplicationRecord
   def secret?
     kind == "secret"
   end
-  
-  # Méthode pour trouver l'autre extrémité si segment
-  def segment_other_point
-    return nil unless segment
-    segment.points.where.not(id: id).first
+
+  # Méthode pour trouver à quel segment appartient le point.
+  def segments
+    Segment.where(point_a_id: id).or(Segment.where(point_b_id: id))
   end
+
+  def connected_points
+    Point.where(id: segments.select(:point_a_id))
+         .or(Point.where(id: segments.select(:point_b_id)))
+         .where.not(id: id)
+  end 
 
   private
 

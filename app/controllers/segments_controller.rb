@@ -2,15 +2,12 @@ class SegmentsController < ApplicationController
   def index
   end
 
-  def new
-    @segment = Segment.new
-    @point = Point.find(params[:format])
-    authorize @segment
-    raise
+  def show
   end
 
-
-  def show
+  def new
+    @segment = Segment.new
+    authorize @segment
   end
 
   def create

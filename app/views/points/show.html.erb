@@ -12,6 +12,7 @@
         <p class="point-address"><%= @point.address %></p>
         <p class="point-description"><%= @point.description %></p>
         <h5>Coordinates : <%= @point.latitude %>, <%= @point.longitude %></h5>
+
         <h5>Categories :</h5>
         <% if @point.categories.any? %>
           <% @point.categories.each do |category| %>
@@ -20,6 +21,14 @@
         <% else %>
           <p>No categories yet</p>
         <% end %>
+
+        <h5>Segment with :</h5>
+        <% if @point.segments.empty? %>
+          <p>No segment with this point</p>
+        <% else %>
+          <%= @point.connected_points %>
+        <% end %>
+
       </div>
     </div>
 
@@ -36,10 +45,10 @@
       <%= link_to "Back to Points Index", points_path if policy(Point).index? %>
       </div>
     <div class="point-show-button point-show-button-edit">
-      <% if @point.segment_id.present? %>
-        <%= link_to "Supprimer le segment associé", segment_path(@point.segment), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"} if policy(Point).edit? %>
+      <% if @point.segments.empty? %>
+        <%= link_to "Créer un segment avec ce point", duplicate_new_point_path(@point) if policy(Point).edit? %>
       <% else %>
-        <%= link_to "Créer un segment avec ce point", new_segment_path(@point) if policy(Point).edit? %>
+        <%= link_to "Supprimer le segment associé à ce point", segment_path(@point.segment), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"} if policy(Point).edit? %>
       <% end %>
     </div>
   </div>

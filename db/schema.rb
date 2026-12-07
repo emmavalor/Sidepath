@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_155952) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_215256) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -74,14 +74,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_155952) do
     t.datetime "updated_at", null: false
     t.boolean "admin_recommendation", default: false, null: false
     t.geography "lonlat", limit: {:srid=>4326, :type=>"st_point", :geographic=>true}
-    t.bigint "segment_id"
     t.index ["lonlat"], name: "index_points_on_lonlat", using: :gist
-    t.index ["segment_id"], name: "index_points_on_segment_id"
   end
 
   create_table "segments", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "point_a_id", null: false
+    t.bigint "point_b_id", null: false
+    t.index ["point_a_id"], name: "index_segments_on_point_a_id"
+    t.index ["point_b_id"], name: "index_segments_on_point_b_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -104,5 +106,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_155952) do
   add_foreign_key "path_points", "paths"
   add_foreign_key "path_points", "points"
   add_foreign_key "paths", "users"
-  add_foreign_key "points", "segments"
+  add_foreign_key "segments", "points", column: "point_a_id"
+  add_foreign_key "segments", "points", column: "point_b_id"
 end
