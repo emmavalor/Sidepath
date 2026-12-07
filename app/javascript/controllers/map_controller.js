@@ -50,7 +50,23 @@ export default class extends Controller {
       container: 'map',
       style: 'mapbox://styles/mapbox/streets-v12',
       center: start_coord_array,
-      zoom: 14
+      zoom: 14,
+      config: {
+        basemap: {
+          showPointOfInterestLabels: false
+        }
+      }
+    });
+
+    this.map.on("load", () => {
+      const layers = this.map.getStyle().layers;
+
+      layers.forEach((layer) => {
+        // Masque toutes les couches dont l'ID ou la source-layer contient "poi"
+        if (layer.id.includes("poi") || layer["source-layer"] === "poi_label") {
+          this.map.setLayoutProperty(layer.id, "visibility", "none");
+        }
+      });
     });
 
     // Remove the GPS in the Your path Page
