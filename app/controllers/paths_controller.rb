@@ -18,17 +18,20 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def create
+    next_id = Path.last.id + 1
     @path = Path.new(path_params)
     @path.user = current_user
+    @path.associated_path = next_id
+    @path.kind = "recommended"
 
-    # On récupère les points intermédiaires : "points" = itinéraire recommended, "points_shorter" = itinéraire plus court.
-    points = ordered_highlights(:points_pool_simple, @path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
-    points_shorter = ordered_highlights(:points_pool_simple_narrow, @path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
-
+    # Récupère points intermédiaires : "points" = itinéraire recommended, "points_shorter" = itinéraire plus court.
+    points = ordered_highlights(:points_pool_simple, @path.start_longitude, @path.start_latitude,
+                                @path.end_longitude, @path.end_latitude)
     authorize @path
 
     if @path.save
       create_path_points(points)
+      create_shorter_path(@path.associated_path)
       redirect_to path_path(@path)
     else
       render json: { errors: @path.errors.full_messages }, status: :unprocessable_entity
@@ -65,22 +68,6 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     authorize @path
   end
 
-  def user_highlights
-    authorize @path
-  end
-
-  def find_highlight
-    authorize @path
-  end
-
-  def find_secret
-    authorize @path
-  end
-
-  def next_highlight
-    authorize @path
-  end
-
   def destroy
     authorize @path
   end
@@ -95,6 +82,22 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
   def find_path
     @path = Path.find(params[:id])
+  end
+
+  def create_shorter_path(associated_path)
+    @shorter_path = Path.new(path_params)
+    @shorter_path.user = current_user
+    @shorter_path.associated_path = associated_path
+    @shorter_path.kind = "shorter"
+
+    points_shorter = ordered_highlights(:points_pool_simple_narrow, @shorter_path.start_longitude,
+                                        @shorter_path.start_latitude, @shorter_path.end_longitude, @shorter_path.end_latitude)
+
+    if @shorter_path.save
+      create_path_points(points_shorter)
+    else
+      render json: { errors: @shorter_path.errors.full_messages }, status: :unprocessable_entity
+    end
   end
 
   def create_path_points(points)
