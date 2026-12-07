@@ -20,7 +20,10 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   def create
     @path = Path.new(path_params)
     @path.user = current_user
-    points = ordered_highlights(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
+
+    # On récupère les points intermédiaires : "points" = itinéraire recommended, "points_shorter" = itinéraire plus court.
+    points = ordered_highlights(:points_pool_simple, @path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
+    points_shorter = ordered_highlights(:points_pool_simple_narrow, @path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
 
     authorize @path
 
@@ -224,9 +227,9 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   # X. Mettre des waypoints shortlisté dans l'ordre pour l'itinéraire.
-  def ordered_highlights(start_longitude, start_latitude, end_longitude, end_latitude)
+  def ordered_highlights(method_name, start_longitude, start_latitude, end_longitude, end_latitude)
     ordered_waypoints = []
-    simple_pool = points_pool_simple_narrow(start_longitude, start_latitude, end_longitude, end_latitude)
+    simple_pool = send(method_name, start_longitude, start_latitude, end_longitude, end_latitude)
     # initial_pool = points_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
 
     next_waypoint = identify_closest_point(start_longitude, start_latitude, simple_pool)
@@ -234,7 +237,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
     ordered_waypoints << next_waypoint
     # Redéfinir simple_pool depuis le waypoint.
-    simple_pool = points_pool_simple_narrow(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+    simple_pool = send(method_name, next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
 
     until simple_pool.empty?
 
@@ -249,7 +252,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
       ordered_waypoints << next_waypoint
       # Redéfinir simple_pool depuis le waypoint.
-      simple_pool = points_pool_simple_narrow(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+      simple_pool = send(method_name, next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
 
     end
 
