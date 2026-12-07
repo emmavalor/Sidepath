@@ -1,4 +1,7 @@
-<div class="your-path-page" data-controller="map" data-map-points-value="<%= @points %>">
+<div class="your-path-page"
+     data-controller="map"
+     data-map-highlights-value="<%= @highlights %>"
+     data-map-secrets-value="<%= @secrets.to_json %>">
   <%= render "shared/breadcrumb" %>
 
   <div class="path path-nav-info">
