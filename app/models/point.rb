@@ -6,6 +6,7 @@ class Point < ApplicationRecord
   has_many :category_points
   has_many :categories, through: :category_points
   has_many :collection_secrets
+  belongs_to :segment, optional: true
 
   validates :name, :description, :latitude, :longitude, :kind, presence: true
   validates :address, presence: true, if: :highlight?
@@ -18,8 +19,9 @@ class Point < ApplicationRecord
   # validates :description, length: { minimum: 700, maximum: 7000 }, if: :highlight?
   # validates :description, length: { minimum: 200, maximum: 700 },  if: :secret?
 
-
   before_save :sync_lonlat, if: :coordinates_changed?
+
+  after_destroy :destroy_associated_segment
 
   def highlight?
     kind == "highlight"
@@ -28,7 +30,12 @@ class Point < ApplicationRecord
   def secret?
     kind == "secret"
   end
-
+  
+  # Méthode pour trouver l'autre extrémité si segment
+  def segment_other_point
+    return nil unless segment
+    segment.points.where.not(id: id).first
+  end
 
   private
 
@@ -44,4 +51,9 @@ class Point < ApplicationRecord
       self.lonlat = nil
     end
   end
+
+  def destroy_associated_segment
+    segment.destroy if segment.present? && !segment.destroyed?
+  end
+
 end
