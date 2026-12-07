@@ -30,7 +30,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     authorize @path
 
     if @path.save
-      create_path_points(points)
+      create_path_points(points, @path)
       create_shorter_path(@path.associated_path)
       redirect_to path_path(@path)
     else
@@ -40,7 +40,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
   def edit
     @page_name = "Customise your journey"
-    @points = @path.points.includes(:categories)
+    @points = @path.points.includes(:categories).where(kind: 'highlight')
     authorize @path
   end
 
@@ -50,7 +50,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
     if kept_ids.empty?
       @page_name = "Customise your journey"
-      @points = @path.points.includes(:categories)
+      @points = @path.points.includes(:categories).where(kind: 'highlight')
       flash.now[:alert] = "Keep at least one highlight on your path."
       render :edit, status: :unprocessable_entity
     else
@@ -94,15 +94,15 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
                                         @shorter_path.start_latitude, @shorter_path.end_longitude, @shorter_path.end_latitude)
 
     if @shorter_path.save
-      create_path_points(points_shorter)
+      create_path_points(points_shorter, @shorter_path)
     else
       render json: { errors: @shorter_path.errors.full_messages }, status: :unprocessable_entity
     end
   end
 
-  def create_path_points(points)
+  def create_path_points(points, path)
     points.each do |point|
-      PathPoint.create!(point: point, path: @path)
+      PathPoint.create!(point: point, path: path)
     end
     return points
   end
