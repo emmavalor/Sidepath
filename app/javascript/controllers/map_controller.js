@@ -51,12 +51,13 @@ export default class extends Controller {
       zoom: 14
     });
 
-    this.map.addControl(new mapboxgl.GeolocateControl({
-      positionOptions: { enableHighAccuracy: true },
-      trackUserLocation: true,
-      showUserHeading: true
-    }), "top-right");
-    
+    // Remove the GPS in the Your path Page
+    // this.map.addControl(new mapboxgl.GeolocateControl({
+    //   positionOptions: { enableHighAccuracy: true },
+    //   trackUserLocation: true,
+    //   showUserHeading: true
+    // }), "top-right");
+
     this.map.on('load', async () => {
       // Marqueurs communs Départ et Arrivée
       this.addMainMarkers(start_coord_array, end_coord_array);
