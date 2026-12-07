@@ -56,6 +56,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   def navigate
     @path = find_path
     path_points
+    @secrets_object = @path.points.where(kind: "secret")
 
     authorize @path
   end
@@ -100,9 +101,12 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def path_points
-    @points = @path.points.map do |point|
-      [point.longitude, point.latitude]
-    end
+    @highlights = format_points("highlight")
+    @secrets = format_points("secret")
+  end
+
+  def format_points(kind)
+    @path.points.where(kind: kind).pluck(:longitude, :latitude)
   end
 
   # ITINIRARY CALCUL
@@ -147,7 +151,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   def highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
     # distance in m between start_address and end_address
     start_end_distance = Geocoder::Calculations.distance_between([start_latitude, start_longitude],
-                                                       [end_latitude, end_longitude], units: :km)
+                                                                 [end_latitude, end_longitude], units: :km)
     rayon = start_end_distance / 2
     # return [latitude, longitude] of middle point from start_address to end_address
     midpoint = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],
@@ -220,7 +224,6 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
       ordered_waypoints << next_waypoint
       # Redéfinir simple_pool depuis le waypoint.
       simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
-
     end
 
     # En attendant d'avoir complété la fonction on renvoie la liste non-ordonnée

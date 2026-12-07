@@ -2,7 +2,9 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["startAddress", "endAddress", "pathData"]
-  static values = { points: Array }
+  static values = { highlights: Array,
+                    secrets: Array
+                  }
 
   connect() {
     this.token = document.querySelector(
@@ -15,7 +17,7 @@ export default class extends Controller {
     const end_address = this.endAddressTarget.dataset.address;
 
     // ⚠️ RENSEIGNE TES POINTS INTERMÉDIAIRES ICI (adresses ou "long,lat")
-    const waypoints = this.pointsValue;
+    const waypoints = this.highlightsValue;
 
     this.initItineraries(start_address, end_address, waypoints);
   }
@@ -51,12 +53,13 @@ export default class extends Controller {
       zoom: 14
     });
 
+
     this.map.addControl(new mapboxgl.GeolocateControl({
       positionOptions: { enableHighAccuracy: true },
       trackUserLocation: true,
       showUserHeading: true
     }), "top-right");
-    
+
     this.map.on('load', async () => {
       // Marqueurs communs Départ et Arrivée
       this.addMainMarkers(start_coord_array, end_coord_array);
@@ -161,6 +164,10 @@ export default class extends Controller {
     new mapboxgl.Marker({ color: '#EF4444' })
       .setLngLat(end)
       .addTo(this.map);
+
+    // new mapboxgl.Marker({ color: '#b9108c' })
+    //   .setLngLat([2.3782, 48.8648])
+    //   .addTo(this.map);
   }
 
   displayInstructions(steps) {
@@ -169,6 +176,7 @@ export default class extends Controller {
 
     this.showInstruction();
   }
+
 
   showInstruction() {
     const step = this.steps[this.currentStep];

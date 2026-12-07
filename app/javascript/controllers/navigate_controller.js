@@ -3,7 +3,8 @@ import { Controller } from "@hotwired/stimulus"
 // Connects to data-controller="navigate"
 export default class extends Controller {
   static targets = ["map", "pathData", "arrivalTime", "instructions", "next"]
-  static values = { points: Array,
+  static values = { highlights: Array,
+                    secrets: Array,
                     markerImage: String
                   }
 
@@ -73,6 +74,26 @@ export default class extends Controller {
       waypoints_coord_arrays.forEach((coord) => {
         new mapboxgl.Marker({ color: '#614CEA', scale: 0.75 })
           .setLngLat(coord)
+          .addTo(this.map);
+      });
+
+      this.secretsValue.forEach(secret => {
+        const markerElement = document.createElement("div");
+
+        markerElement.className = "secret-map-marker";
+        markerElement.innerHTML = '<i class="fa-regular fa-gem"></i>';
+
+        new mapboxgl.Marker({
+          element: markerElement,
+          anchor: "center"
+        })
+          .setLngLat([secret.longitude, secret.latitude])
+          .setPopup(
+          new mapboxgl.Popup({ offset: 25 })
+            .setHTML(
+              `<h3>${secret.name}</h3><p>${secret.description}</p>`
+            )
+          )
           .addTo(this.map);
       });
 
