@@ -21,7 +21,7 @@
 #instructions {
   position: absolute;
   z-index: 100;
-  width: fit-content;
+  width: 90%;
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -87,7 +87,7 @@
 
 .nav-recenter {
   position: absolute;
-  top: 20px;
+  top: -65px;
   right: 10px;
   z-index: 100;
   width: 40px;
@@ -105,4 +105,8 @@
 
 .container_navigate .nav-sheet_summary {
   padding-right: 56px;
+}
+
+.data-highlights-sheet-target {
+  position: relative;
 }
