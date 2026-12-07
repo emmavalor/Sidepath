@@ -164,10 +164,6 @@ export default class extends Controller {
     new mapboxgl.Marker({ color: '#EF4444' })
       .setLngLat(end)
       .addTo(this.map);
-
-    // new mapboxgl.Marker({ color: '#b9108c' })
-    //   .setLngLat([2.3782, 48.8648])
-    //   .addTo(this.map);
   }
 
   displayInstructions(steps) {
