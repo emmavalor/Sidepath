@@ -23,7 +23,7 @@ class Point < ApplicationRecord
 
   before_save :sync_lonlat, if: :coordinates_changed?
 
-  after_destroy :destroy_associated_segment
+  after_destroy :destroy_associated_segments
 
   def highlight?
     kind == "highlight"
@@ -42,7 +42,7 @@ class Point < ApplicationRecord
     Point.where(id: segments.select(:point_a_id))
          .or(Point.where(id: segments.select(:point_b_id)))
          .where.not(id: id)
-  end 
+  end
 
   private
 
@@ -59,8 +59,10 @@ class Point < ApplicationRecord
     end
   end
 
-  def destroy_associated_segment
-    segment.destroy if segment.present? && !segment.destroyed?
+  def destroy_associated_segments
+    segments.each do |segment|
+      segment.destroy unless segment.destroyed?
+    end
   end
 
 end

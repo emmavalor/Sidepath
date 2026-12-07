@@ -70,10 +70,6 @@ class PointsController < ApplicationController
     else
       render :new, status: :unprocessable_entity
     end
-
-    raise
-    # params[:point][:address]
-    # @point_duplicate = @point_existing.dup
   end
 
 

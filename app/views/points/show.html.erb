@@ -48,7 +48,7 @@
       <% if @point.segments.empty? %>
         <%= link_to "Créer un segment avec ce point", duplicate_new_point_path(@point) if policy(Point).edit? %>
       <% else %>
-        <%= link_to "Supprimer le segment associé à ce point", segment_path(@point.segment), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"} if policy(Point).edit? %>
+        <%= link_to "Supprimer le segment associé à ce point", segment_path(@point.segments.first), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"} if policy(Point).edit? %>
       <% end %>
     </div>
   </div>
