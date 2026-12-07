@@ -20,7 +20,10 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   def create
     @path = Path.new(path_params)
     @path.user = current_user
-    points = ordered_highlights(@path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
+
+    # On récupère les points intermédiaires : "points" = itinéraire recommended, "points_shorter" = itinéraire plus court.
+    points = ordered_highlights(:points_pool_simple, @path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
+    points_shorter = ordered_highlights(:points_pool_simple_narrow, @path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
 
     authorize @path
 
@@ -57,6 +60,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     @path = find_path
     path_points
     @secrets_object = @path.points.where(kind: "secret")
+    @highlights = @path.path_points.order(:id).includes(point: :categories).map(&:point)
 
     authorize @path
   end
@@ -130,8 +134,8 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     return array_darray
   end
 
-  # 3-v1. Shorlister les Highlights situés entre 2 waypoints, pour une topographie complexe.
-  def highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
+  # 3-v1. Shorlister les Points situés entre 2 waypoints, pour une topographie complexe.
+  def points_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
     walk_time_in_minutes = walking_time(@path.start_longitude, @path.start_latitude,
                                         @path.end_longitude, @path.end_latitude)
 
@@ -147,8 +151,8 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     return pool_array
   end
 
-  # 3-v2. Shorlister les Highlights situés entre 2 waypoints, pour une topographie simple.
-  def highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
+  # 3-v2. Shorlister les Points situés entre 2 waypoints, pour une topographie simple.
+  def points_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
     # distance in m between start_address and end_address
     start_end_distance = Geocoder::Calculations.distance_between([start_latitude, start_longitude],
                                                                  [end_latitude, end_longitude], units: :km)
@@ -159,6 +163,36 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     # find and return Points where long and lat in polygon coord
     pool_array = Point.near(midpoint, rayon, units: :km)
     points = pool_array.reselect('points.*').reorder(nil)
+    return points
+  end
+
+  # 3-v3. Shorlister les Points situés entre 2 waypoints, pour une topographie simple, sur un rayon restreint.
+  def points_pool_simple_narrow(start_longitude, start_latitude, end_longitude, end_latitude)
+    # distance in m between start_address and end_address
+    start_end_distance = Geocoder::Calculations.distance_between([start_latitude, start_longitude],
+                                                       [end_latitude, end_longitude], units: :km)
+    pivots = []
+    # return [latitude, longitude] of intermediate points from start_address to end_address
+    pivot_4 = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],[end_latitude, end_longitude]])
+    pivot_2 = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],[pivot_4[0], pivot_4[1]]])
+    pivot_6 = Geocoder::Calculations.geographic_center([[pivot_4[0], pivot_4[1]],[end_latitude, end_longitude]])
+    pivots.push(pivot_4, pivot_2, pivot_6)
+
+    if start_end_distance > 2
+      pivot_1 = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],[pivot_2[0], pivot_2[1]]])
+      pivot_3 = Geocoder::Calculations.geographic_center([[pivot_2[0], pivot_2[1]],[pivot_4[0], pivot_4[1]]])
+      pivot_5 = Geocoder::Calculations.geographic_center([[pivot_4[0], pivot_4[1]],[pivot_6[0], pivot_6[1]]])
+      pivot_7 = Geocoder::Calculations.geographic_center([[pivot_6[0], pivot_6[1]],[end_latitude, end_longitude]])
+      pivots.push(pivot_1, pivot_3, pivot_5, pivot_7)
+      segment = start_end_distance / 8
+    else
+      segment = start_end_distance / 4
+    end
+
+    pool_array = pivots.flat_map { |pivot| Point.near(pivot, segment, units: :km) }.uniq
+    ids = pool_array.pluck(:id)
+    points = Point.where(id: ids)
+
     return points
   end
 
@@ -198,17 +232,17 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   # X. Mettre des waypoints shortlisté dans l'ordre pour l'itinéraire.
-  def ordered_highlights(start_longitude, start_latitude, end_longitude, end_latitude)
+  def ordered_highlights(method_name, start_longitude, start_latitude, end_longitude, end_latitude)
     ordered_waypoints = []
-    simple_pool = highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
-    # initial_pool = highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
+    simple_pool = send(method_name, start_longitude, start_latitude, end_longitude, end_latitude)
+    # initial_pool = points_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
 
     next_waypoint = identify_closest_point(start_longitude, start_latitude, simple_pool)
     return ordered_waypoints if next_waypoint.nil?
 
     ordered_waypoints << next_waypoint
     # Redéfinir simple_pool depuis le waypoint.
-    simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+    simple_pool = send(method_name, next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
 
     until simple_pool.empty?
 
@@ -223,7 +257,8 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
       ordered_waypoints << next_waypoint
       # Redéfinir simple_pool depuis le waypoint.
-      simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+      simple_pool = send(method_name, next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+
     end
 
     # En attendant d'avoir complété la fonction on renvoie la liste non-ordonnée

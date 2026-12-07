@@ -31,9 +31,10 @@ class PointsController < ApplicationController
   end
 
   def update
-  @point = Point.find(params[:id])
-  authorize @point
+    authorize @point
+
     if @point.update(point_params)
+      PointsJsonExporter.export
       redirect_to point_path(@point)
     else
       render :edit, status: :unprocessable_entity
@@ -41,9 +42,11 @@ class PointsController < ApplicationController
   end
 
   def destroy
-    @point = Point.find(params[:id])
     authorize @point
+
     @point.destroy
+    PointsJsonExporter.export
+
     redirect_to points_path
   end
 
