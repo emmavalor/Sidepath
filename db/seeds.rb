@@ -3756,46 +3756,29 @@ POINTS_OF_INTEREST_PARIS_20 = [
 
 ## ELEMENT
 
+require "json"
+
+# Clear existing associations and points
 CategoryPoint.delete_all
 PathPoint.delete_all
 Point.destroy_all
 
-ALL_POINTS = [
-  POINTS_OF_INTEREST_PARIS_1,
-  POINTS_OF_INTEREST_PARIS_2,
-  POINTS_OF_INTEREST_PARIS_3,
-  POINTS_OF_INTEREST_PARIS_4,
-  POINTS_OF_INTEREST_PARIS_5,
-  POINTS_OF_INTEREST_PARIS_6,
-  POINTS_OF_INTEREST_PARIS_7,
-  POINTS_OF_INTEREST_PARIS_8,
-  POINTS_OF_INTEREST_PARIS_9,
-  POINTS_OF_INTEREST_PARIS_10,
-  POINTS_OF_INTEREST_PARIS_11,
-  POINTS_OF_INTEREST_PARIS_12,
-  POINTS_OF_INTEREST_PARIS_13,
-  POINTS_OF_INTEREST_PARIS_14,
-  POINTS_OF_INTEREST_PARIS_15,
-  POINTS_OF_INTEREST_PARIS_16,
-  POINTS_OF_INTEREST_PARIS_17,
-  POINTS_OF_INTEREST_PARIS_18,
-  POINTS_OF_INTEREST_PARIS_19,
-  POINTS_OF_INTEREST_PARIS_20
-]
-
-# Categories must exist before assigning them to points.
+# Load categories first
 load Rails.root.join("db/seeds_categories.rb")
 
-def create_sidepath_point(poi, kind)
-  category_names = Array(poi[:categories])
+# Read points from JSON
+points_data = JSON.parse(
+  File.read(Rails.root.join("db/data/points.json"))
+)
+
+points_data.each do |data|
+  category_names = Array(data["categories"])
                     .compact
                     .map { |name| name.to_s.strip }
                     .reject(&:empty?)
                     .uniq
 
-  if category_names.empty?
-    raise "Aucune catégorie définie pour le point : #{poi[:name]}"
-  end
+  raise "Aucune catégorie définie pour le point : #{data['name']}" if category_names.empty?
 
   categories = category_names.map do |category_name|
     Category.find_by!(name: category_name)
@@ -3803,32 +3786,20 @@ def create_sidepath_point(poi, kind)
 
   Point.transaction do
     point = Point.create!(
-      name: poi[:name],
-      description: poi[:description],
-      address: poi[:address],
-      latitude: poi[:latitude],
-      longitude: poi[:longitude],
-      image_url: poi[:image_url],
-      kind: kind,
-      rating: poi[:rating],
-      admin_recommendation: poi[:admin_recommendation] || false
+      name: data["name"],
+      description: data["description"],
+      address: data["address"],
+      latitude: data["latitude"],
+      longitude: data["longitude"],
+      image_url: data["image_url"],
+      kind: data["kind"],
+      rating: data["rating"],
+      admin_recommendation: data["admin_recommendation"] || false
     )
 
     point.categories = categories
-    point
   end
 end
-
-# Create highlights
-ALL_POINTS.each do |arrondissement|
-  arrondissement.each do |poi|
-    create_sidepath_point(poi, "highlight")
-  end
-end
-
-# Load the other curated secrets
-load Rails.root.join("db/seeds_secrets.rb")
-
 
 # Operation summary
 puts "SidePath seeds completed!"
