@@ -126,8 +126,8 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     return array_darray
   end
 
-  # 3-v1. Shorlister les Highlights situés entre 2 waypoints, pour une topographie complexe.
-  def highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
+  # 3-v1. Shorlister les Points situés entre 2 waypoints, pour une topographie complexe.
+  def points_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
     walk_time_in_minutes = walking_time(@path.start_longitude, @path.start_latitude,
                                         @path.end_longitude, @path.end_latitude)
 
@@ -143,8 +143,8 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     return pool_array
   end
 
-  # 3-v2. Shorlister les Highlights situés entre 2 waypoints, pour une topographie simple.
-  def highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
+  # 3-v2. Shorlister les Points situés entre 2 waypoints, pour une topographie simple.
+  def points_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
     # distance in m between start_address and end_address
     start_end_distance = Geocoder::Calculations.distance_between([start_latitude, start_longitude],
                                                        [end_latitude, end_longitude], units: :km)
@@ -155,6 +155,52 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     # find and return Points where long and lat in polygon coord
     pool_array = Point.near(midpoint, rayon, units: :km)
     points = pool_array.reselect('points.*').reorder(nil)
+    return points
+  end
+
+  # 3-v3. Shorlister les Points situés entre 2 waypoints, pour une topographie simple, sur un rayon restreint.
+  def points_pool_simple_narrow(start_longitude, start_latitude, end_longitude, end_latitude)
+    # distance in m between start_address and end_address
+    start_end_distance = Geocoder::Calculations.distance_between([start_latitude, start_longitude],
+                                                       [end_latitude, end_longitude], units: :km)
+    segment = start_end_distance / 8
+
+    # return [latitude, longitude] of middle point from start_address to end_address
+    point_4 = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],
+                                                         [end_latitude, end_longitude]])
+
+    point_2 = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],
+                                                         [point_4[0], point_4[1]]])
+
+    point_1 = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],
+                                                         [point_2[0], point_2[1]]])
+
+    point_3 = Geocoder::Calculations.geographic_center([[point_2[0], point_2[1]],
+                                                         [point_4[0], point_4[1]]])
+
+    point_6 = Geocoder::Calculations.geographic_center([[point_4[0], point_4[1]],
+                                                         [end_latitude, end_longitude]])
+
+    point_5 = Geocoder::Calculations.geographic_center([[point_4[0], point_4[1]],
+                                                         [point_6[0], point_6[1]]])
+
+    point_7 = Geocoder::Calculations.geographic_center([[point_6[0], point_6[1]],
+                                                         [end_latitude, end_longitude]])
+
+    zone_1 = Point.near(point_1, segment, units: :km)
+    zone_2 = Point.near(point_2, segment, units: :km)
+    zone_3 = Point.near(point_3, segment, units: :km)
+    zone_4 = Point.near(point_4, segment, units: :km)
+    zone_5 = Point.near(point_5, segment, units: :km)
+    zone_6 = Point.near(point_6, segment, units: :km)
+    zone_7 = Point.near(point_7, segment, units: :km)
+
+    # find and return Points where long and lat in polygon coord
+    pool_array = zone_1 | zone_2 | zone_3 | zone_4 | zone_5 | zone_6 | zone_7
+
+    ids = pool_array.pluck(:id)
+    points = Point.where(id: ids)
+
     return points
   end
 
@@ -196,15 +242,15 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   # X. Mettre des waypoints shortlisté dans l'ordre pour l'itinéraire.
   def ordered_highlights(start_longitude, start_latitude, end_longitude, end_latitude)
     ordered_waypoints = []
-    simple_pool = highlights_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
-    # initial_pool = highlights_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
+    simple_pool = points_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
+    # initial_pool = points_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
 
     next_waypoint = identify_closest_point(start_longitude, start_latitude, simple_pool)
     return ordered_waypoints if next_waypoint.nil?
 
     ordered_waypoints << next_waypoint
     # Redéfinir simple_pool depuis le waypoint.
-    simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+    simple_pool = points_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
 
     until simple_pool.empty?
 
@@ -219,7 +265,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
       ordered_waypoints << next_waypoint
       # Redéfinir simple_pool depuis le waypoint.
-      simple_pool = highlights_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+      simple_pool = points_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
 
     end
 
