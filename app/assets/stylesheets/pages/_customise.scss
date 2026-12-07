@@ -1,17 +1,49 @@
 // Page Customise : liste des highlights
 .customise-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  // Titre à gauche, compteur à droite, le reste sur toute la largeur
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px 12px;
+
+  // Compteur CSS : +1 pour chaque case cochée
+  counter-reset: selected;
+
+  .checkbox:checked {
+    counter-increment: selected;
+  }
 }
 
 .customise-heading {
+  grid-column: 1;
+  grid-row: 1;
   margin: 0;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 500;
   line-height: 1.2;
   color: $text;
-  text-align: center;
+}
+
+.customise-count {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 8px 14px;
+  background: $tag-bg;
+  border-radius: 50px;
+  color: $text;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &::before {
+    content: counter(selected) " selected";
+  }
+}
+
+.customise-list,
+.customise-form > .btn {
+  grid-column: 1 / -1;
 }
 
 .customise-list {
@@ -23,10 +55,77 @@
 .customise-list .highlight-selected {
   box-shadow: $shadow-card;
 
-  // Titre sur 1 ligne, coupé par "…" : toutes les cartes ont la même hauteur
+  // Nom complet, sur plusieurs lignes si besoin, un peu plus petit
   h5 {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    font-size: 16px;
+    line-height: 21px;
+    overflow-wrap: anywhere;
   }
 }
+
+// Bouton rond doux avec icône œil, juste à gauche de la checkbox
+.btn-see-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: $primary;
+  font-size: 15px;
+  background: $tag-bg;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: $secondary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+// Petite version du highlight : remonte depuis le bas de l'écran
+.customise-popup {
+  inset: auto 0 0 0;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 20px;
+  background: $bg-light;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  box-shadow: $shadow-card;
+
+  // Pas de "display" ici : il écraserait la fermeture native du popover
+
+  .highlight-small {
+    margin-bottom: 16px;
+  }
+
+  &:popover-open {
+    animation: customise-popup-up 0.3s ease-out;
+  }
+
+  &::backdrop {
+    background: rgba($text, 0.35);
+  }
+}
+
+@keyframes customise-popup-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+ .highlight-small {
+    margin-bottom: 16px;
+
+    p {
+      -webkit-line-clamp: unset;
+    }
+  }
