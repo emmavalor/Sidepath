@@ -2,7 +2,9 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["startAddress", "endAddress", "pathData"]
-  static values = { points: Array }
+  static values = { highlights: Array,
+                    secrets: Array
+                  }
 
   connect() {
     this.token = document.querySelector(
@@ -15,7 +17,7 @@ export default class extends Controller {
     const end_address = this.endAddressTarget.dataset.address;
 
     // ⚠️ RENSEIGNE TES POINTS INTERMÉDIAIRES ICI (adresses ou "long,lat")
-    const waypoints = this.pointsValue;
+    const waypoints = this.highlightsValue;
 
     this.initItineraries(start_address, end_address, waypoints);
   }
@@ -170,6 +172,7 @@ export default class extends Controller {
 
     this.showInstruction();
   }
+
 
   showInstruction() {
     const step = this.steps[this.currentStep];

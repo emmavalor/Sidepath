@@ -3,7 +3,8 @@ import { Controller } from "@hotwired/stimulus"
 // Connects to data-controller="navigate"
 export default class extends Controller {
   static targets = ["map", "pathData", "arrivalTime", "instructions", "next"]
-  static values = { points: Array,
+  static values = { highlights: Array,
+                    secrets: Array,
                     markerImage: String
                   }
 
@@ -73,6 +74,43 @@ export default class extends Controller {
       waypoints_coord_arrays.forEach((coord) => {
         new mapboxgl.Marker({ color: '#614CEA', scale: 0.75 })
           .setLngLat(coord)
+          .addTo(this.map);
+      });
+
+      this.secretsValue.forEach(secret => {
+        const marker = document.createElement("div");
+        marker.className = "point-map-marker";
+
+        const pin = document.createElement("div");
+        pin.className = "point-map-marker__pin";
+
+        const icon = document.createElement("i");
+        icon.classList.add("fa-solid");
+
+        marker.classList.add("point-map-marker--secret");
+        icon.classList.add("fa-gem");
+
+        pin.appendChild(icon);
+        marker.appendChild(pin);
+
+        new mapboxgl.Marker({
+          element: marker,
+          anchor: "center"
+        })
+          .setLngLat([secret.longitude, secret.latitude])
+          .setPopup(
+          new mapboxgl.Popup({ offset: 25 })
+            .setHTML(
+              `<div class="gem-card mb-5">
+                <div class="gem-header">
+                  <i class="fa-regular fa-gem"></i>
+                  <h4>${secret.name}</h4>
+                </div>
+                <p>${secret.description}</p>
+                <img src="${secret.image_url}" alt="">
+              </div>`
+            )
+          )
           .addTo(this.map);
       });
 

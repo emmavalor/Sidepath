@@ -383,7 +383,6 @@ POINTS_OF_INTEREST_PARIS_2 = [
   }
 ]
 
-
 POINTS_OF_INTEREST_PARIS_3 = [
   {
     name: "Musée Carnavalet (Cour d'Honneur et Jardin)",
@@ -570,7 +569,6 @@ POINTS_OF_INTEREST_PARIS_3 = [
     categories: ["Nature", "History", "Memory"]
   }
 ]
-
 
 POINTS_OF_INTEREST_PARIS_4 = [
   {
@@ -944,7 +942,6 @@ POINTS_OF_INTEREST_PARIS_5 = [
   }
 ]
 
-
 POINTS_OF_INTEREST_PARIS_6 = [
   {
     name: "Jardin du Luxembourg (et le Palais du Luxembourg)",
@@ -1131,7 +1128,6 @@ POINTS_OF_INTEREST_PARIS_6 = [
   }
 ]
 
-
 POINTS_OF_INTEREST_PARIS_7 = [
   {
     name: "La Tour Eiffel (et le Champ-de-Mars)",
@@ -1314,7 +1310,6 @@ POINTS_OF_INTEREST_PARIS_7 = [
     categories: ["Architecture", "Food", "History"]
   }
 ]
-
 
 POINTS_OF_INTEREST_PARIS_8 = [
   {
@@ -1500,7 +1495,6 @@ POINTS_OF_INTEREST_PARIS_8 = [
     categories: ["Art", "Architecture", "History"]
   }
 ]
-
 
 POINTS_OF_INTEREST_PARIS_9 = [
   {
@@ -1706,7 +1700,6 @@ POINTS_OF_INTEREST_PARIS_9 = [
   }
 ]
 
-
 POINTS_OF_INTEREST_PARIS_10 = [
   {
     name: "Canal Saint-Martin (et ses passerelles)",
@@ -1896,7 +1889,6 @@ POINTS_OF_INTEREST_PARIS_10 = [
     categories: ["Food", "Architecture"]
   }
 ]
-
 
 POINTS_OF_INTEREST_PARIS_11 = [
   {
@@ -2100,7 +2092,6 @@ POINTS_OF_INTEREST_PARIS_11 = [
   }
 ]
 
-
 POINTS_OF_INTEREST_PARIS_12 = [
   {
     name: "Viaduc des Arts",
@@ -2299,7 +2290,6 @@ POINTS_OF_INTEREST_PARIS_12 = [
   }
 ]
 
-
 POINTS_OF_INTEREST_PARIS_13 = [
   {
     name: "La Butte-aux-Cailles (Place Paul-Verlaine et Rues pavées)",
@@ -2480,7 +2470,6 @@ POINTS_OF_INTEREST_PARIS_13 = [
     categories: ["History", "Architecture"]
   }
 ]
-
 
 POINTS_OF_INTEREST_PARIS_14 = [
   {
@@ -2664,7 +2653,6 @@ POINTS_OF_INTEREST_PARIS_14 = [
   }
 ]
 
-
 POINTS_OF_INTEREST_PARIS_15 = [
   {
     name: "La Tour Montparnasse (et le Parvis de la Gare Montparnasse)",
@@ -2841,7 +2829,6 @@ POINTS_OF_INTEREST_PARIS_15 = [
     categories: ["Science", "History", "Architecture"]
   }
 ]
-
 
 POINTS_OF_INTEREST_PARIS_16 = [
   {
@@ -3021,7 +3008,6 @@ POINTS_OF_INTEREST_PARIS_16 = [
   }
 ]
 
-
 POINTS_OF_INTEREST_PARIS_17 = [
   {
     name: "Le Square des Batignolles",
@@ -3198,7 +3184,6 @@ POINTS_OF_INTEREST_PARIS_17 = [
   }
 ]
 
-
 POINTS_OF_INTEREST_PARIS_18 = [
   {
     name: "La Basilique du Sacré-Cœur de Montmartre (et le Parvis)",
@@ -3372,7 +3357,6 @@ POINTS_OF_INTEREST_PARIS_18 = [
   }
 ]
 
-
 POINTS_OF_INTEREST_PARIS_19 = [
   {
     name: "Le Parc des Buttes-Chaumont (et le Temple de la Sibylle)",
@@ -3545,7 +3529,6 @@ POINTS_OF_INTEREST_PARIS_19 = [
     categories: ["Religion", "Architecture"]
   }
 ]
-
 
 POINTS_OF_INTEREST_PARIS_20 = [
   {
