@@ -22,6 +22,19 @@
   }
 }
 
+// Flèche en haut de la feuille (remplace la barre sur la page de navigation)
+.nav-sheet_arrow {
+  margin-bottom: 8px;
+  color: $sheet-handle;
+  font-size: 20px;
+  text-align: center;
+  cursor: pointer;
+
+  &:hover {
+    color: $primary;
+  }
+}
+
 .nav-sheet_summary {
   display: flex;
   align-items: center;
