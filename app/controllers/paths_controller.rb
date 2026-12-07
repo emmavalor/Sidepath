@@ -163,41 +163,25 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     # distance in m between start_address and end_address
     start_end_distance = Geocoder::Calculations.distance_between([start_latitude, start_longitude],
                                                        [end_latitude, end_longitude], units: :km)
-    segment = start_end_distance / 8
+    pivots = []
+    # return [latitude, longitude] of intermediate points from start_address to end_address
+    pivot_4 = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],[end_latitude, end_longitude]])
+    pivot_2 = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],[pivot_4[0], pivot_4[1]]])
+    pivot_6 = Geocoder::Calculations.geographic_center([[pivot_4[0], pivot_4[1]],[end_latitude, end_longitude]])
+    pivots.push(pivot_4, pivot_2, pivot_6)
 
-    # return [latitude, longitude] of middle point from start_address to end_address
-    point_4 = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],
-                                                         [end_latitude, end_longitude]])
+    if start_end_distance > 2
+      pivot_1 = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],[pivot_2[0], pivot_2[1]]])
+      pivot_3 = Geocoder::Calculations.geographic_center([[pivot_2[0], pivot_2[1]],[pivot_4[0], pivot_4[1]]])
+      pivot_5 = Geocoder::Calculations.geographic_center([[pivot_4[0], pivot_4[1]],[pivot_6[0], pivot_6[1]]])
+      pivot_7 = Geocoder::Calculations.geographic_center([[pivot_6[0], pivot_6[1]],[end_latitude, end_longitude]])
+      pivots.push(pivot_1, pivot_3, pivot_5, pivot_7)
+      segment = start_end_distance / 8
+    else
+      segment = start_end_distance / 4
+    end
 
-    point_2 = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],
-                                                         [point_4[0], point_4[1]]])
-
-    point_1 = Geocoder::Calculations.geographic_center([[start_latitude, start_longitude],
-                                                         [point_2[0], point_2[1]]])
-
-    point_3 = Geocoder::Calculations.geographic_center([[point_2[0], point_2[1]],
-                                                         [point_4[0], point_4[1]]])
-
-    point_6 = Geocoder::Calculations.geographic_center([[point_4[0], point_4[1]],
-                                                         [end_latitude, end_longitude]])
-
-    point_5 = Geocoder::Calculations.geographic_center([[point_4[0], point_4[1]],
-                                                         [point_6[0], point_6[1]]])
-
-    point_7 = Geocoder::Calculations.geographic_center([[point_6[0], point_6[1]],
-                                                         [end_latitude, end_longitude]])
-
-    zone_1 = Point.near(point_1, segment, units: :km)
-    zone_2 = Point.near(point_2, segment, units: :km)
-    zone_3 = Point.near(point_3, segment, units: :km)
-    zone_4 = Point.near(point_4, segment, units: :km)
-    zone_5 = Point.near(point_5, segment, units: :km)
-    zone_6 = Point.near(point_6, segment, units: :km)
-    zone_7 = Point.near(point_7, segment, units: :km)
-
-    # find and return Points where long and lat in polygon coord
-    pool_array = zone_1 | zone_2 | zone_3 | zone_4 | zone_5 | zone_6 | zone_7
-
+    pool_array = pivots.flat_map { |pivot| Point.near(pivot, segment, units: :km) }.uniq
     ids = pool_array.pluck(:id)
     points = Point.where(id: ids)
 
@@ -242,7 +226,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   # X. Mettre des waypoints shortlisté dans l'ordre pour l'itinéraire.
   def ordered_highlights(start_longitude, start_latitude, end_longitude, end_latitude)
     ordered_waypoints = []
-    simple_pool = points_pool_simple(start_longitude, start_latitude, end_longitude, end_latitude)
+    simple_pool = points_pool_simple_narrow(start_longitude, start_latitude, end_longitude, end_latitude)
     # initial_pool = points_pool_complex(start_longitude, start_latitude, end_longitude, end_latitude)
 
     next_waypoint = identify_closest_point(start_longitude, start_latitude, simple_pool)
@@ -250,7 +234,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
     ordered_waypoints << next_waypoint
     # Redéfinir simple_pool depuis le waypoint.
-    simple_pool = points_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+    simple_pool = points_pool_simple_narrow(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
 
     until simple_pool.empty?
 
@@ -265,7 +249,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
       ordered_waypoints << next_waypoint
       # Redéfinir simple_pool depuis le waypoint.
-      simple_pool = points_pool_simple(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
+      simple_pool = points_pool_simple_narrow(next_waypoint.longitude, next_waypoint.latitude, end_longitude, end_latitude)
 
     end
 
