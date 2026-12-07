@@ -62,7 +62,18 @@ export default class extends Controller {
       container: 'navigate_map',
       style: 'mapbox://styles/mapbox/streets-v12',
       center: start_coord_array,
-      zoom: 12
+      zoom: 12,
+    });
+
+    this.map.on("load", () => {
+      const layers = this.map.getStyle().layers;
+
+      layers.forEach((layer) => {
+        // Masque toutes les couches dont l'ID ou la source-layer contient "poi"
+        if (layer.id.includes("poi") || layer["source-layer"] === "poi_label") {
+          this.map.setLayoutProperty(layer.id, "visibility", "none");
+        }
+      });
     });
 
     this.map.on('load', async () => {
