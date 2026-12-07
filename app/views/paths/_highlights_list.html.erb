@@ -1,0 +1,24 @@
+<%# Feuille de navigation : liste "Highlights along the way" %>
+<div data-highlights-sheet-target="list" hidden>
+  <div class="nav-sheet_handle" data-action="click->highlights-sheet#showMain"></div>
+  <h2 class="highlights-sheet_title">Highlights along the way</h2>
+
+  <div class="highlights-sheet_list">
+    <% highlights.each do |point| %>
+      <article class="highlight-small">
+        <% if point.image_url.present? %>
+          <img src="<%= point.image_url %>" alt="<%= point.name %>">
+        <% end %>
+        <div>
+          <h4><%= point.name %></h4>
+          <p><%= truncate(point.description, length: 140, separator: " ") %></p>
+        </div>
+        <button type="button" class="btn btn-secondary"
+                data-action="click->highlights-sheet#showDetail"
+                data-highlights-sheet-id-param="<%= point.id %>">
+          See more
+        </button>
+      </article>
+    <% end %>
+  </div>
+</div>

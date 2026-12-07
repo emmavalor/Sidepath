@@ -56,6 +56,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   def navigate
     @path = find_path
     path_points
+    @highlights = @path.path_points.order(:id).includes(point: :categories).map(&:point)
 
     authorize @path
   end
