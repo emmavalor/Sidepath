@@ -93,6 +93,15 @@
         <% else %>
           <p>No categories yet</p>
         <% end %>
+
+        <h5>Segment with :</h5>
+          <% if @point.segments.empty? %>
+            <p>No segment with this point</p>
+          <% else %>
+            <p>Point_id = <%= @point.connected_points.ids %>. Segment_id = <%= @point.segments.ids %></p>
+            <%= link_to "Supprimer le segment associé à ce point", segment_path(@point.segments.first, point_id: @point.id), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"} if policy(Point).edit? %>
+          <% end %>
+
       </div>
 
       <%# Coordinates %>
