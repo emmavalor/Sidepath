@@ -76,7 +76,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_115803) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "admin_recommendation", default: false, null: false
-    t.geography "lonlat", limit: {:srid=>0, :type=>"geometry", :geographic=>true}
+    t.geography "lonlat", limit: {:srid=>4326, :type=>"st_point", :geographic=>true}
     t.index ["lonlat"], name: "index_points_on_lonlat", using: :gist
   end
 
