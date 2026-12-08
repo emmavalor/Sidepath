@@ -94,14 +94,6 @@
           <p>No categories yet</p>
         <% end %>
 
-        <h5>Segment with :</h5>
-          <% if @point.segments.empty? %>
-            <p>No segment with this point</p>
-          <% else %>
-            <p>Point_id = <%= @point.connected_points.ids %>. Segment_id = <%= @point.segments.ids %></p>
-            <%= link_to "Supprimer le segment associé à ce point", segment_path(@point.segments.first, point_id: @point.id), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"} if policy(Point).edit? %>
-          <% end %>
-
       </div>
 
       <%# Coordinates %>
@@ -113,6 +105,19 @@
         </p>
       </div>
 
+      <div class="point-show-card__section">
+        <h3>Segment</h3>
+
+          <% if @point.segments.empty? %>
+            <p class="mb-0">Il n'y a pas de segment associé à ce point.</p>
+            <%= link_to "Créer un segment avec ce point", duplicate_new_point_path(@point) if policy(Point).edit? %>
+          <% else %>
+            <p class="mb-0">Appartient au segment <%= @point.segments.ids %> avec le point <%= @point.connected_points.ids %></p>
+            <%= link_to "Supprimer le segment associé à ce point", segment_path(@point.segments.first, point_id: @point.id), class: "text-danger", data: {turbo_method: :delete, turbo_confirm: "Are you sure?"} if policy(Point).edit? %>
+          <% end %>
+
+      </div>
+
     </div>
   </div>
 
@@ -120,19 +125,60 @@
   <div class="point-show-actions mt-4">
 
     <% if policy(Point).edit? %>
-      <%= link_to "Update point",
+      <%= link_to "Edit #{@point.kind}",
                   edit_point_path(@point),
                   class: "btn btn-primary" %>
     <% end %>
 
     <% if policy(Point).destroy? %>
-      <%= link_to "Delete point",
-                  point_path(@point),
-                  class: "btn btn-outline",
-                  data: {
-                    turbo_method: :delete,
-                    turbo_confirm: "Are you sure?"
-                  } %>
+      <div class="delete-point-wrapper">
+        <button
+          type="button"
+          class="btn btn-outline"
+          id="delete-point-button"
+          data-delete-url="<%= point_path(@point) %>"
+        >
+          Delete <%= @point.kind %>
+        </button>
+      </div>
+
+      <script>
+        document.addEventListener("turbo:load", () => {
+          const deleteButton = document.querySelector("#delete-point-button");
+
+          if (!deleteButton) return;
+
+          const confirmation = document.querySelector(
+            "#delete-point-confirmation"
+          );
+
+          let confirmed = false;
+
+          deleteButton.addEventListener("click", () => {
+            if (!confirmed) {
+              confirmed = true;
+
+              deleteButton.classList.remove("btn-outline");
+              deleteButton.classList.add("btn-danger");
+              deleteButton.textContent = "Confirm deletion";
+
+              confirmation.classList.remove("d-none");
+            } else {
+              const form = document.createElement("form");
+              form.method = "POST";
+              form.action = deleteButton.dataset.deleteUrl;
+
+              form.innerHTML = `
+                <input type="hidden" name="_method" value="delete">
+                <input type="hidden" name="authenticity_token" value="${document.querySelector('meta[name="csrf-token"]').content}">
+              `;
+
+              document.body.appendChild(form);
+              form.submit();
+            }
+          });
+        });
+      </script>
     <% end %>
 
   </div>

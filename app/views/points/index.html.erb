@@ -223,30 +223,20 @@
         card.appendChild(rating);
       }
 
-      // SHORT DESCRIPTION WITH READ MORE
+      // DESCRIPTION
       const description = document.createElement("p");
       description.className = "highlight-popup-card__description";
       description.textContent = point.description || "";
 
-      const readMore = document.createElement("button");
-      readMore.type = "button";
-      readMore.className = "highlight-popup-card__read-more";
-      readMore.textContent = "Read more";
+      card.append(description);
 
-      readMore.addEventListener("click", () => {
-        const expanded = description.classList.toggle("is-expanded");
-        readMore.textContent = expanded ? "Read less" : "Read more";
-      });
-
-      card.append(description, readMore);
-
-      // EDIT BUTTON - ADD THE EDIT URL WHEN THE ROUTE IS READY
+      // DETAILS BUTTON
       const editButton = document.createElement("a");
       editButton.className = "highlight-popup-card__edit";
-      editButton.href = `/points/${point.id}/edit`;
+      editButton.href = `/points/${point.id}`;
 
       const pointType = point.kind === "secret" ? "secret" : "highlight";
-      editButton.textContent = `Edit ${pointType}`;
+      editButton.textContent = `See details`;
 
       card.appendChild(editButton);
 

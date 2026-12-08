@@ -106,3 +106,61 @@
 .data-highlights-sheet-target {
   position: relative;
 }
+
+.nav-recenter,
+.nav-stop {
+  position: absolute;
+  top: -65px;
+  z-index: 100;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  box-shadow: $shadow-card;
+  cursor: pointer;
+}
+
+.nav-recenter {
+  right: 10px;
+  background: $bg-light;
+  color: $primary;
+  border: 1px solid $tag-bg;
+}
+
+.nav-stop {
+  left: 10px;
+  border-radius: 20px;
+  background: $danger;
+  text-decoration: none;
+}
+
+.nav-stop_icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: $bg-light;
+}
+
+.nav-stop_label {
+  display: none;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-stop.is-confirming {
+  width: auto;
+  padding: 0 18px;
+  background: $danger; // rouge plus foncé pour que le texte blanc reste lisible
+
+  .nav-stop_icon {
+    display: none;
+  }
+
+  .nav-stop_label {
+    display: block;
+  }
+}
