@@ -61,14 +61,14 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   def update
     authorize @path
     kept_ids = Array(params.dig(:path, :point_ids)).reject(&:blank?)
-
+    
     if kept_ids.empty?
       @page_name = "Customise your journey"
       @points = @path.points.includes(:categories).where(kind: 'highlight')
-      flash.now[:alert] = "Keep at least one highlight on your path."
-      render :edit, status: :unprocessable_entity
+      redirect_to edit_path_path(@path), alert: "Keep at least one highlight on your path."
     else
-      @path.path_points.where.not(point_id: kept_ids).destroy_all
+      destroy_points = @path.points.where.not(id: kept_ids).where(kind: "highlight").pluck(:id)
+      @path.path_points.where(point_id: destroy_points).destroy_all
       redirect_to path_path(@path)
     end
   end
