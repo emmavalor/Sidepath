@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_225209) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_115803) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -19,6 +19,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_225209) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "icon"
   end
 
   create_table "category_points", force: :cascade do |t|
@@ -75,7 +76,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_225209) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "admin_recommendation", default: false, null: false
-    t.geography "lonlat", limit: {:srid=>0, :type=>"geometry", :geographic=>true}
+    t.geography "lonlat", limit: {:srid=>4326, :type=>"st_point", :geographic=>true}
     t.index ["lonlat"], name: "index_points_on_lonlat", using: :gist
   end
 
