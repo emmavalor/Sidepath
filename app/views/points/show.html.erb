@@ -125,19 +125,60 @@
   <div class="point-show-actions mt-4">
 
     <% if policy(Point).edit? %>
-      <%= link_to "Update point",
+      <%= link_to "Edit #{@point.kind}",
                   edit_point_path(@point),
                   class: "btn btn-primary" %>
     <% end %>
 
     <% if policy(Point).destroy? %>
-      <%= link_to "Delete point",
-                  point_path(@point),
-                  class: "btn btn-outline",
-                  data: {
-                    turbo_method: :delete,
-                    turbo_confirm: "Are you sure?"
-                  } %>
+      <div class="delete-point-wrapper">
+        <button
+          type="button"
+          class="btn btn-outline"
+          id="delete-point-button"
+          data-delete-url="<%= point_path(@point) %>"
+        >
+          Delete <%= @point.kind %>
+        </button>
+      </div>
+
+      <script>
+        document.addEventListener("turbo:load", () => {
+          const deleteButton = document.querySelector("#delete-point-button");
+
+          if (!deleteButton) return;
+
+          const confirmation = document.querySelector(
+            "#delete-point-confirmation"
+          );
+
+          let confirmed = false;
+
+          deleteButton.addEventListener("click", () => {
+            if (!confirmed) {
+              confirmed = true;
+
+              deleteButton.classList.remove("btn-outline");
+              deleteButton.classList.add("btn-danger");
+              deleteButton.textContent = "Confirm deletion";
+
+              confirmation.classList.remove("d-none");
+            } else {
+              const form = document.createElement("form");
+              form.method = "POST";
+              form.action = deleteButton.dataset.deleteUrl;
+
+              form.innerHTML = `
+                <input type="hidden" name="_method" value="delete">
+                <input type="hidden" name="authenticity_token" value="${document.querySelector('meta[name="csrf-token"]').content}">
+              `;
+
+              document.body.appendChild(form);
+              form.submit();
+            }
+          });
+        });
+      </script>
     <% end %>
 
   </div>

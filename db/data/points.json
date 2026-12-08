@@ -152,8 +152,8 @@
     "name": "Galerie Véro-Dodat",
     "description": "Poussez la porte discrète située rue Jean-Jacques-Rousseau ou rue du Bouloi pour pénétrer dans l'un des passages couverts les plus raffinés et secrets de Paris : la Galerie Véro-Dodat !\nInaugurée en 1826 sous la Restauration par deux charcutiers entreprenants, MM. Véro et Dodat, cette galerie fut l'une des toutes premières de la capitale à être éclairée au gaz.\nEn arpentant ce couloir hors du temps, admirez son magnifique dallage de marbre noir et blanc posé en losanges, qui crée une illusion optique saisissante de profondeur.\nLevez les yeux vers le plafond richement peint de caissons et de paysages mythologiques alternant avec des verrières lumineuses.\nLes devantures des boutiques en acajou verni, encadrées de colonnes en bronze doré et de grands miroirs qui démultiplient l'espace, sont restées intactes depuis le XIXe siècle.\nAccessible librement en journée, cette galerie paisible abrite aujourd'hui des antiquaires, des galeries d'art et des ateliers de création, offrant un voyage immédiat dans le Paris élégant de Balzac.",
     "address": "19 Rue Jean-Jacques-Rousseau, 75001 Paris",
-    "latitude": 48.862675,
-    "longitude": 2.34062,
+    "latitude": 48.8628,
+    "longitude": 2.3402,
     "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Galerie%20V%C3%A9ro-Dodat,%20Paris.jpg",
     "kind": "highlight",
     "rating": 4.2,
@@ -311,8 +311,8 @@
     "name": "Passage du Grand-Cerf",
     "description": "Pour terminer cette balade dans le 2ème arrondissement, engouffrez-vous dans le Passage du Grand-Cerf, qui possède la plus haute verrière de tous les passages couverts parisiens !\nInauguré en 1825, ce passage impressionne dès le premier regard par sa hauteur sous plafond vertigineuse de près de douze mètres, soutenue par une fine structure en fer forgé et en fonte.\nGrâce à cette élévation exceptionnelle sur trois niveaux, la lumière naturelle inonde généreusement l'allée pavée tout au long de la journée.\nObservez les jolies enseignes suspendues en fer forgé, les encadrements de vitrines en bois sombre et les petits ponts métalliques qui relient les étages supérieurs.\nAncien haut lieu du commerce de gros et de l'artisanat du quartier du Sentier, le passage abrite aujourd'hui des boutiques indépendantes de créateurs, de décoration, de bijoux et de design.\nLibre d'accès en journée, c'est une halte architecturale aérienne et inspirante au cœur du quartier Montorgueil.",
     "address": "145 Rue Saint-Denis, 75002 Paris",
-    "latitude": 48.864699,
-    "longitude": 2.349969,
+    "latitude": 48.8647,
+    "longitude": 2.3496,
     "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Passage%20du%20Grand-Cerf,%20Paris%202e.jpg",
     "kind": "highlight",
     "rating": 4.5,
@@ -328,7 +328,7 @@
     "address": "23 Rue de Sévigné, 75003 Paris",
     "latitude": 48.8573,
     "longitude": 2.3622,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9e%20Carnavalet,%20Paris%203e.jpg",
+    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ1U1Y2eRrV-pnniwXMoNKwxoRnkvHd8SCSoO2-7S7mQ&s=10",
     "kind": "highlight",
     "rating": 4.5,
     "admin_recommendation": false,
@@ -345,7 +345,7 @@
     "address": "60 Rue Réaumur, 75003 Paris",
     "latitude": 48.8666,
     "longitude": 2.3554,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9e%20des%20Arts%20et%20M%C3%A9tiers,%20Paris%203e.jpg",
+    "image_url": "https://paris-promeneurs.com/wp-content/uploads/2024/02/cnam1-800.jpg",
     "kind": "highlight",
     "rating": 4.1,
     "admin_recommendation": false,
@@ -459,8 +459,8 @@
     "name": "Passage de l'Ancre",
     "description": "Poussez la porte discrète du 223 rue Saint-Martin ou du 30 rue de Turbigo pour pénétrer dans l'une des ruelles les plus secrètes et bucoliques de Paris : le Passage de l'Ancre !\nConsidéré comme l'un des plus anciens passages de la capitale, il tire son nom d'une ancienne enseigne d'auberge représentant une ancre marine qui existait déjà au XVIIe siècle.\nDès que vous franchissez le porche, le tumulte des grands axes s'évanouit pour laisser place à une allée pavée baignée de silence et envahie de plantes grimpantes, de glycines et de pots de fleurs colorés.\nAdmirez les devantures anciennes peintes de teintes vives, notamment celle de l'atelier historique Pep's, dernier réparateur traditionnel de parapluies et d'ombrelles à Paris.\nAvec ses petits ateliers d'artisans et ses façades patinées par le temps, ce passage piétonnier accessible librement en semaine offre une parenthèse poétique hors du temps.",
     "address": "223 Rue Saint-Martin, 75003 Paris",
-    "latitude": 48.864303,
-    "longitude": 2.352894,
+    "latitude": 48.8648,
+    "longitude": 2.3526,
     "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Passage%20de%20l'Ancre,%20Paris%203e.jpg",
     "kind": "highlight",
     "rating": 4.2,
@@ -1914,8 +1914,8 @@
     "name": "Rue Crémieux",
     "description": "À deux pas de l'agitation de la gare de Lyon se cache la rue la plus photogénique et colorée de la capitale : la célèbre rue Crémieux !\nOuverte en 1865 et longue de seulement 144 mètres, cette voie piétonne pavée fut conçue à l'origine pour loger des ouvriers dans de petites maisons mitoyennes de deux étages d'inspiration anglaise.\nAujourd'hui, ses façades peintes dans des tons pastel éclatants — rose bonbon, bleu azur, vert menthe, jaune citron ou lavande — lui donnent des allures de Notting Hill ou de village méditerranéen.\nRegardez de plus près les détails qui ornent les murs : trompe-l'œil poétiques, volets en bois colorés, pots de fleurs foisonnants et même quelques chats endormis sur les rebords de fenêtres.\nEn la parcourant, gardez à l'esprit qu'il s'agit d'une rue résidentielle paisible : prenez le temps d'admirer ce décor enchanteur dans le calme et le respect de ses habitants.\nC'est une parenthèse hors du temps, libre d'accès, qui tranche radicalement avec la pierre haussmannienne traditionnelle de Paris.",
     "address": "Rue Crémieux, 75012 Paris",
-    "latitude": 48.8467,
-    "longitude": 2.3711,
+    "latitude": 48.846858,
+    "longitude": 2.370782,
     "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rue%20Cr%C3%A9mieux,%20Paris%2012e.jpg",
     "kind": "highlight",
     "rating": 4.3,
@@ -4803,21 +4803,6 @@
     ]
   },
   {
-    "id": 302,
-    "name": "La porte Saint-Martin",
-    "description": "À quelques minutes de la porte Saint-Denis, cet autre arc de triomphe parisien fut élevé en 1674. Il commémore les victoires de Louis XIV et remplaça une ancienne porte des remparts. Ses bas-reliefs représentent notamment des scènes militaires et des figures allégoriques. Les deux portes voisines donnent une idée de l’ancienne limite de Paris et de la manière dont la ville célébrait son pouvoir royal.",
-    "address": "Porte Saint-Martin, boulevard Saint-Martin, 75010 Paris",
-    "latitude": 48.8694,
-    "longitude": 2.3547,
-    "image_url": null,
-    "kind": "secret",
-    "rating": null,
-    "admin_recommendation": false,
-    "categories": [
-      "History"
-    ]
-  },
-  {
     "id": 303,
     "name": "Le jardin de l’hôpital Saint-Louis",
     "description": "Derrière les murs de l’hôpital Saint-Louis se trouve un jardin historique qui servait autrefois aux patients. L’établissement fut créé au début du XVIIe siècle pour accueillir les malades lors des épidémies, avec des espaces de promenade et de culture à l’intérieur de son enceinte. Le jardin conserve une atmosphère de cour ancienne, loin de l’agitation des rues voisines. Son ouverture au public est limitée à certaines périodes et horaires.",
@@ -6330,51 +6315,6 @@
     "admin_recommendation": false,
     "categories": [
       "Art"
-    ]
-  },
-  {
-    "id": 406,
-    "name": "Passage de l'Ancre",
-    "description": "Poussez la porte discrète du 223 rue Saint-Martin ou du 30 rue de Turbigo pour pénétrer dans l'une des ruelles les plus secrètes et bucoliques de Paris : le Passage de l'Ancre !\nConsidéré comme l'un des plus anciens passages de la capitale, il tire son nom d'une ancienne enseigne d'auberge représentant une ancre marine qui existait déjà au XVIIe siècle.\nDès que vous franchissez le porche, le tumulte des grands axes s'évanouit pour laisser place à une allée pavée baignée de silence et envahie de plantes grimpantes, de glycines et de pots de fleurs colorés.\nAdmirez les devantures anciennes peintes de teintes vives, notamment celle de l'atelier historique Pep's, dernier réparateur traditionnel de parapluies et d'ombrelles à Paris.\nAvec ses petits ateliers d'artisans et ses façades patinées par le temps, ce passage piétonnier accessible librement en semaine offre une parenthèse poétique hors du temps.",
-    "address": "30 Rue de Turbigo, 75003 Paris, France",
-    "latitude": 48.86444,
-    "longitude": 2.352126,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Passage%20de%20l'Ancre,%20Paris%203e.jpg",
-    "kind": "highlight",
-    "rating": 4.2,
-    "admin_recommendation": false,
-    "categories": [
-      "Passage & Courtyard"
-    ]
-  },
-  {
-    "id": 407,
-    "name": "Passage du Grand-Cerf",
-    "description": "Pour terminer cette balade dans le 2ème arrondissement, engouffrez-vous dans le Passage du Grand-Cerf, qui possède la plus haute verrière de tous les passages couverts parisiens !\nInauguré en 1825, ce passage impressionne dès le premier regard par sa hauteur sous plafond vertigineuse de près de douze mètres, soutenue par une fine structure en fer forgé et en fonte.\nGrâce à cette élévation exceptionnelle sur trois niveaux, la lumière naturelle inonde généreusement l'allée pavée tout au long de la journée.\nObservez les jolies enseignes suspendues en fer forgé, les encadrements de vitrines en bois sombre et les petits ponts métalliques qui relient les étages supérieurs.\nAncien haut lieu du commerce de gros et de l'artisanat du quartier du Sentier, le passage abrite aujourd'hui des boutiques indépendantes de créateurs, de décoration, de bijoux et de design.\nLibre d'accès en journée, c'est une halte architecturale aérienne et inspirante au cœur du quartier Montorgueil.",
-    "address": "145 Rue Saint-Denis, 75002 Paris",
-    "latitude": 48.86492,
-    "longitude": 2.348733,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Passage%20du%20Grand-Cerf,%20Paris%202e.jpg",
-    "kind": "highlight",
-    "rating": 4.5,
-    "admin_recommendation": false,
-    "categories": [
-      "Passage & Courtyard"
-    ]
-  },
-  {
-    "id": 408,
-    "name": "Galerie Vivienne",
-    "description": "Poussez les grilles de la Galerie Vivienne et entrez dans l'un des passages couverts les plus somptueux et emblématiques de la capitale !\nInaugurée en 1826 en pleine Restauration, elle se distingue par son élégance néoclassique pompéienne et sa luminosité exceptionnelle sous une haute verrière en berceau.\nBaissez d'abord les yeux pour admirer ses célèbres mosaïques au sol signées Facchina, composées de motifs géométriques colorés parfaitement conservés depuis le XIXe siècle.\nLevez ensuite le regard vers les arcades finement sculptées de cornes d'abondance, de gerbes de blé et de figures mythologiques célébrant le commerce et les arts.\nSes devantures en bois peint de teintes douces abritent aujourd'hui des librairies anciennes, des caves à vin historiques, des salons de thé raffinés et des boutiques de créateurs.\nAccessible librement en journée, cette galerie paisible incarne tout le raffinement du Paris bourgeois du XIXe siècle.",
-    "address": "72 Galerie Vivienne, 75002 Paris, France",
-    "latitude": 48.867202,
-    "longitude": 2.339285,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Galerie%20Vivienne,%20Paris%202e.jpg",
-    "kind": "highlight",
-    "rating": 4.5,
-    "admin_recommendation": false,
-    "categories": [
-      "Passage & Courtyard"
     ]
   }
 ]

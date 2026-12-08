@@ -3,7 +3,7 @@ class Point < ApplicationRecord
   reverse_geocoded_by :latitude, :longitude
 
   has_many :path_points
-  has_many :category_points
+  has_many :category_points, dependent: :destroy
   has_many :categories, through: :category_points
   has_many :collection_secrets
 
