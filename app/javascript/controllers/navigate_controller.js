@@ -209,7 +209,7 @@ export default class extends Controller {
     });
 
     // Display route information
-    this.pathDataTarget.textContent = `${this.convertDuration(duration)} min - ${distance} km`;
+    this.pathDataTarget.textContent = `${this.convertDuration(duration)} - ${distance} km`;
     this.arrivalTimeTarget.textContent = `Arrive at ${arrivalTime}`;
 
     // Instructions

@@ -48,7 +48,7 @@ class PointsController < ApplicationController
     @point.destroy
     PointsJsonExporter.export
 
-    redirect_to points_path
+    redirect_to points_path, notice: "Point deleted successfully."
   end
 
   def duplicate_new

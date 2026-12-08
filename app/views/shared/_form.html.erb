@@ -34,6 +34,7 @@
 
     <div class="mb-3">
       <label class="form-label">Admin recommendation</label>
+      <br>
       <div class="heart-toggle">
         <%= f.check_box :admin_recommendation, class: "heart-toggle__input" %>
         <label for="point_admin_recommendation" class="heart-toggle__label">
@@ -77,7 +78,7 @@
   <%= f.input :image_url, as: :url, label: "Image URL", placeholder: "https://..." %>
 
   <div class="d-flex gap-2 mt-4">
-    <%= f.button :submit, submit_label, class: "btn btn-primary" %>
     <%= link_to "Cancel", cancel_path, class: "btn btn-outline-secondary" %>
+    <%= f.button :submit, submit_label, class: "btn btn-primary" %>
   </div>
 <% end %>
