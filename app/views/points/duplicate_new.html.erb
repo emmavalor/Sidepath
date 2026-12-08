@@ -2,52 +2,11 @@
 
 <div class="container my-5" style="max-width: 700px;">
   <h1 class="mb-4">ENTREZ LES COORDONNEES DU DEUXIEME POINT DU SEGMENT</h1>
-  <%#= simple_form_for @point_duplicate, html: { class: "point-form" } do |f| %>
+
   <%= simple_form_for @point_existing, url: duplicate_create_point_path(@point_existing), method: :post do |f| %>
-  <%#= f.error_notification %>
-    <!-- <div class="mb-3"> -->
-      <!-- <label class="form-label"></label> -->
-      <!-- <div class="kind-toggle"> -->
-        <%#= f.radio_button :kind, "highlight", checked: @point_existing.kind != "secret", class: "kind-toggle__input" %>
-        <!-- <label for="point_kind_highlight" class="kind-toggle__option">Highlight</label> -->
 
-        <%#= f.radio_button :kind, "secret", checked: @point_existing.kind == "secret", class: "kind-toggle__input" %>
-        <!-- <label for="point_kind_secret" class="kind-toggle__option">Secret</label> -->
-      <!-- </div> -->
-    <!-- </div> -->
-
-  <%#= f.input :name, label: "POI Name", placeholder: "ex : Canal Saint-Martin" %>
-
-  <%#= f.input :description, as: :text, label: "Description",
-              # input_html: { rows: 4 },
-              # placeholder: "Décris ce lieu et pourquoi il vaut le détour..." %>
-      <!-- <div class="rating-field mb-3"> -->
-    <!-- <label class="form-label" for="point_rating">Rating</label> -->
-    <!-- <div class="rating-field__body"> -->
-      <!-- <i class="fa-solid fa-star rating-field__star"></i> -->
-      <%#= f.range_field :rating, min: 0, max: 5, step: 0.1,
-                        # value: @point_existing.rating || 0,
-                        # class: "rating-field__range",
-                        # oninput: "this.nextElementSibling.value = parseFloat(this.value).toFixed(1)" %>
-      <!-- <output class="rating-field__value"><%#= number_with_precision(@point_existing.rating || 0, precision: 1) %></output> -->
-      <!-- <span class="rating-field__max">/ 5</span> -->
-    <!-- </div> -->
-  <!-- </div> -->
-  <%# === Bloc adresse + carte + coordonnées (celui que vous avez déjà) === %>
   <div data-controller="points-form-map"
      data-action="keydown->points-form-map#preventSubmit">
-
-    <!-- <div class="mb-3"> -->
-      <!-- <label class="form-label">Admin recommendation</label> -->
-      <!-- <div class="heart-toggle"> -->
-        <%#= f.check_box :admin_recommendation, class: "heart-toggle__input" %>
-        <!-- <label for="point_admin_recommendation" class="heart-toggle__label"> -->
-          <!-- <i class="fa-solid fa-heart"></i> -->
-          <!-- <span class="heart-toggle__off">Not recommended</span> -->
-          <!-- <span class="heart-toggle__on">Recommended</span> -->
-        <!-- </label> -->
-      <!-- </div> -->
-    <!-- </div> -->
 
   <div class="position-relative">
     <%= f.input :address, label: "Address",
@@ -60,26 +19,26 @@
 
   <div data-points-form-map-target="mapPointsForm" class="mb-3" style="height: 350px"></div>
 
-  <div class="row">
-    <div class="col-md-6">
-      <%= f.input :latitude, label: "Latitude",
-                  input_html: { readonly: true, tabindex: -1, class: "coordinates-field",
-                                data: { points_form_map_target: "latitude" } } %>
+    <div class="row">
+      <div class="col-md-6">
+        <%= f.input :latitude, label: "Latitude",
+                    input_html: { readonly: true, tabindex: -1, class: "coordinates-field",
+                                  data: { points_form_map_target: "latitude" } } %>
+      </div>
+      <div class="col-md-6">
+        <%= f.input :longitude, label: "Longitude",
+                    input_html: { readonly: true, tabindex: -1, class: "coordinates-field",
+                                  data: { points_form_map_target: "longitude" } } %>
+      </div>
     </div>
-    <div class="col-md-6">
-      <%= f.input :longitude, label: "Longitude",
-                  input_html: { readonly: true, tabindex: -1, class: "coordinates-field",
-                                data: { points_form_map_target: "longitude" } } %>
-    </div>
-</div>
-</div>
+  </div>
 
-  <%#= f.association :categories, as: :check_boxes, label: "Categories",
-                  # collection: Category.order(:name), label_method: :name,
-                  # include_hidden: false,
-                  # input_html: { class: "checkbox" } %>
-
-  <%#= f.input :image_url, as: :url, label: "Image URL", placeholder: "https://..." %>
+  <div class="d-none">
+    <%= f.association :categories, as: :check_boxes, label: "Categories",
+                    collection: Category.order(:name), label_method: :name,
+                    include_hidden: false,
+                    input_html: { class: "checkbox" } %>
+  </div>
 
   <%= hidden_field_tag :point_depart_id, @point_existing.id %>
 

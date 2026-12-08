@@ -1,9 +1,4 @@
 class SegmentsController < ApplicationController
-  def index
-  end
-
-  def show
-  end
 
   def new
     @segment = Segment.new
@@ -14,6 +9,11 @@ class SegmentsController < ApplicationController
   end
 
   def destroy
+    @segment = Segment.find(params[:id])
+    authorize @segment
+    @segment.destroy
+    @point = Point.find(params[:point_id])
+    redirect_to point_path(@point)
   end
 
 end

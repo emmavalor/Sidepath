@@ -7,8 +7,8 @@ class Point < ApplicationRecord
   has_many :categories, through: :category_points
   has_many :collection_secrets
 
-  has_many :segments_as_point_a, class_name: "Segment", foreign_key: :point_a_id, dependent: :destroy
-  has_many :segments_as_point_b, class_name: "Segment", foreign_key: :point_b_id, dependent: :destroy
+  has_one :segment_as_point_a, class_name: "Segment", foreign_key: :point_a_id, dependent: :destroy
+  has_one :segment_as_point_b, class_name: "Segment", foreign_key: :point_b_id, dependent: :destroy
 
   validates :name, :description, :latitude, :longitude, :kind, presence: true
   validates :address, presence: true, if: :highlight?

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_215256) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_225209) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -82,8 +82,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_215256) do
     t.datetime "updated_at", null: false
     t.bigint "point_a_id", null: false
     t.bigint "point_b_id", null: false
-    t.index ["point_a_id"], name: "index_segments_on_point_a_id"
-    t.index ["point_b_id"], name: "index_segments_on_point_b_id"
+    t.index ["point_a_id"], name: "index_segments_on_point_a_id", unique: true
+    t.index ["point_b_id"], name: "index_segments_on_point_b_id", unique: true
   end
 
   create_table "users", force: :cascade do |t|

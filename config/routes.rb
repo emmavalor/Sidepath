@@ -17,7 +17,7 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :segments
+  resources :segments, only: [:new, :create, :destroy]
 
   get "up" => "rails/health#show", as: :rails_health_check
   get "design_system", to: "pages#design_system"

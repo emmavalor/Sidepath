@@ -61,6 +61,7 @@ class PointsController < ApplicationController
     @point_duplicate.address = params[:point][:address]
     @point_duplicate.latitude = params[:point][:latitude]
     @point_duplicate.longitude = params[:point][:longitude]
+    @point_duplicate.category_ids = params[:point][:category_ids]
 
     authorize @point_duplicate
 
