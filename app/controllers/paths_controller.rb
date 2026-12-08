@@ -77,8 +77,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     @path = find_path
     path_points
     @secrets_object = @path.points.where(kind: "secret")
-    @highlights = @path.path_points.includes(point: :categories).map(&:point)
-
+    @highlights = @path.path_points.includes(point: :categories).map(&:point).select { |point| point.kind == "highlight" }
     authorize @path
   end
 
