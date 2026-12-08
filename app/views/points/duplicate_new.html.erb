@@ -1,0 +1,52 @@
+
+
+<div class="container my-5" style="max-width: 700px;">
+  <h1 class="mb-4">ENTREZ LES COORDONNEES DU DEUXIEME POINT DU SEGMENT</h1>
+
+  <%= simple_form_for @point_existing, url: duplicate_create_point_path(@point_existing), method: :post do |f| %>
+
+  <div data-controller="points-form-map"
+     data-action="keydown->points-form-map#preventSubmit">
+
+  <div class="position-relative">
+    <%= f.input :address, label: "Address",
+                placeholder: "ex : 12 Quai de Jemmapes, 75010 Paris",
+                input_html: { autocomplete: "off",
+                              data: { points_form_map_target: "input",
+                                      action: "input->points-form-map#search" } } %>
+    <div class="autocomplete-suggestions" data-points-form-map-target="suggestions"></div>
+  </div>
+
+  <div data-points-form-map-target="mapPointsForm" class="mb-3" style="height: 350px"></div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <%= f.input :latitude, label: "Latitude",
+                    input_html: { readonly: true, tabindex: -1, class: "coordinates-field",
+                                  data: { points_form_map_target: "latitude" } } %>
+      </div>
+      <div class="col-md-6">
+        <%= f.input :longitude, label: "Longitude",
+                    input_html: { readonly: true, tabindex: -1, class: "coordinates-field",
+                                  data: { points_form_map_target: "longitude" } } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-none">
+    <%= f.association :categories, as: :check_boxes, label: "Categories",
+                    collection: Category.order(:name), label_method: :name,
+                    include_hidden: false,
+                    input_html: { class: "checkbox" } %>
+  </div>
+
+  <%= hidden_field_tag :point_depart_id, @point_existing.id %>
+
+  <div class="d-flex gap-2 mt-4">
+    <%= f.button :submit, "Create segment", class: "btn btn-primary" %>
+    <%#= f.button :submit, submit_label: "Create segment", class: "btn btn-primary" %>
+    <%= link_to "Cancel", point_path(@point_existing), class: "btn btn-outline-secondary" %>
+    <%#= link_to "Cancel", cancel_path: point_path(@point_depart), class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>
+</div>

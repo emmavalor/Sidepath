@@ -19,6 +19,7 @@ class PointsController < ApplicationController
     @point = Point.new(point_params)
     authorize @point
     if @point.save
+      PointsJsonExporter.export
       redirect_to point_path(@point)
     else
       render :new, status: :unprocessable_entity
@@ -49,6 +50,31 @@ class PointsController < ApplicationController
 
     redirect_to points_path
   end
+
+  def duplicate_new
+    @point_existing = Point.find(params[:id])
+    authorize @point_existing
+  end
+
+  def duplicate_create
+    @point_existing = Point.find(params[:point_depart_id])
+    @point_duplicate = @point_existing.dup
+    @point_duplicate.address = params[:point][:address]
+    @point_duplicate.latitude = params[:point][:latitude]
+    @point_duplicate.longitude = params[:point][:longitude]
+    @point_duplicate.category_ids = params[:point][:category_ids]
+
+    authorize @point_duplicate
+
+    if @point_duplicate.save
+      PointsJsonExporter.export
+      @segment = Segment.create!(point_a: @point_existing, point_b: @point_duplicate)
+      redirect_to point_path(@point_duplicate), notice: "Point dupliqué et segment créé."
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
 
   private
 

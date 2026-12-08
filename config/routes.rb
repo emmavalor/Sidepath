@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+
   devise_for :users
 
   root to: "paths#new"
@@ -8,7 +9,15 @@ Rails.application.routes.draw do
       get :navigate
     end
   end
-  resources :points
+
+  resources :points do
+    member do
+      get :duplicate_new
+      post :duplicate_create
+    end
+  end
+
+  resources :segments, only: [:new, :create, :destroy]
 
   get "up" => "rails/health#show", as: :rails_health_check
   get "design_system", to: "pages#design_system"
