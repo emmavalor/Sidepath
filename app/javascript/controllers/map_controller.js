@@ -3,6 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["startAddress", "endAddress", "pathData"]
   static values = { highlights: Array,
+                    highlightPoints: Array,
                     secrets: Array
                   }
 

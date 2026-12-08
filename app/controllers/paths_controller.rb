@@ -5,11 +5,21 @@ require 'pry-byebug'
 class PathsController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :find_path, only: [:show, :edit, :update, :navigation, :user_highlights, :find_highlight, :find_secret, :next_highlight, :destroy] # rubocop:disable Layout/LineLength,Style/SymbolArray
 
-  def show
-    @page_name = "Your path"
-    path_points
-    authorize @path
-  end
+    def show
+      @page_name = "Your path"
+      path_points
+      @highlight_points = @path.points.where(kind: "highlight").includes(:categories).map do |point|
+        {
+          name: point.name,
+          description: point.description,
+          image_url: point.image_url,
+          icon: point.categories.first&.icon,
+          longitude: point.longitude,
+          latitude: point.latitude,
+        }
+      end
+      authorize @path
+    end
 
   def new
     @path = Path.new
