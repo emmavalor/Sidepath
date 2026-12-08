@@ -210,7 +210,7 @@
 // Conservé pour les markers HTML individuels.
 
 .point-map-marker {
-  position: relative;
+  position: absolute;
 
   display: flex;
   align-items: flex-start;
