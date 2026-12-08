@@ -136,6 +136,22 @@
   white-space: nowrap;
 }
 
+.points-map-create {
+  position: absolute;
+  bottom: 30px;
+  right: 20px;
+  z-index: 5;
+  transform: translateX(-10%);
+
+  display: flex;
+
+  max-width: calc(100vw - 32px);
+
+  background: #FFFFFF;
+  border-radius: 100px;
+  box-shadow: 0 6px 24px rgba(30, 20, 70, 0.12);
+}
+
 // MAPBOX CONTROLS
 
 .points-map-page .mapboxgl-ctrl-group {
