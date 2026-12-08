@@ -5,11 +5,21 @@ require 'pry-byebug'
 class PathsController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :find_path, only: [:show, :edit, :update, :navigation, :user_highlights, :find_highlight, :find_secret, :next_highlight, :destroy] # rubocop:disable Layout/LineLength,Style/SymbolArray
 
-  def show
-    @page_name = "Your path"
-    path_points
-    authorize @path
-  end
+    def show
+      @page_name = "Your path"
+      path_points
+      @highlight_points = @path.points.where(kind: "highlight").includes(:categories).map do |point|
+        {
+          name: point.name,
+          description: point.description,
+          image_url: point.image_url,
+          icon: point.categories.first&.icon,
+          longitude: point.longitude,
+          latitude: point.latitude,
+        }
+      end
+      authorize @path
+    end
 
   def new
     @path = Path.new
@@ -18,7 +28,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def create
-    next_id = Path.last.id + 1
+    Path.count.zero? ? next_id = 1 : next_id = Path.last.associated_path + 1
     @path = Path.new(path_params)
     @path.user = current_user
     @path.associated_path = next_id
@@ -116,8 +126,13 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     @secrets = format_points("secret")
   end
 
+  # format_points de emma:
+  # def format_points(kind)
+  #   @path.points.where(kind: kind).pluck(:longitude, :latitude)
+  # end
+  # J'ai fais ca pour fixer le probleme d'itineraire (sans ordre l'iteneraire fait n'importe quoi)
   def format_points(kind)
-    @path.points.where(kind: kind).pluck(:longitude, :latitude)
+    @path.points.where(kind: kind).order("path_points.id").pluck(:longitude, :latitude)
   end
 
   # ITINIRARY CALCUL

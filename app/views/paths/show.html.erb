@@ -1,29 +1,39 @@
 <div class="your-path-page"
      data-controller="map"
      data-map-highlights-value="<%= @highlights %>"
+     data-map-highlight-points-value="<%= @highlight_points.to_json %>"
      data-map-secrets-value="<%= @secrets.to_json %>">
   <%= render "shared/breadcrumb" %>
 
   <div class="path path-nav-info">
-    <div class="path-address">
-      <h4 id="start-address"
-          class="address"
-          data-address="<%= @path.start_address %>"
-          data-map-target="startAddress">
-          <%= @path.start_address.split(",").first %>
-      </h4>
+    <div class="path-nav-info-left">
+      <div class="dot1"></div>
+      <div class="dot-line"></div>
+      <div class="dot2"></div>
+    </div>
 
-      <i class="fa-solid fa-arrow-right-long"></i>
+    <div class="path-address-container">
+      <div class="path-address">
+        <p class="sub">From</p>
+        <h4 id="start-address"
+            class="address"
+            data-address="<%= @path.start_address %>"
+            data-map-target="startAddress">
+            <%= @path.start_address.split(",").first %>
+        </h4>
+      </div>
 
-      <h4 id="end-address"
-          class="address"
-          data-address="<%= @path.end_address %>"
-          data-map-target="endAddress">
-          <%= @path.end_address.split(",").first %>
-      </h4>
+      <div class="path-address">
+        <p class="sub">To</p>
+        <h4 id="end-address"
+            class="address"
+            data-address="<%= @path.end_address %>"
+            data-map-target="endAddress">
+            <%= @path.end_address.split(",").first %>
+        </h4>
+      </div>
     </div>
   </div>
-
 
   <div id="map"></div>
 
@@ -32,10 +42,6 @@
     <%# <div class="nav-sheet_handle"></div> %>
     <div class="nav-sheet_summary">
       <div class="path-nav-info">
-        <div class="highlight-popup-card__category">
-          <i class="fa-solid fa-star"></i>
-          <span>Recommended</span>
-        </div>
 
         <div class="path-data">
           <p class="nav-sheet_duration" data-map-target="pathData"></p>
@@ -55,7 +61,5 @@
         title: "Start journey" do %>
       <p>Start journey</p>
     <% end %>
-    </div>
   </div>
-
-  </div>
+</div>

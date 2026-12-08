@@ -1,7 +1,10 @@
 
-// Home page
+/* ========================================
+   GLOBAL
+======================================== */
 
-html, body {
+html,
+body {
   margin: 0;
   min-height: 100%;
 }
@@ -12,6 +15,11 @@ body {
   flex-direction: column;
   align-items: stretch;
 }
+
+
+/* ========================================
+   PAGE LAYOUT
+======================================== */
 
 .home-page {
   min-height: 100vh;
@@ -28,39 +36,43 @@ body {
   min-height: 100svh;
 }
 
-// Header
+/* ========================================
+   SHARED HEADER
+======================================== */
 
 .home-header {
   position: relative;
   z-index: 2;
-  padding: 110px 50px 0px;
+  padding: 110px 50px 0;
 
-  h1 {
-    font-size: 44px;
-    font-weight: 700;
-    color: $text;
-    margin: 0 0 30px;
-    line-height: 1.1;
+  // SidePath logo
+  .home-logo {
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 30px;
   }
 
+  // Slogan
   h3 {
+    margin: 0;
+    color: $text;
     font-size: 29px;
     font-weight: 700;
     line-height: 1.45;
-    color: $text;
-    margin: 0;
   }
 }
 
-// Illustration
+/* ========================================
+   SHARED ILLUSTRATION
+======================================== */
 
 .home-hero {
   position: absolute;
   z-index: 0;
-  top: 30%;
   left: 0;
   width: 100%;
-  height: 37%;
   overflow: hidden;
 }
 
@@ -77,7 +89,10 @@ body {
   }
 }
 
-// Location fields
+
+/* ========================================
+   FORMS
+======================================== */
 
 .home-search {
   position: relative;
@@ -92,6 +107,11 @@ body {
   flex-direction: column;
   gap: 14px;
 }
+
+
+/* ========================================
+   LOCATION / AUTH FIELDS
+======================================== */
 
 .location-field {
   position: relative;
@@ -109,12 +129,12 @@ body {
 }
 
 .location-icon {
+  display: flex;
   flex-shrink: 0;
+  justify-content: center;
   width: 38px;
   color: $secondary;
   font-size: 25px;
-  display: flex;
-  justify-content: center;
 }
 
 .location-input {
@@ -123,21 +143,21 @@ body {
 
   label {
     display: block;
+    margin-bottom: 2px;
     color: $primary;
     font-size: 12px;
     line-height: 1.2;
-    margin-bottom: 2px;
   }
 
   input {
     width: 100%;
+    padding: 0;
     border: none;
     outline: none;
     background: transparent;
     color: $text;
     font-size: 17px;
     font-weight: 500;
-    padding: 0;
 
     &::placeholder {
       color: $primary;
@@ -146,26 +166,37 @@ body {
   }
 }
 
+
+/* ========================================
+   GEOLOCATION BUTTON
+======================================== */
+
 .location-button {
   flex-shrink: 0;
+  padding: 8px;
   border: none;
   background: transparent;
   color: $secondary;
   font-size: 23px;
-  padding: 8px;
 }
 
-// Autocomplete
+
+/* ========================================
+   AUTOCOMPLETE
+======================================== */
 
 .autocomplete-suggestions {
   position: absolute;
   top: calc(100% + 5px);
-  left: 0;
   right: 0;
+  left: 0;
   z-index: 10;
 }
 
-// Button
+
+/* ========================================
+   MAIN ACTION BUTTON
+======================================== */
 
 .home-actions {
   margin-top: clamp(60px, 10vh, 90px);
@@ -178,26 +209,192 @@ body {
   }
 }
 
-// Small screens
+
+/* ========================================
+   AUTH PAGES
+======================================== */
+
+.auth-page {
+
+  /* Auth form */
+
+  .auth-form {
+    position: relative;
+    z-index: 3;
+  }
+
+  .auth-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Auth fields */
+
+  .location-field {
+    min-height: 75px;
+  }
+
+  .location-input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .location-input .form-group {
+    margin-bottom: 0;
+  }
+
+  .location-input label {
+    margin-bottom: 4px;
+  }
+
+  .location-input input {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  /* Remember me */
+
+  .auth-remember {
+    position: relative;
+    z-index: 3;
+    margin-top: 12px;
+    padding-left: 4px;
+
+    .form-group {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: $text;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: $primary;
+      cursor: pointer;
+    }
+  }
+
+  /* Auth button */
+
+  .home-actions {
+    margin-top: 20px;
+  }
+
+  /* Devise errors */
+
+  .error_notification {
+    position: relative;
+    z-index: 3;
+    margin-top: 12px;
+    color: $danger;
+    font-size: 14px;
+  }
+}
+
+
+/* ========================================
+   AUTH LINKS
+======================================== */
+
+.auth-login-links,
+.auth-signup-links {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: 24px;
+  padding-bottom: 30px;
+
+  p {
+    margin: 0;
+    color: $text;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  a {
+    color: $primary;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      color: $primary-dark;
+      text-decoration: underline;
+    }
+  }
+}
+
+
+/* Login links are stacked */
+
+.auth-login-links {
+  flex-direction: column;
+
+  .auth-forgot-password {
+    margin-top: 28px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+
+/* ========================================
+   LOGIN PAGE
+======================================== */
+
+.auth-page-login {
+
+  .home-search {
+    padding-bottom: calc(35px + env(safe-area-inset-bottom));
+  }
+
+  .home-actions {
+    margin-top: 20px;
+  }
+}
+
+
+/* ========================================
+   SIGN UP PAGE
+======================================== */
+
+.auth-page-signup {
+
+  .home-search {
+    padding-bottom: calc(25px + env(safe-area-inset-bottom));
+  }
+}
+
+
+/* ========================================
+   SHORT SCREENS
+======================================== */
 
 @media (max-height: 750px) {
+
   .home-header {
     padding-top: 55px;
 
     h1 {
-      font-size: 38px;
       margin-bottom: 20px;
+      font-size: 38px;
     }
 
     h3 {
       font-size: 25px;
       line-height: 1.35;
     }
-  }
-
-  .home-hero {
-    top: 28%;
-    height: 35%;
   }
 
   .home-actions {
@@ -207,4 +404,168 @@ body {
   .home-search {
     padding-bottom: calc(25px + env(safe-area-inset-bottom));
   }
+
+  /* Auth pages */
+
+  .auth-page {
+
+    .home-search {
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .home-actions {
+      margin-top: 25px;
+    }
+  }
+
+  /* Login overrides */
+
+  .auth-page-login {
+
+    .home-search {
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .home-actions {
+      margin-top: 20px;
+    }
+  }
+
+    .home-header {
+    padding: 90px 27px 0;
+
+    .home-logo {
+      width: 200px;
+      margin-bottom: 30px;
+    }
+
+    h3 {
+      font-size: 32px;
+      line-height: 1.3;
+    }
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE ILLUSTRATIONS
+======================================== */
+
+/* Mobile image by default */
+
+.home-illustration-desktop {
+  display: none;
+}
+
+.home-illustration-mobile {
+  display: block;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+
+  .home-hero {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .home-illustration-mobile {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .home-illustration-mobile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .home-illustration-desktop {
+    display: none;
+  }
+}
+
+
+/* ========================================
+   DESKTOP
+======================================== */
+
+@media (min-width: 768px) {
+
+  .home-illustration-mobile {
+    display: none;
+  }
+
+  .home-illustration-desktop {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .home-hero {
+    position: absolute;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .home-illustration-desktop img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: unset;
+    object-position: unset;
+  }
+}
+
+
+/* ========================================
+   ILLUSTRATION - GLOBAL SOFT OVERLAY
+======================================== */
+
+.home-hero {
+  isolation: isolate;
+}
+
+/* Soft gradient overlay */
+
+.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(245, 241, 251, 0.04) 0%,
+    rgba(245, 241, 251, 0.03) 35%,
+    rgba(245, 241, 251, 0.12) 60%,
+    rgba(245, 241, 251, 0.45) 82%,
+    rgba(245, 241, 251, 0.70) 100%
+  );
+}
+
+/* Keep image below overlay */
+
+.home-illustration {
+  position: relative;
+  z-index: 0;
 }
