@@ -2,7 +2,7 @@
 .nav-sheet {
   position: relative;
   z-index: 100;
-  padding: 10px 20px 20px;
+  padding: 0px 20px 10px 20px;
   background: $bg-light;
   border-radius: 40px 40px 0 0;
   box-shadow: $shadow-card;
@@ -24,10 +24,15 @@
 
 // Flèche en haut de la feuille (remplace la barre sur la page de navigation)
 .nav-sheet_arrow {
-  margin-bottom: 8px;
+  // margin-bottom: 8px;
+  margin: 0 -20px 8px -20px;
   color: $sheet-handle;
   font-size: 20px;
   text-align: center;
+  position: sticky;
+  top: 0;
+  background-color: $bg-light;
+  border-radius: 40px 40px 0 0;
   cursor: pointer;
 
   &:hover {

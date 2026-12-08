@@ -93,9 +93,10 @@
 }
 
 .customise-list .highlight-selected {
+  position: relative;
+  cursor: pointer;
   box-shadow: $shadow-card;
 
-  // Nom complet, sur plusieurs lignes si besoin, un peu plus petit
   h5 {
     font-size: 16px;
     line-height: 21px;
@@ -120,13 +121,11 @@
   cursor: pointer;
   transition: background 0.2s ease;
 
-  &:hover {
-    background: $secondary;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $primary;
-    outline-offset: 2px;
+  // Zone cliquable : toute la carte ouvre le pop-up
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
 }
 

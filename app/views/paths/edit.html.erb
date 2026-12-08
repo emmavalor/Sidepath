@@ -27,7 +27,7 @@
 
       <div class="customise-list">
         <% @points.each do |point| %>
-          <label class="highlight-selected" for="point_<%= point.id %>">
+          <div class="highlight-selected">
             <div>
               <h5><%= point.name %></h5>
               <p><%= point.categories.first&.name || "Other" %></p>
@@ -38,7 +38,7 @@
             </button>
             <%= check_box_tag "path[point_ids][]", point.id, true,
                               id: "point_#{point.id}", class: "checkbox" %>
-          </label>
+          </div>
 
           <%# Petite version du highlight, qui remonte quand on clique sur l'œil %>
           <div id="point_<%= point.id %>_popup" class="customise-popup" popover>

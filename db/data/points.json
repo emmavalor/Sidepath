@@ -6317,5 +6317,81 @@
     "categories": [
       "Art"
     ]
+  },
+  {
+    "id": 406,
+    "name": "Passage de l'Ancre",
+    "description": "Poussez la porte discrète du 223 rue Saint-Martin ou du 30 rue de Turbigo pour pénétrer dans l'une des ruelles les plus secrètes et bucoliques de Paris : le Passage de l'Ancre !\nConsidéré comme l'un des plus anciens passages de la capitale, il tire son nom d'une ancienne enseigne d'auberge représentant une ancre marine qui existait déjà au XVIIe siècle.\nDès que vous franchissez le porche, le tumulte des grands axes s'évanouit pour laisser place à une allée pavée baignée de silence et envahie de plantes grimpantes, de glycines et de pots de fleurs colorés.\nAdmirez les devantures anciennes peintes de teintes vives, notamment celle de l'atelier historique Pep's, dernier réparateur traditionnel de parapluies et d'ombrelles à Paris.\nAvec ses petits ateliers d'artisans et ses façades patinées par le temps, ce passage piétonnier accessible librement en semaine offre une parenthèse poétique hors du temps.",
+    "address": "30 Rue de Turbigo, 75003 Paris, France",
+    "latitude": 48.86444,
+    "longitude": 2.352126,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Passage%20de%20l'Ancre,%20Paris%203e.jpg",
+    "kind": "highlight",
+    "rating": 4.2,
+    "admin_recommendation": false,
+    "categories": [
+      "Passage & Courtyard"
+    ]
+  },
+  {
+    "id": 407,
+    "name": "Passage du Grand-Cerf",
+    "description": "Pour terminer cette balade dans le 2ème arrondissement, engouffrez-vous dans le Passage du Grand-Cerf, qui possède la plus haute verrière de tous les passages couverts parisiens !\nInauguré en 1825, ce passage impressionne dès le premier regard par sa hauteur sous plafond vertigineuse de près de douze mètres, soutenue par une fine structure en fer forgé et en fonte.\nGrâce à cette élévation exceptionnelle sur trois niveaux, la lumière naturelle inonde généreusement l'allée pavée tout au long de la journée.\nObservez les jolies enseignes suspendues en fer forgé, les encadrements de vitrines en bois sombre et les petits ponts métalliques qui relient les étages supérieurs.\nAncien haut lieu du commerce de gros et de l'artisanat du quartier du Sentier, le passage abrite aujourd'hui des boutiques indépendantes de créateurs, de décoration, de bijoux et de design.\nLibre d'accès en journée, c'est une halte architecturale aérienne et inspirante au cœur du quartier Montorgueil.",
+    "address": "145 Rue Saint-Denis, 75002 Paris",
+    "latitude": 48.86492,
+    "longitude": 2.348733,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Passage%20du%20Grand-Cerf,%20Paris%202e.jpg",
+    "kind": "highlight",
+    "rating": 4.5,
+    "admin_recommendation": false,
+    "categories": [
+      "Passage & Courtyard"
+    ]
+  },
+  {
+    "id": 408,
+    "name": "Galerie Vivienne",
+    "description": "Poussez les grilles de la Galerie Vivienne et entrez dans l'un des passages couverts les plus somptueux et emblématiques de la capitale !\nInaugurée en 1826 en pleine Restauration, elle se distingue par son élégance néoclassique pompéienne et sa luminosité exceptionnelle sous une haute verrière en berceau.\nBaissez d'abord les yeux pour admirer ses célèbres mosaïques au sol signées Facchina, composées de motifs géométriques colorés parfaitement conservés depuis le XIXe siècle.\nLevez ensuite le regard vers les arcades finement sculptées de cornes d'abondance, de gerbes de blé et de figures mythologiques célébrant le commerce et les arts.\nSes devantures en bois peint de teintes douces abritent aujourd'hui des librairies anciennes, des caves à vin historiques, des salons de thé raffinés et des boutiques de créateurs.\nAccessible librement en journée, cette galerie paisible incarne tout le raffinement du Paris bourgeois du XIXe siècle.",
+    "address": "72 Galerie Vivienne, 75002 Paris, France",
+    "latitude": 48.867202,
+    "longitude": 2.339285,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Galerie%20Vivienne,%20Paris%202e.jpg",
+    "kind": "highlight",
+    "rating": 4.5,
+    "admin_recommendation": false,
+    "categories": [
+      "Passage & Courtyard"
+    ]
+  },
+  {
+    "id": 409,
+    "name": "Galerie Véro-Dodat",
+    "description": "Poussez la porte discrète située rue Jean-Jacques-Rousseau ou rue du Bouloi pour pénétrer dans l'un des passages couverts les plus raffinés et secrets de Paris : la Galerie Véro-Dodat !\nInaugurée en 1826 sous la Restauration par deux charcutiers entreprenants, MM. Véro et Dodat, cette galerie fut l'une des toutes premières de la capitale à être éclairée au gaz.\nEn arpentant ce couloir hors du temps, admirez son magnifique dallage de marbre noir et blanc posé en losanges, qui crée une illusion optique saisissante de profondeur.\nLevez les yeux vers le plafond richement peint de caissons et de paysages mythologiques alternant avec des verrières lumineuses.\nLes devantures des boutiques en acajou verni, encadrées de colonnes en bronze doré et de grands miroirs qui démultiplient l'espace, sont restées intactes depuis le XIXe siècle.\nAccessible librement en journée, cette galerie paisible abrite aujourd'hui des antiquaires, des galeries d'art et des ateliers de création, offrant un voyage immédiat dans le Paris élégant de Balzac.",
+    "address": "36 Galerie Véro-Dodat, 75001 Paris, France",
+    "latitude": 48.862984,
+    "longitude": 2.33983,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Galerie%20V%C3%A9ro-Dodat,%20Paris.jpg",
+    "kind": "highlight",
+    "rating": 4.2,
+    "admin_recommendation": false,
+    "categories": [
+      "Passage & Courtyard"
+    ]
+  },
+  {
+    "id": 410,
+    "name": "Les pavés en bois du Passage Saint-Maur",
+    "description": "Arrêtez-vous devant le porche du 81 rue Saint-Maur et baissez les yeux vers le sol : vous marchez sur l'un des derniers vestiges d'une révolution urbaine oubliée du XIXe siècle ! Sous ce passage couvert subsistent en effet d'authentiques pavés en bois, encastrés en rectangles au milieu de la pierre. À partir des années 1860, la Ville de Paris fit paver certaines artères en madriers de pin ou de chêne pour amortir le vacarme assourdissant des fers des chevaux et des roues cerclées de fer sur le granit, mais aussi pour empêcher les bêtes de glisser par temps de pluie. Coûteux à entretenir et trop glissants lorsqu'ils étaient humides, ces revêtements ont presque tous disparu de la capitale. Même si le portail de ce passage privé bordé d'anciens ateliers à pans de bois est fermé le week-end, on distingue parfaitement cette curiosité historique à travers la grille depuis le trottoir.",
+    "address": "81 Rue Saint-Maur, 75011 Paris, France",
+    "latitude": 48.863752,
+    "longitude": 2.378594,
+    "image_url": "https://www.pariszigzag.fr/wp-content/uploads/2017/12/Passage-Saint-Maur-PIetonde-Paris-Paris-Zigzag-e1513182057756.jpg",
+    "kind": "secret",
+    "rating": 0.0,
+    "admin_recommendation": false,
+    "categories": [
+      "Architecture",
+      "History"
+    ]
   }
 ]
