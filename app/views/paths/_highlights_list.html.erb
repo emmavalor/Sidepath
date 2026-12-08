@@ -13,12 +13,11 @@
         <% end %>
         <div>
           <h4><%= point.name %></h4>
-          <p><%= truncate(point.description, length: 140, separator: " ") %></p>
         </div>
         <button type="button" class="btn btn-secondary"
                 data-action="click->highlights-sheet#showDetail"
                 data-highlights-sheet-id-param="<%= point.id %>">
-          See more
+            <i class="fa-regular fa-eye"></i>
         </button>
       </article>
     <% end %>
