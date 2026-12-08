@@ -1,35 +1,87 @@
-.your-path-page {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-
-  h1, h2, h3, h4, h5, h6, p, a, span {
-    margin: 0;
-  }
-}
-
 .path {
   padding: 0 $page-padding-side;
 }
 
 .path-nav-info {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  gap: 12px;
+  align-items: stretch;
 
-  .path-address {
+  .path-address-container {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
     gap: 12px;
 
-    h4 {
-      font-size: 18px;
+    .path-address {
+      display: flex;
+      flex-direction: column;
+
+      h4 {
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      .sub {
+        color: $primary-dark;
+        font-size: 14px;
+      }
     }
+  }
+
+}
+
+.kind {
+  margin: 8px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+
+  .method {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: $text;
+    color: $bg-light;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 500;
 
     i {
-      font-size: 14px;
+      color: $bg-light !important;
+      font-size: 12px;
     }
+  }
+}
+
+.path-nav-info-left {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-items: center;
+  padding: 4px 0;
+
+  .dot1 {
+    background: $text;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .dot-line {
+    width: 2px;
+    flex: 1;
+    background: $primary-dark;
+    margin: 3px 0;
+  }
+
+  .dot2 {
+    border: 3px solid $text;
+    background: $bg-light;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
   }
 }
 
@@ -40,6 +92,14 @@
 }
 
 .your-path-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  h1, h2, h3, h4, h5, h6, p, a, span {
+    margin: 0;
+  }
+
   .nav-sheet {
     position: fixed;
     bottom: 0;
@@ -48,8 +108,8 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 14px;
-    margin-top: -26px;
-    min-height: 200px;
+    padding-top: 20px;
+    min-height: 150px;
 
     // Remove nav sheet handle
     // .nav-sheet_handle {

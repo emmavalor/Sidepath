@@ -1,4 +1,3 @@
-
 <% points_data = @points.map do |point| %>
   <% {
     id: point.id,
@@ -16,18 +15,21 @@
   } %>
 <% end %>
 
-<div class="points-map-page">
+<div class="points-map-page" data-controller="points-bo">
 
   <div class="points-map-filters">
 
     <div class="points-map-filters__kind">
+
       <input
         type="radio"
         name="point-kind"
         id="filter-highlights"
         value="highlight"
         checked
-      >
+        data-points-bo-target="kind"
+        data-action="change->points-bo#kindChanged">
+
       <label for="filter-highlights">Highlights</label>
 
       <input
@@ -35,660 +37,91 @@
         name="point-kind"
         id="filter-secrets"
         value="secret"
-      >
+        data-points-bo-target="kind"
+        data-action="change->points-bo#kindChanged">
+
       <label for="filter-secrets">Secrets</label>
+
     </div>
 
     <div class="points-map-filters__category">
+
       <label for="filter-category">Category</label>
+
       <div class="points-map-select">
-        <select id="filter-category">
+
+        <select
+          id="filter-category"
+          data-points-bo-target="category"
+          data-action="change->points-bo#categoryChanged">
+
           <option value="all">All categories</option>
+
         </select>
-        <i class="fa-solid fa-chevron-down points-map-select__icon" aria-hidden="true"></i>
+
+        <i
+          class="fa-solid fa-chevron-down points-map-select__icon"
+          aria-hidden="true">
+        </i>
+
       </div>
+
     </div>
 
     <div class="points-map-filters__rating">
+
       <label for="filter-rating">Rating</label>
+
       <div class="points-map-select">
-        <select id="filter-rating">
+
+        <select
+          id="filter-rating"
+          data-points-bo-target="rating"
+          data-action="change->points-bo#ratingChanged">
+
           <option value="0">All ratings</option>
           <option value="3">3+ / 5</option>
           <option value="3.5">3.5+ / 5</option>
           <option value="4">4+ / 5</option>
           <option value="4.5">4.5+ / 5</option>
+
         </select>
-        <i class="fa-solid fa-chevron-down points-map-select__icon" aria-hidden="true"></i>
+
+        <i
+          class="fa-solid fa-chevron-down points-map-select__icon"
+          aria-hidden="true">
+        </i>
+
       </div>
+
     </div>
 
-    <p id="points-count" class="points-map-filters__count">
+    <p
+      class="points-map-filters__count"
+      data-points-bo-target="count">
       Loading points...
     </p>
 
   </div>
 
   <div class="points-map-create">
-    <%= link_to "Add a new Point +", new_point_path, class: "btn btn-primary" if policy(Point).new? %>
+    <%= link_to "Add a new Point +",
+      new_point_path,
+      class: "btn btn-primary" if policy(Point).new? %>
   </div>
 
-  <div id="map"></div>
+  <div
+    id="map"
+    data-points-bo-target="map">
+  </div>
 
-  <script type="application/json" id="points-data"><%= raw(json_escape(points_data.to_json)) %></script>
+  <script
+    type="application/json"
+    data-points-bo-target="data"><%= raw(json_escape(points_data.to_json)) %></script>
 
 </div>
 
-<link
-  href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css"
-  rel="stylesheet"
->
+
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css" rel="stylesheet">
 
 <script src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js"></script>
-
-<script>
-  (() => {
-    const categoryIcons = {
-      "architecture": "fa-building",
-      "history": "fa-landmark",
-      "memory": "fa-brain",
-      "industry": "fa-industry",
-      "legend": "fa-dragon",
-      "literature": "fa-book",
-      "art": "fa-palette",
-      "cinema": "fa-film",
-      "music": "fa-music",
-      "personality": "fa-user",
-      "notable person": "fa-user",
-      "passage & courtyard": "fa-door-open",
-      "nature": "fa-leaf",
-      "sport": "fa-futbol",
-      "science": "fa-flask",
-      "religion": "fa-place-of-worship",
-      "politics": "fa-landmark",
-      "food": "fa-utensils",
-      "fun fact": "fa-lightbulb",
-      "transport": "fa-train",
-      "viewpoint": "fa-binoculars",
-      "street art": "fa-spray-can",
-      "culture": "fa-masks-theater",
-      "monument": "fa-monument",
-      "other": "fa-location-dot"
-    };
-
-    function iconForCategory(category) {
-      const key = (category || "other").toLowerCase().trim();
-      return categoryIcons[key] || "fa-location-dot";
-    }
-
-    function createMarkerElement(point) {
-      const marker = document.createElement("div");
-      marker.className = "point-map-marker";
-
-      const pin = document.createElement("div");
-      pin.className = "point-map-marker__pin";
-
-      const icon = document.createElement("i");
-      icon.classList.add("fa-solid");
-
-      if (point.kind === "secret") {
-        marker.classList.add("point-map-marker--secret");
-        icon.classList.add("fa-gem");
-      } else {
-        marker.classList.add("point-map-marker--highlight");
-        icon.classList.add(iconForCategory(point.category));
-      }
-
-      pin.appendChild(icon);
-      marker.appendChild(pin);
-
-      return marker;
-    }
-
-    // POPUP CONTENT
-    function createPopupContent(point, popup) {
-      // HIGHLIGHT CARD
-      const card = document.createElement("div");
-      card.className = point.kind === "secret"
-        ? "highlight-popup-card highlight-popup-card--secret"
-        : "highlight-popup-card";
-
-      // IMAGE
-      if (point.image_url) {
-        const image = document.createElement("img");
-        image.className = "highlight-popup-card__image";
-        image.alt = point.name ? `Photo of ${point.name}` : "";
-        image.loading = "eager";
-
-        // Reserve no layout space while loading. Insert the image only after
-        // the browser confirms it loaded, so broken URLs never flash or shrink
-        // the popup. The comment keeps the image in its intended first position.
-        const imagePlaceholder = document.createComment("image-placeholder");
-        card.appendChild(imagePlaceholder);
-
-        image.addEventListener("load", () => {
-          if (imagePlaceholder.parentNode === card) {
-            card.replaceChild(image, imagePlaceholder);
-          }
-        }, { once: true });
-
-        image.addEventListener("error", () => {
-          imagePlaceholder.remove();
-        }, { once: true });
-
-        image.src = point.image_url;
-      }
-
-      // CATEGORY
-      const category = document.createElement("div");
-      category.className = "highlight-popup-card__category";
-
-      const categoryIcon = document.createElement("i");
-      categoryIcon.className = `fa-solid ${iconForCategory(point.category)}`;
-
-      const categoryName = document.createElement("span");
-      categoryName.textContent = point.category || "Other";
-
-      category.append(categoryIcon, categoryName);
-      card.appendChild(category);
-
-      // TITLE AND RECOMMENDATION HEART
-      const titleRow = document.createElement("div");
-      titleRow.className = "highlight-popup-card__title-row";
-
-      const title = document.createElement("h3");
-      title.textContent = point.name || "Untitled";
-      titleRow.appendChild(title);
-
-      if (
-        point.admin_recommendation === true ||
-        point.admin_recommendation === "true"
-      ) {
-        const heart = document.createElement("i");
-        heart.className = "fa-solid fa-heart highlight-popup-card__heart";
-        heart.setAttribute("aria-label", "Admin recommended");
-        titleRow.appendChild(heart);
-      }
-
-      card.appendChild(titleRow);
-
-      // RATING — HIGHLIGHTS ONLY
-      if (point.kind === "highlight" && point.rating != null && point.rating !== "") {
-        const rating = document.createElement("div");
-        rating.className = "highlight-popup-card__rating";
-
-        const star = document.createElement("i");
-        star.className = "fa-solid fa-star";
-
-        const ratingValue = document.createElement("span");
-        ratingValue.textContent = `${point.rating} / 5`;
-
-        rating.append(star, ratingValue);
-        card.appendChild(rating);
-      }
-
-      // DESCRIPTION
-      const description = document.createElement("p");
-      description.className = "highlight-popup-card__description";
-      description.textContent = point.description || "";
-
-      card.append(description);
-
-      // DETAILS BUTTON
-      const editButton = document.createElement("a");
-      editButton.className = "highlight-popup-card__edit";
-      editButton.href = `/points/${point.id}`;
-
-      const pointType = point.kind === "secret" ? "secret" : "highlight";
-      editButton.textContent = `See details`;
-
-      card.appendChild(editButton);
-
-      return card;
-    }
-
-    function initializePointsMap() {
-      const mapContainer = document.getElementById("map");
-      const dataElement = document.getElementById("points-data");
-
-      if (!mapContainer || !dataElement || !window.mapboxgl) return;
-
-      if (mapContainer.dataset.mapInitialized === "true") return;
-
-      const tokenElement = document.querySelector(
-        'meta[name="mapbox-token"]'
-      );
-
-      const mapboxToken = tokenElement?.content;
-
-      if (!mapboxToken) {
-        console.error("Mapbox token not found.");
-        return;
-      }
-
-      mapContainer.dataset.mapInitialized = "true";
-      mapboxgl.accessToken = mapboxToken;
-
-      let points = [];
-
-      try {
-        points = JSON.parse(dataElement.textContent);
-      } catch (error) {
-        console.error("Could not parse points data:", error);
-        return;
-      }
-
-      const map = new mapboxgl.Map({
-        container: mapContainer,
-        style: "mapbox://styles/mapbox/streets-v12",
-        center: [2.3522, 48.8566],
-        zoom: 12
-      });
-
-      map.addControl(new mapboxgl.NavigationControl(), "top-right");
-      map.addControl(new mapboxgl.GeolocateControl({
-        positionOptions: { enableHighAccuracy: true },
-        trackUserLocation: true,
-        showUserHeading: true
-      }), "top-right");
-
-      const categorySelect = document.getElementById("filter-category");
-      const ratingSelect = document.getElementById("filter-rating");
-      const pointsCount = document.getElementById("points-count");
-
-      const validPoints = points.filter((point) => {
-        return (
-          point.latitude != null &&
-          point.longitude != null &&
-          Number.isFinite(Number(point.latitude)) &&
-          Number.isFinite(Number(point.longitude))
-        );
-      });
-
-      const allFeatures = validPoints.map((point) => ({
-        type: "Feature",
-        geometry: {
-          type: "Point",
-          coordinates: [
-            Number(point.longitude),
-            Number(point.latitude)
-          ]
-        },
-        properties: {
-          id: point.id,
-          name: point.name || "Untitled",
-          kind: point.kind || "highlight",
-          category: point.category || "Other",
-          rating: Number(point.rating) || 0,
-          admin_recommendation: point.admin_recommendation,
-          address: point.address || "",
-          description: point.description || "",
-          image_url: point.image_url || "",
-          url: point.url || ""
-        }
-      }));
-
-      map.on("load", () => {
-        map.resize();
-
-        map.addSource("points", {
-          type: "geojson",
-          data: {
-            type: "FeatureCollection",
-            features: allFeatures
-          },
-          cluster: true,
-          clusterMaxZoom: 14,
-          clusterRadius: 50
-        });
-
-        // Cluster circles
-        map.addLayer({
-          id: "clusters",
-          type: "circle",
-          source: "points",
-          filter: ["has", "point_count"],
-          paint: {
-            "circle-color": [
-              "step",
-              ["get", "point_count"],
-              "#9B85F5",
-              20,
-              "#7B5CE1",
-              100,
-              "#5B3FC4"
-            ],
-            "circle-radius": [
-              "step",
-              ["get", "point_count"],
-              18,
-              20,
-              24,
-              100,
-              32
-            ],
-            "circle-stroke-width": 3,
-            "circle-stroke-color": "#FFFFFF"
-          }
-        });
-
-        // Cluster numbers
-        map.addLayer({
-          id: "cluster-count",
-          type: "symbol",
-          source: "points",
-          filter: ["has", "point_count"],
-          layout: {
-            "text-field": ["get", "point_count_abbreviated"],
-            "text-font": [
-              "DIN Offc Pro Medium",
-              "Arial Unicode MS Bold"
-            ],
-            "text-size": 13
-          },
-          paint: {
-            "text-color": "#FFFFFF"
-          }
-        });
-
-
-        // Individual points
-        // Visible colored circles after clusters split
-        map.addLayer({
-          id: "unclustered-points",
-          type: "circle",
-          source: "points",
-          filter: ["!", ["has", "point_count"]],
-
-          paint: {
-            "circle-radius": [
-              "interpolate",
-              ["linear"],
-              ["zoom"],
-              10, 5,
-              14, 7,
-              18, 9
-            ],
-
-            "circle-color": [
-              "match",
-              ["get", "kind"],
-              "secret", "#F2C94C",
-              "highlight", "#6C4CE4",
-              "#6C4CE4"
-            ],
-
-            "circle-stroke-width": 0,
-            "circle-stroke-color": "#FFFFFF",
-            "circle-opacity": 0,
-            "circle-stroke-opacity": 0
-          }
-        });
-
-        // HTML markers for individual points. Keep the GeoJSON source clustered,
-        // but replace the visible circles with the custom Font Awesome markers.
-        const pointMarkers = new Map();
-        let visiblePointIds = new Set();
-
-        // Keep only one popup open at a time.
-        let currentPopup = null;
-
-        function closeCurrentPopup() {
-          if (currentPopup) {
-            currentPopup.remove();
-            currentPopup = null;
-          }
-        }
-
-        validPoints.forEach((point) => {
-          const pointId = String(point.id);
-          const coordinates = [Number(point.longitude), Number(point.latitude)];
-          const markerElement = createMarkerElement(point);
-          markerElement.style.display = "none";
-          markerElement.setAttribute("role", "button");
-          markerElement.setAttribute("tabindex", "0");
-          markerElement.setAttribute("aria-label", point.name || "Map point");
-
-          const marker = new mapboxgl.Marker({
-            element: markerElement,
-            anchor: "center"
-          })
-            .setLngLat(coordinates)
-            .addTo(map);
-
-          const openPointPopup = (event) => {
-            event.stopPropagation();
-
-            closeCurrentPopup();
-
-            const popup = new mapboxgl.Popup({
-              offset: 12,
-              maxWidth: "420px",
-              closeButton: false,
-              className: point.kind === "secret"
-                ? "secret-popup"
-                : "highlight-popup"
-            });
-
-            currentPopup = popup;
-            popup.on("close", () => {
-              if (currentPopup === popup) currentPopup = null;
-            });
-
-            popup
-              .setLngLat(coordinates)
-              .setDOMContent(createPopupContent(point, popup))
-              .addTo(map);
-          };
-
-          markerElement.addEventListener("click", openPointPopup);
-          markerElement.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              openPointPopup(event);
-            }
-          });
-
-          pointMarkers.set(pointId, markerElement);
-        });
-
-        function updateCustomMarkersVisibility() {
-          // Clusters are shown through zoom 14. Custom markers replace them above it.
-          const showMarkers = map.getZoom() > 14;
-
-          pointMarkers.forEach((element, pointId) => {
-            element.style.display = showMarkers && visiblePointIds.has(pointId)
-              ? "flex"
-              : "none";
-          });
-        }
-
-        map.on("zoom", updateCustomMarkersVisibility);
-
-        function getSelectedKind() {
-          return document.querySelector(
-            'input[name="point-kind"]:checked'
-          )?.value || "highlight";
-        }
-
-        function updateCategoryOptions(kind) {
-          const categories = [
-            ...new Set(
-              allFeatures
-                .filter((feature) => feature.properties.kind === kind)
-                .map((feature) => feature.properties.category)
-            )
-          ].sort((a, b) => a.localeCompare(b));
-
-          const previousCategory = categorySelect.value;
-
-          categorySelect.innerHTML = "";
-
-          const allOption = document.createElement("option");
-          allOption.value = "all";
-          allOption.textContent = "All categories";
-          categorySelect.appendChild(allOption);
-
-          categories.forEach((category) => {
-            const option = document.createElement("option");
-            option.value = category;
-            option.textContent = category;
-            categorySelect.appendChild(option);
-          });
-
-          categorySelect.value = categories.includes(previousCategory)
-            ? previousCategory
-            : "all";
-        }
-
-        function applyFilters(shouldFitBounds = true) {
-          const kind = getSelectedKind();
-          const category = categorySelect.value;
-          const minimumRating = Number(ratingSelect.value);
-
-          const filteredFeatures = allFeatures.filter((feature) => {
-            const properties = feature.properties;
-
-            return (
-              properties.kind === kind &&
-              (category === "all" || properties.category === category) &&
-              properties.rating >= minimumRating
-            );
-          });
-
-          map.getSource("points").setData({
-            type: "FeatureCollection",
-            features: filteredFeatures
-          });
-
-          visiblePointIds = new Set(
-            filteredFeatures.map((feature) => String(feature.properties.id))
-          );
-          updateCustomMarkersVisibility();
-
-          pointsCount.textContent = `${filteredFeatures.length} points`;
-
-          if (!shouldFitBounds || filteredFeatures.length === 0) return;
-
-          const bounds = new mapboxgl.LngLatBounds();
-
-          filteredFeatures.forEach((feature) => {
-            bounds.extend(feature.geometry.coordinates);
-          });
-
-          map.fitBounds(bounds, {
-            padding: 60,
-            maxZoom: 14,
-            duration: 700
-          });
-        }
-
-        // Highlights / Secrets
-        document
-          .querySelectorAll('input[name="point-kind"]')
-          .forEach((input) => {
-            input.addEventListener("change", (event) => {
-              if (!event.target.checked) return;
-
-              updateCategoryOptions(event.target.value);
-              applyFilters();
-            });
-          });
-
-        categorySelect.addEventListener("change", () => applyFilters());
-        ratingSelect.addEventListener("change", () => applyFilters());
-
-        // Click cluster to zoom in
-        map.on("click", "clusters", (event) => {
-          const features = map.queryRenderedFeatures(event.point, {
-            layers: ["clusters"]
-          });
-
-          if (!features.length) return;
-
-          const clusterId = features[0].properties.cluster_id;
-
-          map.getSource("points").getClusterExpansionZoom(
-            clusterId,
-            (error, zoom) => {
-              if (error) return;
-
-              map.easeTo({
-                center: features[0].geometry.coordinates,
-                zoom: zoom,
-                duration: 500
-              });
-            }
-          );
-        });
-
-        // Click individual point
-        map.on("click", "unclustered-points", (event) => {
-          const feature = event.features?.[0];
-          if (!feature) return;
-
-          const point = feature.properties;
-
-          closeCurrentPopup();
-
-          const popup = new mapboxgl.Popup({
-            offset: 12,
-            maxWidth: "420px",
-            closeButton: false,
-            className: point.kind === "secret"
-              ? "secret-popup"
-              : "highlight-popup"
-          });
-
-          currentPopup = popup;
-          popup.on("close", () => {
-            if (currentPopup === popup) currentPopup = null;
-          });
-
-          popup
-            .setLngLat(feature.geometry.coordinates)
-            .setDOMContent(createPopupContent(point, popup))
-            .addTo(map);
-        });
-
-        map.on("mouseenter", "clusters", () => {
-          map.getCanvas().style.cursor = "pointer";
-        });
-
-        map.on("mouseleave", "clusters", () => {
-          map.getCanvas().style.cursor = "";
-        });
-
-        map.on("mouseenter", "unclustered-points", () => {
-          map.getCanvas().style.cursor = "pointer";
-        });
-
-        map.on("mouseleave", "unclustered-points", () => {
-          map.getCanvas().style.cursor = "";
-        });
-
-        updateCategoryOptions("highlight");
-        applyFilters(false);
-        updateCustomMarkersVisibility();
-
-        map.fitBounds(
-          [
-            [2.2241, 48.8156],
-            [2.4699, 48.9022]
-          ],
-          {
-            padding: 40,
-            duration: 0
-          }
-        );
-      });
-
-      window.addEventListener("resize", () => map.resize());
-
-      requestAnimationFrame(() => map.resize());
-    }
-
-    document.addEventListener("turbo:load", initializePointsMap);
-    document.addEventListener("DOMContentLoaded", initializePointsMap);
-  })();
-</script>

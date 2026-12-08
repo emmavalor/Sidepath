@@ -28,7 +28,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def create
-    next_id = Path.last.id + 1
+    Path.count.zero? ? next_id = 1 : next_id = Path.last.associated_path + 1
     @path = Path.new(path_params)
     @path.user = current_user
     @path.associated_path = next_id

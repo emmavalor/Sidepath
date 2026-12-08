@@ -24,9 +24,14 @@
               aria-label="Back to my position">
         <i class="fa-solid fa-location-crosshairs"></i>
       </button>
-      <%= link_to path_path(@path), class: "nav-stop", aria: { label: "Stop navigation" },
-            onclick: "if (!this.classList.contains('is-confirming')) { event.preventDefault(); const btn = this; btn.classList.add('is-confirming'); const reset = (e) => { if (!btn.contains(e.target)) { btn.classList.remove('is-confirming'); document.removeEventListener('pointerdown', reset, true) } }; document.addEventListener('pointerdown', reset, true) }" do %>
+
+      <div class="nav-stop"
+           data-navigate-target="confirm"
+           data-action="click->navigate#stopGPS">
         <span class="nav-stop_icon"></span>
+      </div>
+
+      <%= link_to path_path(@path), data: { navigate_target: "stopGPS" }, class: "nav-stop hidden", aria: { label: "Stop navigation" } do %>
         <span class="nav-stop_label">Quit navigation</span>
       <% end %>
 
