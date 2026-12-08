@@ -58,6 +58,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_225209) do
     t.float "end_longitude"
     t.float "start_latitude"
     t.float "start_longitude"
+    t.integer "associated_path"
+    t.string "kind"
     t.index ["user_id"], name: "index_paths_on_user_id"
   end
 

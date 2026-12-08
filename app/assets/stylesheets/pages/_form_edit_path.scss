@@ -1,10 +1,50 @@
 // Page Customise : liste des highlights
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  align-items: center;
+  margin: 16px 0 20px 0;
+
+  a {
+    text-decoration: none !important;
+  }
+}
+
+.card-duration {
+  padding: 12px;
+  min-width: 125px;
+  border-radius: 10px;
+  background-color: $tag-bg;
+  box-shadow: $box-shadow;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  p {
+    font-size: 14px;
+  }
+
+  span {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  &.active {
+    transition: all 0.3s ease;
+    background-color: $primary;
+    color: $bg-light;
+    flex-grow: 1;
+  }
+}
+
 .customise-form {
   // Titre à gauche, compteur à droite, le reste sur toute la largeur
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 20px 12px;
+  gap: 16px 12px;
 
   // Compteur CSS : +1 pour chaque case cochée
   counter-reset: selected;
@@ -127,5 +167,6 @@
 
     p {
       -webkit-line-clamp: unset;
+      line-clamp: unset;
     }
   }
