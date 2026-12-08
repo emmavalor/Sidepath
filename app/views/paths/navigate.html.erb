@@ -15,7 +15,7 @@
 
   <div class="nav-sheet"
        data-controller="handle highlights-sheet"
-       data-handle-length-value="<%= @path.points.length %>">
+       data-handle-length-value="<%= @highlights.length %>">
 
     <%# ÉTAT 1 : résumé %>
     <div data-highlights-sheet-target="main">
@@ -30,24 +30,24 @@
       </div>
 
       <div class="nav-sheet_summary">
+        <p data-navigate-target="arrivalTime"></p>
         <p class="nav-sheet_duration"
            data-navigate-target="pathData"></p>
-        <p data-navigate-target="arrivalTime"></p>
       </div>
 
       <div class="nav-sheet_next"
            data-handle-target="navNext">
         <div class="next-highlight">
-          <img src="<%= @path.points[0].image_url %>" alt="<%= @path.points[0].name %>">
+          <img src="<%= @highlights[0].image_url %>" alt="<%= @highlights[0].name %>">
           <div>
             <p class="small">Next highlight</p>
-            <p class="strong"><%= @path.points[0].name %></p>
+            <p class="strong"><%= @highlights[0].name %></p>
             <%# Next Highlight duration and distance %>
             <span data-navigate-target="next">≈ 6 min · 450 m</span>
           </div>
           <i class="fa-solid fa-chevron-right"
              data-action="click->highlights-sheet#showDetail"
-             data-highlights-sheet-id-param="<%= @path.points[0].id %>"></i>
+             data-highlights-sheet-id-param="<%= @highlights[0].id %>"></i>
         </div>
       </div>
 
@@ -60,7 +60,7 @@
       <div class="nav-sheet_footer"
            data-handle-target="navFooter"
            data-action="click->highlights-sheet#showList">
-        <p>1 of <%= @path.points.length %> highlights</p>
+        <p>1 of <%= @highlights.length %> highlights</p>
         <i class="fa-solid fa-chevron-up"></i>
       </div>
     </div>
