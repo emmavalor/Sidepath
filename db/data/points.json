@@ -6499,5 +6499,21 @@
       "Food",
       "Legend"
     ]
+  },
+  {
+    "id": 419,
+    "name": "L'Église Saint-Joseph-des-Nations ",
+    "description": "Au 161 rue Saint-Maur s'élève l'imposante silhouette en brique et pierre de l'Église Saint-Joseph-des-Nations, édifiée entre 1867 et 1874 par l'architecte Théodore Ballu ! \n Construite pour desservir la population ouvrière alors en plein essor des quartiers Oberkampf et Belleville, cette église néoromane se distingue par son clocher-porche massif coiffé d'une haute flèche d'ardoise et son porche monumental sculpté. \nL'entrée est libre et gratuite : franchissez ses portes pour admirer la richesse de sa charpente apparente en bois, ses vitraux colorés du XIXe siècle et l'atmosphère recueillie de ce monument historique méconnu au cœur de la rue Saint-Maur.",
+    "address": "161 Rue Saint-Maur, 75011 Paris, France",
+    "latitude": 48.869225,
+    "longitude": 2.373955,
+    "image_url": "https://www.pariszigzag.fr/wp-content/uploads/2021/02/Eglise-Paris-ZigZag.jpg",
+    "kind": "highlight",
+    "rating": 3.8,
+    "admin_recommendation": false,
+    "categories": [
+      "Architecture",
+      "Religion"
+    ]
   }
 ]
