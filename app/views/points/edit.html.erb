@@ -1,5 +1,5 @@
 <%# edit.html.erb %>
 <div class="container my-5" style="max-width: 700px;">
   <h1 class="mb-4">Update point</h1>
-  <%= render "form", point: @point, submit_label: "Update point", cancel_path: point_path(@point) %>
+  <%= render "shared/form", point: @point, submit_label: "Update point", cancel_path: point_path(@point) %>
 </div>

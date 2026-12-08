@@ -18,17 +18,20 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def create
+    next_id = Path.last.id + 1
     @path = Path.new(path_params)
     @path.user = current_user
+    @path.associated_path = next_id
+    @path.kind = "recommended"
 
-    # On récupère les points intermédiaires : "points" = itinéraire recommended, "points_shorter" = itinéraire plus court.
-    points = ordered_highlights(:points_pool_simple, @path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
-    points_shorter = ordered_highlights(:points_pool_simple_narrow, @path.start_longitude, @path.start_latitude, @path.end_longitude, @path.end_latitude)
-
+    # Récupère points intermédiaires : "points" = itinéraire recommended, "points_shorter" = itinéraire plus court.
+    points = ordered_highlights(:points_pool_simple, @path.start_longitude, @path.start_latitude,
+                                @path.end_longitude, @path.end_latitude)
     authorize @path
 
     if @path.save
-      create_path_points(points)
+      create_path_points(points, @path)
+      create_shorter_path(@path.associated_path)
       redirect_to path_path(@path)
     else
       render json: { errors: @path.errors.full_messages }, status: :unprocessable_entity
@@ -37,7 +40,11 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
   def edit
     @page_name = "Customise your journey"
-    @points = @path.points.includes(:categories)
+    @points = @path.points.includes(:categories).where(kind: 'highlight')
+    @user_paths = current_user.paths.where(associated_path: @path.associated_path)
+    @recommended_path = @user_paths.find_by(kind: "recommended")
+    @shorter_path = @user_paths.find_by(kind: "shorter")
+
     authorize @path
   end
 
@@ -47,7 +54,7 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
     if kept_ids.empty?
       @page_name = "Customise your journey"
-      @points = @path.points.includes(:categories)
+      @points = @path.points.includes(:categories).where(kind: 'highlight')
       flash.now[:alert] = "Keep at least one highlight on your path."
       render :edit, status: :unprocessable_entity
     else
@@ -62,22 +69,6 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     @secrets_object = @path.points.where(kind: "secret")
     @highlights = @path.path_points.order(:id).includes(point: :categories).map(&:point)
 
-    authorize @path
-  end
-
-  def user_highlights
-    authorize @path
-  end
-
-  def find_highlight
-    authorize @path
-  end
-
-  def find_secret
-    authorize @path
-  end
-
-  def next_highlight
     authorize @path
   end
 
@@ -97,9 +88,25 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     @path = Path.find(params[:id])
   end
 
-  def create_path_points(points)
+  def create_shorter_path(associated_path)
+    @shorter_path = Path.new(path_params)
+    @shorter_path.user = current_user
+    @shorter_path.associated_path = associated_path
+    @shorter_path.kind = "shorter"
+
+    points_shorter = ordered_highlights(:points_pool_simple_narrow, @shorter_path.start_longitude,
+                                        @shorter_path.start_latitude, @shorter_path.end_longitude, @shorter_path.end_latitude)
+
+    if @shorter_path.save
+      create_path_points(points_shorter, @shorter_path)
+    else
+      render json: { errors: @shorter_path.errors.full_messages }, status: :unprocessable_entity
+    end
+  end
+
+  def create_path_points(points, path)
     points.each do |point|
-      PathPoint.create!(point: point, path: @path)
+      PathPoint.create!(point: point, path: path)
     end
     return points
   end

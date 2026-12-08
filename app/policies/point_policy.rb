@@ -33,6 +33,14 @@ class PointPolicy < ApplicationPolicy
     user&.admin?
   end
 
+  def duplicate_new?
+    duplicate_create?
+  end
+
+  def duplicate_create?
+    user&.admin?
+  end
+
   class Scope < ApplicationPolicy::Scope
     # only for index, automatic calling def
     def resolve
