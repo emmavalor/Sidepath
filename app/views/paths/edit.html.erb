@@ -5,25 +5,16 @@
 
     <h2 class="customise-heading">Journey's duration</h2>
 
+    <div class="card-container" data-controller="edit-path" data-edit-path-method-value="<%= @path.kind %>">
 
-
-    <div class="card-container" data-controller="edit-path">
-
-      <%= link_to edit_path_path(@shorter_path), :class => "shorter card-duration" do %>
-        <div data-edit-path-target="shorter"
-            data-action="click->edit-path#toggleActive">
-          <p>Shorter</p>
+      <%= link_to edit_path_path(@shorter_path), :class => "shorter card-duration", data: { edit_path_target: "shorter" } do %>
+          <p>Shortest</p>
           <span>≃ 30 min</span>
-        </div>
       <% end %>
 
-      <%= link_to edit_path_path(@recommended_path) do  %>
-        <div class="recommended card-duration active"
-            data-edit-path-target="recommended"
-            data-action="click->edit-path#toggleActive">
+      <%= link_to edit_path_path(@recommended_path), :class => "recommended card-duration", data: { edit_path_target: "recommended" } do  %>
           <p>Recommended</p>
           <span>≃ 40 min</p>
-        </div>
       <% end %>
 
     </div>

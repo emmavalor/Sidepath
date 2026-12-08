@@ -32,6 +32,7 @@
   }
 
   &.active {
+    transition: all 0.3s ease;
     background-color: $primary;
     color: $bg-light;
     flex-grow: 1;

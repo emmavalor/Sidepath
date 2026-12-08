@@ -6,15 +6,12 @@ export default class extends Controller {
   static values = { method: String }
 
   connect() {
-  }
-
-  toggleActive() {
-    const method_input = document.getElementById("method");
-
-    this.methodValue == "recommended" ? this.methodValue = "shorter" : this.methodValue = "recommended";
-    method_input.value = this.methodValue;
-
-    this.shorterTarget.classList.toggle("active");
-    this.recommendedTarget.classList.toggle("active");
+    if (this.methodValue === "shorter") {
+      this.shorterTarget.classList.add("active");
+      this.recommendedTarget.classList.remove("active");
+    } else {
+      this.shorterTarget.classList.remove("active");
+      this.recommendedTarget.classList.add("active");
+    }
   }
 }
