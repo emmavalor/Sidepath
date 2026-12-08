@@ -1,18 +1,70 @@
-<h2>Forgot your password?</h2>
 
-<%= simple_form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
-  <%= f.error_notification %>
+<div class="home-page auth-page auth-page-login auth-page-password">
 
-  <div class="form-inputs">
-    <%= f.input :email,
-                required: true,
-                autofocus: true,
-                input_html: { autocomplete: "email" } %>
-  </div>
+  <main class="home-content">
 
-  <div class="form-actions">
-    <%= f.button :submit, "Send me password reset instructions" %>
-  </div>
-<% end %>
+    <%= render "shared/home_brand" %>
 
-<%= render "devise/shared/links" %>
+    <%# RESET PASSWORD FORM %>
+    <%= simple_form_for(resource,
+      as: resource_name,
+      url: password_path(resource_name),
+      html: {
+        method: :post,
+        class: "home-search auth-form"
+      }) do |f| %>
+
+      <div class="home-form auth-form-fields">
+
+        <%# EMAIL %>
+        <div class="location-field">
+
+          <div class="location-icon">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+
+          <div class="location-input">
+            <%= f.input :email,
+              label: "Email",
+              placeholder: "Enter your email...",
+              required: true,
+              autofocus: true,
+              input_html: {
+                autocomplete: "email"
+              } %>
+          </div>
+
+        </div>
+
+      </div>
+
+      <%# ERRORS %>
+      <%= f.error_notification %>
+
+      <%# RESET BUTTON %>
+      <div class="home-actions">
+        <%= f.button :submit,
+          "Send reset instructions",
+          class: "btn btn-primary",
+          title: "Send reset instructions" %>
+      </div>
+
+    <% end %>
+
+    <%# BACK TO LOGIN %>
+    <div class="auth-login-links">
+
+      <p>
+        Remember your password?
+        <%= link_to "Log in", new_user_session_path %>
+      </p>
+
+      <p class="auth-forgot-password">
+        <%= link_to "Sign up", new_user_registration_path %>
+      </p>
+
+    </div>
+
+  </main>
+
+</div>
