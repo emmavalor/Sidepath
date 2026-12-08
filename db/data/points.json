@@ -6376,5 +6376,36 @@
     "categories": [
       "Passage & Courtyard"
     ]
+  },
+  {
+    "id": 409,
+    "name": "Galerie Véro-Dodat",
+    "description": "Poussez la porte discrète située rue Jean-Jacques-Rousseau ou rue du Bouloi pour pénétrer dans l'un des passages couverts les plus raffinés et secrets de Paris : la Galerie Véro-Dodat !\nInaugurée en 1826 sous la Restauration par deux charcutiers entreprenants, MM. Véro et Dodat, cette galerie fut l'une des toutes premières de la capitale à être éclairée au gaz.\nEn arpentant ce couloir hors du temps, admirez son magnifique dallage de marbre noir et blanc posé en losanges, qui crée une illusion optique saisissante de profondeur.\nLevez les yeux vers le plafond richement peint de caissons et de paysages mythologiques alternant avec des verrières lumineuses.\nLes devantures des boutiques en acajou verni, encadrées de colonnes en bronze doré et de grands miroirs qui démultiplient l'espace, sont restées intactes depuis le XIXe siècle.\nAccessible librement en journée, cette galerie paisible abrite aujourd'hui des antiquaires, des galeries d'art et des ateliers de création, offrant un voyage immédiat dans le Paris élégant de Balzac.",
+    "address": "36 Galerie Véro-Dodat, 75001 Paris, France",
+    "latitude": 48.862984,
+    "longitude": 2.33983,
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Galerie%20V%C3%A9ro-Dodat,%20Paris.jpg",
+    "kind": "highlight",
+    "rating": 4.2,
+    "admin_recommendation": false,
+    "categories": [
+      "Passage & Courtyard"
+    ]
+  },
+  {
+    "id": 410,
+    "name": "Les pavés en bois du Passage Saint-Maur",
+    "description": "Arrêtez-vous devant le porche du 81 rue Saint-Maur et baissez les yeux vers le sol : vous marchez sur l'un des derniers vestiges d'une révolution urbaine oubliée du XIXe siècle ! Sous ce passage couvert subsistent en effet d'authentiques pavés en bois, encastrés en rectangles au milieu de la pierre. À partir des années 1860, la Ville de Paris fit paver certaines artères en madriers de pin ou de chêne pour amortir le vacarme assourdissant des fers des chevaux et des roues cerclées de fer sur le granit, mais aussi pour empêcher les bêtes de glisser par temps de pluie. Coûteux à entretenir et trop glissants lorsqu'ils étaient humides, ces revêtements ont presque tous disparu de la capitale. Même si le portail de ce passage privé bordé d'anciens ateliers à pans de bois est fermé le week-end, on distingue parfaitement cette curiosité historique à travers la grille depuis le trottoir.",
+    "address": "81 Rue Saint-Maur, 75011 Paris, France",
+    "latitude": 48.863752,
+    "longitude": 2.378594,
+    "image_url": "https://www.pariszigzag.fr/wp-content/uploads/2017/12/Passage-Saint-Maur-PIetonde-Paris-Paris-Zigzag-e1513182057756.jpg",
+    "kind": "secret",
+    "rating": 0.0,
+    "admin_recommendation": false,
+    "categories": [
+      "Architecture",
+      "History"
+    ]
   }
 ]
