@@ -3,21 +3,7 @@
 
   <main class="home-content">
 
-    <%# HEADER %>
-    <header class="home-header">
-      <h1>SidePath</h1>
-
-      <h3>The greatest<br>
-        journeys start<br>
-        with a little detour.</h3>
-    </header>
-
-    <%# ILLUSTRATION %>
-    <section class="home-hero">
-      <div class="home-illustration">
-        <%= image_tag "paris-bg_illu.png", alt: "Illustration des toits de Paris" %>
-      </div>
-    </section>
+    <%= render "shared/home_brand" %>
 
     <%# LOCATION SEARCH %>
     <%= simple_form_for :path, url: paths_path, method: :post, html: { class: "home-search" } do |f| %>
