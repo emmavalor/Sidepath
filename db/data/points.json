@@ -3758,11 +3758,11 @@
     "name": "Le Carreau du Temple, ancien marché couvert",
     "description": "Le Carreau du Temple occupe un site lié à l'ancien enclos des Templiers, qui formait autrefois un vaste domaine religieux et commercial. Le bâtiment métallique actuel fut construit au XIXe siècle pour accueillir un marché couvert. Sa structure de fer et de verre reflète les innovations architecturales de l'époque industrielle. Aujourd'hui transformé en espace culturel et sportif, il conserve l'esprit d'un lieu de rassemblement populaire au cœur du Haut-Marais.",
     "address": "4 rue Eugène-Spuller, 75003 Paris",
-    "latitude": 48.8634,
-    "longitude": 2.3615,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Carreau_du_Temple_Paris.jpg",
+    "latitude": 48.8644,
+    "longitude": 2.361884,
+    "image_url": "https://www.lecarreaudutemple.eu/app/uploads/2022/03/Carreau-du-Temple-Exterieur-Spuller-%C2%A9-Fernando-Javier-Urquijo-scaled.jpg",
     "kind": "secret",
-    "rating": null,
+    "rating": 0.0,
     "admin_recommendation": false,
     "categories": [
       "Industry"
@@ -4748,11 +4748,11 @@
     "name": "La place Sainte-Marthe",
     "description": "Cette petite place aux façades colorées conserve l’atmosphère d’un ancien quartier populaire et ouvrier. Autour de ses rues étroites se sont installés des ateliers d’artisans, des cafés et des lieux culturels. Le secteur s’est développé au XIXe siècle avec l’industrialisation du nord-est parisien. Aujourd’hui, la place Sainte-Marthe offre un contraste agréable avec les grands boulevards et les avenues plus fréquentées du 10e.",
     "address": "Place Sainte-Marthe, 75010 Paris",
-    "latitude": 48.872,
-    "longitude": 2.3703,
-    "image_url": null,
+    "latitude": 48.874141,
+    "longitude": 2.37231,
+    "image_url": "https://www.pariszigzag.fr/wp-content/uploads/2024/10/rue-sainte-marthe.webp",
     "kind": "secret",
-    "rating": null,
+    "rating": 0.0,
     "admin_recommendation": false,
     "categories": [
       "Passage & Courtyard"
@@ -4823,8 +4823,8 @@
     "name": "Les cinq dalles de la guillotine",
     "description": "Au croisement de la rue de la Croix-Faubin et de la rue de la Roquette, cinq dalles de pierre alignées dans le sol marquent l’emplacement de l’ancienne guillotine de la prison de la Grande Roquette. La prison fut démolie au début du XXe siècle, mais ces pierres sont restées comme une trace presque invisible d’un lieu chargé d’histoire. Un détail discret, à quelques pas de l’agitation de Bastille.",
     "address": "13-15 rue de la Croix-Faubin, 75011 Paris",
-    "latitude": 48.85884,
-    "longitude": 2.385441,
+    "latitude": 48.858931,
+    "longitude": 2.385308,
     "image_url": "https://www.unjourdeplusaparis.com/wp-content/uploads/2017/01/trace-guillotine-rue-de-la-roquette.jpg",
     "kind": "secret",
     "rating": 0.0,
@@ -4883,11 +4883,11 @@
     "name": "La Cité du Figuier",
     "description": "Au 104 rue Oberkampf, une entrée discrète mène à une petite voie bordée d’ateliers et de façades colorées. La Cité du Figuier garde l’empreinte de l’ancien Paris artisanal, avec ses bâtiments bas et ses cours intérieures. Le figuier qui donne son nom à la cité participe à son atmosphère singulière. Ce lieu est principalement résidentiel et privé : admirez-le depuis le passage accessible, sans entrer dans les espaces fermés.",
     "address": "104 rue Oberkampf, 75011 Paris",
-    "latitude": 48.8651,
-    "longitude": 2.3745,
-    "image_url": null,
+    "latitude": 48.865913,
+    "longitude": 2.378563,
+    "image_url": "https://offloadmedia.feverup.com/parissecret.com/wp-content/uploads/2022/09/16130643/COUV-ARTICLES-1920x1080-22-1.jpg",
     "kind": "secret",
-    "rating": null,
+    "rating": 0.0,
     "admin_recommendation": false,
     "categories": [
       "Passage & Courtyard"
@@ -4913,14 +4913,15 @@
     "name": "Le square Maurice-Gardette",
     "description": "Ouvert en 1872 à l’emplacement d’anciens abattoirs de Ménilmontant, ce square porte le nom de Maurice Gardette, résistant fusillé en 1941. Son kiosque à musique, ses arbres et ses allées tranquilles en font aujourd’hui un jardin de quartier très paisible. En observant les rues qui l’entourent, on découvre de belles façades fleuries et l’ambiance résidentielle du secteur. Un espace vert qui associe mémoire et vie quotidienne.",
     "address": "2 rue du Général-Blaise, 75011 Paris",
-    "latitude": 48.8617,
-    "longitude": 2.3794,
-    "image_url": null,
+    "latitude": 48.861674,
+    "longitude": 2.379061,
+    "image_url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/ac/71/42/park.jpg?w=900&h=500&s=1",
     "kind": "secret",
-    "rating": null,
+    "rating": 0.0,
     "admin_recommendation": false,
     "categories": [
-      "Memory"
+      "Memory",
+      "Nature"
     ]
   },
   {
@@ -4928,14 +4929,15 @@
     "name": "Le Palais de la Femme",
     "description": "Ce vaste bâtiment de briques roses, décoré de céramiques et de verrières, ressemble à un palais caché dans la rue de Charonne. Il fut construit au début du XXe siècle et accueille depuis 1926 un établissement de l’Armée du Salut destiné à héberger et accompagner des femmes en difficulté. Son architecture monumentale contraste avec les immeubles plus modestes du faubourg. Une façade remarquable dont l’histoire sociale mérite autant d’attention que le décor.",
     "address": "94 rue de Charonne, 75011 Paris",
-    "latitude": 48.8542,
-    "longitude": 2.3837,
-    "image_url": null,
+    "latitude": 48.854006,
+    "longitude": 2.38248,
+    "image_url": "https://i.ytimg.com/vi/rvbbp-KPVcw/maxresdefault.jpg",
     "kind": "secret",
-    "rating": null,
+    "rating": 0.0,
     "admin_recommendation": false,
     "categories": [
-      "Memory"
+      "Memory",
+      "Architecture"
     ]
   },
   {
@@ -4943,11 +4945,11 @@
     "name": "La Maison des Métallos",
     "description": "Installée dans une ancienne fabrique d’instruments de musique et de métallurgie, la Maison des Métallos porte encore l’empreinte de l’histoire industrielle et ouvrière du quartier. Le bâtiment fut notamment associé à la production de cuivre et aux activités de la communauté métallurgiste. Aujourd’hui transformé en lieu culturel, il accueille spectacles, débats et créations contemporaines. Sa reconversion illustre la manière dont les anciens espaces de production du 11e sont devenus des lieux de vie culturelle.",
     "address": "94 rue Jean-Pierre-Timbaud, 75011 Paris",
-    "latitude": 48.8648,
-    "longitude": 2.3704,
-    "image_url": null,
+    "latitude": 48.86777,
+    "longitude": 2.377714,
+    "image_url": "https://www.pariszigzag.fr/wp-content/uploads/2015/10/BROSSY-94-RUE-JP-TIMBAUD-02_DXO-e1445608622308.jpg",
     "kind": "secret",
-    "rating": null,
+    "rating": 0.0,
     "admin_recommendation": false,
     "categories": [
       "Industry"
@@ -6353,8 +6355,8 @@
     "name": "Les pavés en bois du Passage Saint-Maur",
     "description": "Arrêtez-vous devant le porche du 81 rue Saint-Maur et baissez les yeux vers le sol : vous marchez sur l'un des derniers vestiges d'une révolution urbaine oubliée du XIXe siècle ! Sous ce passage couvert subsistent en effet d'authentiques pavés en bois, encastrés en rectangles au milieu de la pierre. À partir des années 1860, la Ville de Paris fit paver certaines artères en madriers de pin ou de chêne pour amortir le vacarme assourdissant des fers des chevaux et des roues cerclées de fer sur le granit, mais aussi pour empêcher les bêtes de glisser par temps de pluie. Coûteux à entretenir et trop glissants lorsqu'ils étaient humides, ces revêtements ont presque tous disparu de la capitale. Même si le portail de ce passage privé bordé d'anciens ateliers à pans de bois est fermé le week-end, on distingue parfaitement cette curiosité historique à travers la grille depuis le trottoir.",
     "address": "81 Rue Saint-Maur, 75011 Paris, France",
-    "latitude": 48.863752,
-    "longitude": 2.378594,
+    "latitude": 48.863566,
+    "longitude": 2.378048,
     "image_url": "https://www.pariszigzag.fr/wp-content/uploads/2017/12/Passage-Saint-Maur-PIetonde-Paris-Paris-Zigzag-e1513182057756.jpg",
     "kind": "secret",
     "rating": 0.0,
@@ -6394,6 +6396,124 @@
     "categories": [
       "Art",
       "Sport"
+    ]
+  },
+  {
+    "id": 413,
+    "name": "La Cour de l'Étoile-d'Or (Faubourg Saint-Antoine)",
+    "description": "Au 75 rue du Faubourg-Saint-Antoine se cache l'une des cours les plus nobles, anciennes et méconnues du quartier des ébénistes : la majestueuse Cour de l'Étoile-d'Or ! Aménagée au XVIIe siècle sous le règne de Louis XIII autour d'un hôtel particulier en pierre et brique, cette succession de cours pavées abrita pendant des siècles des ateliers d'ébénistes, de sculpteurs sur bois et de doreurs travaillant pour le mobilier royal. Si le portail en bois massif est ouvert en journée, avancez discrètement sous le passage cocher pour admirer l'élégante façade classique ornée d'un cadran solaire ancien, son escalier d'honneur en pierre à rampe de fer forgé et le charme intemporel de ses pavés patinés. Un témoignage précieux de l'âge d'or de l'artisanat d'art du faubourg Saint-Antoine.",
+    "address": "75 Rue du Faubourg Saint-Antoine, 75011 Paris, France",
+    "latitude": 48.851799,
+    "longitude": 2.374517,
+    "image_url": "https://paris-promeneurs.com/wp-content/uploads/2026/11/OR1-800.jpg",
+    "kind": "secret",
+    "rating": 0.0,
+    "admin_recommendation": false,
+    "categories": [
+      "History",
+      "Industry"
+    ]
+  },
+  {
+    "id": 414,
+    "name": "L'Église Sainte-Marguerite (et le Mystère de Louis XVII)",
+    "description": "Au fond d'une petite place arborée donnant sur la rue Saint-Bernard, l'Église Sainte-Marguerite cultive un charme provincial paisible et abrite l'une des plus grandes énigmes de l'histoire de France. Édifiée à partir du XVIIe siècle et dotée au XVIIIe siècle d'une chapelle des Âmes-du-Purgatoire au décor néoclassique en trompe-l'œil spectaculaire signé Paolo Antonio Brunetti, cette église librement accessible se distingue par son clocher en charpente recouvert d'ardoises. \nLongez son flanc gauche pour apercevoir son petit cimetière attenant fermé au public où, selon la légende tenace, aurait été inhumé en secret en juin 1795 le jeune dauphin Louis XVII après sa mort à la prison du Temple. ",
+    "address": "36 Rue Saint-Bernard, 75011 Paris, France",
+    "latitude": 48.85283,
+    "longitude": 2.381048,
+    "image_url": "https://saintemargueriteparis.fr/wp-content/uploads/2025/01/carroussel1.webp",
+    "kind": "secret",
+    "rating": 0.0,
+    "admin_recommendation": false,
+    "categories": [
+      "Architecture",
+      "History",
+      "Legend",
+      "Personality",
+      "Politics",
+      "Religion"
+    ]
+  },
+  {
+    "id": 415,
+    "name": "Le Palais du Commerce (et sa galerie Art déco suspendue)",
+    "description": "Juste à côté de la sortie du métro Goncourt, au 105 rue du Faubourg-du-Temple, se dresse une façade blanche en béton armé que l'on remarque à peine dans l'agitation du carrefour. Construite en 1923-1924 par l'architecte Ferdinand Bauguil, elle cache pourtant un joyau Art déco inscrit aux Monuments Historiques ! Conçu à l'origine pour abriter une cinquantaine de magasins d'exposition et d'ateliers, l'édifice s'organise autour d'une galerie intérieure à deux étages de coursives, éclairée par des pavés de verre au sol et une verrière zénithale. Tandis que le sous-sol abritait le mythique bal musette « La Java » où débutèrent Édith Piaf et Maurice Chevalier, les étages forment un labyrinthe commercial hors du temps. Même depuis le trottoir ou le seuil de l'entrée, les vitraux Art déco et l'architecture en béton moulé offrent un aperçu saisissant des ambitions commerciales des Années folles.",
+    "address": "105 Rue du Faubourg du Temple, 75010 Paris, France",
+    "latitude": 48.871019,
+    "longitude": 2.373882,
+    "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhS3fVPhzLrxqJB_IOoxZmJPruuUwB-dJn-S_9uP-ow2kP4HLB2G_TPjFR6Hmb6jwqs64Fnypxh7ovhPlTEMTxIG32fDC0xRcYeg-I2VJ7FcMXThSKAE0YaDZXAetH0gBfoayFbdsGQBrOsAUkELBtBBMp6NospK6G9KDTOL9TkBOGxkEwcrCOYdWbPKdE/s800/palais-du-commerce-105-rue-du-faubourg-du-temple-paris-10-12.JPG",
+    "kind": "secret",
+    "rating": 0.0,
+    "admin_recommendation": false,
+    "categories": [
+      "Architecture",
+      "Music",
+      "Personality"
+    ]
+  },
+  {
+    "id": 416,
+    "name": "L'ancienne caserne de la Courtille ",
+    "description": "A l'angle avec la rue des Goncourt, rien ne laisse deviner que cette voie paisible a été percée en 1883 sur les ruines d'une imposante caserne militaire : la caserne de la Courtille ! Installée au numéro 68 de la rue du Faubourg-du-Temple et baptisée en 1871 « caserne Vérines », cette garnison d'infanterie contrôlait autrefois l'accès stratégique aux guinguettes de Belleville et aux faubourgs populaires. Lorsque l'armée libéra ces vastes terrains à la fin du XIXe siècle, la Ville de Paris traça cette nouvelle rue en hommage aux frères Edmond et Jules de Goncourt, alors au sommet de leur gloire littéraire. En levant les yeux vers les immeubles en pierre de taille et brique qui bordent la rue, vous contemplez directement l'urbanisme de la IIIe République venu remplacer les cours d'exercice des soldats.",
+    "address": "68 Rue du Faubourg du Temple, 75011 Paris, France",
+    "latitude": 48.870137,
+    "longitude": 2.371574,
+    "image_url": "",
+    "kind": "secret",
+    "rating": 0.0,
+    "admin_recommendation": false,
+    "categories": [
+      "History",
+      "Politics"
+    ]
+  },
+  {
+    "id": 417,
+    "name": "Le tracé fantôme du funiculaire de Belleville",
+    "description": "Placez-vous au carrefour du métro Goncourt et observez la pente rectiligne de la rue du Faubourg-du-Temple : de 1891 à 1924, un véritable tramway funiculaire à câble souterrain grimpait et descendait ici même ! Conçu par l'ingénieur Fulgence Bienvenüe — le futur père du métro parisien — ce « cable-car » inspiré de San Francisco reliait la place de la République à l'église de Belleville grâce à une machine à vapeur installée au sommet. La station Goncourt constituait l'un des points d'évitement cruciaux de cette ligne à voie unique où les rames rouges et jaunes se croisaient en tintant leur cloche. Victime de l'usure de ses câbles et de l'arrivée du bus, il fut démonté en 1924, mais l'alignement parfaitement droit de la chaussée devant vous reste l'empreinte exacte de ce chemin de fer urbain disparu.",
+    "address": "64 Rue du Faubourg du Temple, 75010 Paris, France",
+    "latitude": 48.869915,
+    "longitude": 2.370749,
+    "image_url": "",
+    "kind": "secret",
+    "rating": 0.0,
+    "admin_recommendation": false,
+    "categories": [
+      "Fun Fact",
+      "History",
+      "Transport"
+    ]
+  },
+  {
+    "id": 418,
+    "name": "Le poké était piégé",
+    "description": "Malgré sa façade colorée, l'enseigne Poke Up cache-t-elle un sombre secret ? Victor M, un habitué de ce restaurant, faillit s'étrangler avec bout de verre coupant trouvé dans son poké quotidien. Or il avait tenté de hacker le jeu concours proposé par l'enseigne la veille... Coïncidence, ou vengeance du propriétaire ? Le mystère reste entier. ",
+    "address": "143 Rue Oberkampf, 75011 Paris, France",
+    "latitude": 48.866665,
+    "longitude": 2.381079,
+    "image_url": "",
+    "kind": "secret",
+    "rating": 0.0,
+    "admin_recommendation": false,
+    "categories": [
+      "Food",
+      "Legend"
+    ]
+  },
+  {
+    "id": 419,
+    "name": "L'Église Saint-Joseph-des-Nations ",
+    "description": "Au 161 rue Saint-Maur s'élève l'imposante silhouette en brique et pierre de l'Église Saint-Joseph-des-Nations, édifiée entre 1867 et 1874 par l'architecte Théodore Ballu ! \n Construite pour desservir la population ouvrière alors en plein essor des quartiers Oberkampf et Belleville, cette église néoromane se distingue par son clocher-porche massif coiffé d'une haute flèche d'ardoise et son porche monumental sculpté. \nL'entrée est libre et gratuite : franchissez ses portes pour admirer la richesse de sa charpente apparente en bois, ses vitraux colorés du XIXe siècle et l'atmosphère recueillie de ce monument historique méconnu au cœur de la rue Saint-Maur.",
+    "address": "161 Rue Saint-Maur, 75011 Paris, France",
+    "latitude": 48.869225,
+    "longitude": 2.373955,
+    "image_url": "https://www.pariszigzag.fr/wp-content/uploads/2021/02/Eglise-Paris-ZigZag.jpg",
+    "kind": "highlight",
+    "rating": 3.8,
+    "admin_recommendation": false,
+    "categories": [
+      "Architecture",
+      "Religion"
     ]
   }
 ]
