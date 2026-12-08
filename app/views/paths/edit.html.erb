@@ -1,48 +1,68 @@
 <div class="your-path-page">
   <%= render "shared/breadcrumb", back_path: path_path(@path) %>
 
-  <%= form_with model: @path, url: path_path(@path), method: :patch, class: "path customise-form" do |f| %>
-    <%= hidden_field_tag "path[point_ids][]", "" %>
+  <div class="path">
 
-    <h2 class="customise-heading"><%= pluralize(@points.size, "highlight") %> on your route</h2>
+    <h2 class="customise-heading">Journey's duration</h2>
 
-    <div class="customise-list">
-      <% @points.each do |point| %>
-        <label class="highlight-selected" for="point_<%= point.id %>">
-          <div>
-            <h5><%= point.name %></h5>
-            <p><%= point.categories.first&.name || "Other" %></p>
-          </div>
-          <button type="button" class="btn-see-more" aria-label="See more"
-                  popovertarget="point_<%= point.id %>_popup">
-            <i class="fa-regular fa-eye"></i>
-          </button>
-          <%= check_box_tag "path[point_ids][]", point.id, true,
-                            id: "point_#{point.id}", class: "checkbox" %>
-        </label>
+    <div class="card-container" data-controller="edit-path" data-edit-path-method-value="<%= @path.kind %>">
 
-        <%# Petite version du highlight, qui remonte quand on clique sur l'œil %>
-        <div id="point_<%= point.id %>_popup" class="customise-popup" popover>
-          <article class="highlight-small">
-            <% if point.image_url.present? %>
-              <img src="<%= point.image_url %>" alt="<%= point.name %>">
-            <% end %>
-            <h4><%= point.name %></h4>
-            <% sentences = point.description.to_s.split(/(?<=[.!?])\s+/) %>
-            <p><%= sentences.first(3).join(" ") %><%= "…" if sentences.size > 3 %></p>
-          </article>
-          <button type="button" class="btn btn-secondary"
-                  popovertarget="point_<%= point.id %>_popup"
-                  popovertargetaction="hide">
-            Close
-          </button>
-        </div>
+      <%= link_to edit_path_path(@shorter_path), :class => "shorter card-duration", data: { edit_path_target: "shorter" } do %>
+          <p>Shortest</p>
+          <span>≃ 30 min</span>
       <% end %>
+
+      <%= link_to edit_path_path(@recommended_path), :class => "recommended card-duration", data: { edit_path_target: "recommended" } do  %>
+          <p>Recommended</p>
+          <span>≃ 40 min</p>
+      <% end %>
+
     </div>
 
-    <%# Compteur : rempli par le CSS (placé après la liste pour compter les cases cochées) %>
-    <span class="customise-count"></span>
+    <%= form_with model: @path, url: path_path(@path), method: :patch, class: "customise-form" do |f| %>
+      <%= hidden_field_tag "path[point_ids][]", "" %>
+      <%= f.hidden_field :method, value: "recommended", :id => "method", :dataPathId => @path.id %>
 
-    <%= f.submit "Update path", class: "btn btn-primary" %>
-  <% end %>
+      <h2 class="customise-heading"><%= pluralize(@points.size, "highlight") %> on your route</h2>
+
+      <div class="customise-list">
+        <% @points.each do |point| %>
+          <label class="highlight-selected" for="point_<%= point.id %>">
+            <div>
+              <h5><%= point.name %></h5>
+              <p><%= point.categories.first&.name || "Other" %></p>
+            </div>
+            <button type="button" class="btn-see-more" aria-label="See more"
+                    popovertarget="point_<%= point.id %>_popup">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+            <%= check_box_tag "path[point_ids][]", point.id, true,
+                              id: "point_#{point.id}", class: "checkbox" %>
+          </label>
+
+          <%# Petite version du highlight, qui remonte quand on clique sur l'œil %>
+          <div id="point_<%= point.id %>_popup" class="customise-popup" popover>
+            <article class="highlight-small">
+              <% if point.image_url.present? %>
+                <img src="<%= point.image_url %>" alt="<%= point.name %>">
+              <% end %>
+              <h4><%= point.name %></h4>
+              <% sentences = point.description.to_s.split(/(?<=[.!?])\s+/) %>
+              <p><%= sentences.first(3).join(" ") %><%= "…" if sentences.size > 3 %></p>
+            </article>
+            <button type="button" class="btn btn-secondary"
+                    popovertarget="point_<%= point.id %>_popup"
+                    popovertargetaction="hide">
+              Close
+            </button>
+          </div>
+        <% end %>
+      </div>
+
+      <%# Compteur : rempli par le CSS (placé après la liste pour compter les cases cochées) %>
+      <span class="customise-count"></span>
+
+      <%= f.submit "Update path", class: "btn btn-primary" %>
+    <% end %>
+  </div>
 </div>
