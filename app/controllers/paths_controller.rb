@@ -126,8 +126,13 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     @secrets = format_points("secret")
   end
 
+  # format_points de emma:
+  # def format_points(kind)
+  #   @path.points.where(kind: kind).pluck(:longitude, :latitude)
+  # end
+  # J'ai fais ca pour fixer le probleme d'itineraire (sans ordre l'iteneraire fait n'importe quoi)
   def format_points(kind)
-    @path.points.where(kind: kind).pluck(:longitude, :latitude)
+    @path.points.where(kind: kind).order("path_points.id").pluck(:longitude, :latitude)
   end
 
   # ITINIRARY CALCUL
