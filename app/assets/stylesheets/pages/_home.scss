@@ -73,7 +73,6 @@ body {
   z-index: 0;
   left: 0;
   width: 100%;
-  height: 66%;
   overflow: hidden;
 }
 
@@ -398,11 +397,6 @@ body {
     }
   }
 
-  .home-hero {
-    top: 28%;
-    height: 35%;
-  }
-
   .home-actions {
     margin-top: 45px;
   }
@@ -436,4 +430,128 @@ body {
       margin-top: 20px;
     }
   }
+}
+
+
+/* ========================================
+   RESPONSIVE ILLUSTRATIONS
+======================================== */
+
+/* Mobile image by default */
+
+.home-illustration-desktop {
+  display: none;
+}
+
+.home-illustration-mobile {
+  display: block;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+
+  .home-hero {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .home-illustration-mobile {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .home-illustration-mobile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .home-illustration-desktop {
+    display: none;
+  }
+}
+
+
+/* ========================================
+   DESKTOP
+======================================== */
+
+@media (min-width: 768px) {
+
+  .home-illustration-mobile {
+    display: none;
+  }
+
+  .home-illustration-desktop {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .home-hero {
+    position: absolute;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .home-illustration-desktop img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: unset;
+    object-position: unset;
+  }
+}
+
+
+/* ========================================
+   ILLUSTRATION - GLOBAL SOFT OVERLAY
+======================================== */
+
+.home-hero {
+  isolation: isolate;
+}
+
+/* Soft gradient overlay */
+
+.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(245, 241, 251, 0.04) 0%,
+    rgba(245, 241, 251, 0.03) 35%,
+    rgba(245, 241, 251, 0.12) 60%,
+    rgba(245, 241, 251, 0.45) 82%,
+    rgba(245, 241, 251, 0.70) 100%
+  );
+}
+
+/* Keep image below overlay */
+
+.home-illustration {
+  position: relative;
+  z-index: 0;
 }
