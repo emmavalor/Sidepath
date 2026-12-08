@@ -36,7 +36,6 @@ body {
   min-height: 100svh;
 }
 
-
 /* ========================================
    SHARED HEADER
 ======================================== */
@@ -46,14 +45,16 @@ body {
   z-index: 2;
   padding: 110px 50px 0;
 
-  h1 {
-    margin: 0 0 30px;
-    color: $text;
-    font-size: 44px;
-    font-weight: 700;
-    line-height: 1.1;
+  // SidePath logo
+  .home-logo {
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 30px;
   }
 
+  // Slogan
   h3 {
     margin: 0;
     color: $text;
@@ -62,7 +63,6 @@ body {
     line-height: 1.45;
   }
 }
-
 
 /* ========================================
    SHARED ILLUSTRATION
@@ -428,6 +428,20 @@ body {
 
     .home-actions {
       margin-top: 20px;
+    }
+  }
+
+    .home-header {
+    padding: 90px 27px 0;
+
+    .home-logo {
+      width: 200px;
+      margin-bottom: 30px;
+    }
+
+    h3 {
+      font-size: 32px;
+      line-height: 1.3;
     }
   }
 }
