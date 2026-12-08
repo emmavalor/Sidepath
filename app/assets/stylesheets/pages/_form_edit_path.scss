@@ -6,6 +6,10 @@
   gap: 14px;
   align-items: center;
   margin: 16px 0 20px 0;
+
+  a {
+    text-decoration: none !important;
+  }
 }
 
 .card-duration {
@@ -16,6 +20,7 @@
   box-shadow: $box-shadow;
   text-align: center;
   cursor: pointer;
+  transition: all 0.3s ease;
 
   p {
     font-size: 14px;

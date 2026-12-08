@@ -5,24 +5,32 @@
 
     <h2 class="customise-heading">Journey's duration</h2>
 
-    <div class="card-container"
-         data-controller="edit-path">
-      <div class="shorter card-duration"
-           data-edit-path-target="shorter"
-           data-action="click->edit-path#toggleActive">
-        <p>Shorter</p>
-        <span>≃ 30 min</span>
-      </div>
-      <div class="recommended card-duration active"
-           data-edit-path-target="recommended"
-           data-action="click->edit-path#toggleActive">
-        <p>Recommended</p>
-        <span>≃ 40 min</p>
-      </div>
+
+
+    <div class="card-container" data-controller="edit-path">
+
+      <%= link_to edit_path_path(@shorter_path), :class => "shorter card-duration" do %>
+        <div data-edit-path-target="shorter"
+            data-action="click->edit-path#toggleActive">
+          <p>Shorter</p>
+          <span>≃ 30 min</span>
+        </div>
+      <% end %>
+
+      <%= link_to edit_path_path(@recommended_path) do  %>
+        <div class="recommended card-duration active"
+            data-edit-path-target="recommended"
+            data-action="click->edit-path#toggleActive">
+          <p>Recommended</p>
+          <span>≃ 40 min</p>
+        </div>
+      <% end %>
+
     </div>
 
     <%= form_with model: @path, url: path_path(@path), method: :patch, class: "customise-form" do |f| %>
       <%= hidden_field_tag "path[point_ids][]", "" %>
+      <%= f.hidden_field :method, value: "recommended", :id => "method", :dataPathId => @path.id %>
 
       <h2 class="customise-heading"><%= pluralize(@points.size, "highlight") %> on your route</h2>
 

@@ -4,10 +4,10 @@ Rails.application.routes.draw do
   root to: "paths#new"
 
   resources :paths, only: [:new, :create, :show, :edit, :update] do
-  member do
-    get :navigate
+    member do
+      get :navigate
+    end
   end
-end
   resources :points
 
   get "up" => "rails/health#show", as: :rails_health_check

@@ -41,6 +41,10 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   def edit
     @page_name = "Customise your journey"
     @points = @path.points.includes(:categories).where(kind: 'highlight')
+    @user_paths = current_user.paths.where(associated_path: @path.associated_path)
+    @recommended_path = @user_paths.find_by(kind: "recommended")
+    @shorter_path = @user_paths.find_by(kind: "shorter")
+
     authorize @path
   end
 
