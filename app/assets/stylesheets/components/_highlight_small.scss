@@ -28,6 +28,14 @@
     color: $text;
   }
 
+    p {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 21px;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   .highlight-small__view {
     display: flex;
     align-items: center;
@@ -44,5 +52,33 @@
 
     font-size: 18px;
     cursor: pointer;
+  }
+}
+
+// Dans un popup de carte : fond blanc (le popup Mapbox est transparent)
+.mapboxgl-popup .highlight-small {
+  background: $bg-light;
+}
+
+// Popup des highlights de Your path : toujours au milieu de l'écran, plus large
+.mapboxgl-popup.path-popup {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 1000;
+
+  .mapboxgl-popup-tip {
+    display: none; // la flèche vers le pin n'a plus de sens
+  }
+
+  .highlight-small {
+    width: 340px;
+    max-width: 85vw;
+
+    img {
+      height: 200px;
+      }
+    }
   }
 }

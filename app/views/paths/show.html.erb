@@ -1,6 +1,7 @@
 <div class="your-path-page"
      data-controller="map"
      data-map-highlights-value="<%= @highlights %>"
+     data-map-highlight-points-value="<%= @highlight_points.to_json %>"
      data-map-secrets-value="<%= @secrets.to_json %>">
   <%= render "shared/breadcrumb" %>
 
@@ -23,7 +24,6 @@
       </h4>
     </div>
   </div>
-
 
   <div id="map"></div>
 
@@ -55,7 +55,6 @@
         title: "Start journey" do %>
       <p>Start journey</p>
     <% end %>
-    </div>
   </div>
 
-  </div>
+</div>

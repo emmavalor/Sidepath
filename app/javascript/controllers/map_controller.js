@@ -3,6 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["startAddress", "endAddress", "pathData"]
   static values = { highlights: Array,
+                    highlightPoints: Array,
                     secrets: Array
                   }
 
@@ -81,11 +82,50 @@ export default class extends Controller {
       this.addMainMarkers(start_coord_array, end_coord_array);
 
       // Marqueurs pour les étapes intermédiaires du second itinéraire
-      waypoints_coord_arrays.forEach((coord) => {
-        new mapboxgl.Marker({ color: '#614CEA', scale: 0.75 })
-          .setLngLat(coord)
+      // waypoints_coord_arrays.forEach((coord) => {
+      //   new mapboxgl.Marker({ color: '#614CEA', scale: 0.75 })
+      //     .setLngLat(coord)
+      //     .addTo(this.map);
+      // });
+
+      // Pins des highlights : icône de la catégorie + popup au clic (J'ai recopier ce que Emma avait fait)
+      this.highlightPointsValue.forEach((point) => {
+        const marker = document.createElement("div");
+        marker.className = "point-map-marker point-map-marker--highlight";
+
+        const pin = document.createElement("div");
+        pin.className = "point-map-marker__pin";
+
+        const icon = document.createElement("i");
+        icon.classList.add("fa-solid", point.icon || "fa-location-dot");
+
+        pin.appendChild(icon);
+        marker.appendChild(pin);
+
+                // 1 phrase en description:
+        const firstSentence = (point.description || "").split(/(?<=[.!?])\s+/)[0];
+
+        new mapboxgl.Marker({
+          element: marker,
+          anchor: "bottom"
+        })
+          .setLngLat([point.longitude, point.latitude])
+          .setPopup(
+            new mapboxgl.Popup({ offset: 50, maxWidth: "360px", className: "path-popup" })
+              .setHTML(
+                `<article class="highlight-small">
+                  ${point.image_url ? `<img src="${point.image_url}" alt="" onerror="this.remove()">` : ""}
+                  <div>
+                    <h4>${point.name}</h4>
+                    <p>${firstSentence}</p>
+                  </div>
+                </article>`
+              )
+          )
           .addTo(this.map);
       });
+
+
 
       // ITINÉRAIRE 1 : Direct (Départ -> Arrivée)
       const directPath = `${start_coordinates};${end_coordinates}`;
