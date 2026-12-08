@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 // Connects to data-controller="navigate"
 export default class extends Controller {
-  static targets = ["map", "pathData", "arrivalTime", "instructions", "next"]
+  static targets = ["map", "pathData", "arrivalTime", "instructions", "next", "confirm", "stopGPS"]
   static values = { highlights: Array,
                     secrets: Array,
                     markerImage: String
@@ -359,6 +359,13 @@ export default class extends Controller {
         timeout: 10000
       }
     );
+  }
+
+  stopGPS() {
+    console.log(this.confirmTarget, this.stopGPSTarget);
+
+    this.confirmTarget.classList.add("hidden");
+    this.stopGPSTarget.classList.remove("hidden");
   }
 
   getDistance(coord1, coord2) {

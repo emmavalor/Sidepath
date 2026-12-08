@@ -134,6 +134,14 @@
   border-radius: 20px;
   background: $danger;
   text-decoration: none;
+  width: fit-content;
+  padding: 0 12px;
+  transition: all 0.3s ease;
+
+  &.hidden {
+    display: none;
+    transition: all 0.3s ease;
+  }
 }
 
 .nav-stop_icon {
@@ -144,11 +152,11 @@
 }
 
 .nav-stop_label {
-  display: none;
   color: white;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
+  transition: all 0.3s ease;
 }
 
 .nav-stop.is-confirming {
