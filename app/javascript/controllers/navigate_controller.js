@@ -5,7 +5,8 @@ export default class extends Controller {
   static targets = ["map", "pathData", "arrivalTime", "instructions", "next", "confirm", "stopGPS"]
   static values = { highlights: Array,
                     secrets: Array,
-                    markerImage: String
+                    markerImage: String,
+                    highlightObject: Array
                   }
 
   connect() {
@@ -361,12 +362,19 @@ export default class extends Controller {
     );
   }
 
-  stopGPS() {
-    console.log(this.confirmTarget, this.stopGPSTarget);
+  stopGPS(event) {
+  this.confirmTarget.classList.add("hidden");
+  this.stopGPSTarget.classList.remove("hidden");
+  if (!event) return; // arrivée à destination : on reste sur "Quit navigation"
 
-    this.confirmTarget.classList.add("hidden");
-    this.stopGPSTarget.classList.remove("hidden");
-  }
+  const reset = (e) => {
+    if (this.stopGPSTarget.contains(e.target)) return;
+    this.confirmTarget.classList.remove("hidden");
+    this.stopGPSTarget.classList.add("hidden");
+    document.removeEventListener("pointerdown", reset, true);
+  };
+  document.addEventListener("pointerdown", reset, true);
+}
 
   getDistance(coord1, coord2) {
     const toRad = (value) => value * Math.PI / 180;
