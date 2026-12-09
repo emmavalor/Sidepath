@@ -30,6 +30,53 @@
 
 }
 
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50px;
+  height: 40px;
+  background-color: $tag-bg;
+  font-weight: 600;
+  box-shadow: $box-shadow;
+  box-shadow: inset 0px 3px 6px rgba(46, 20, 115, 0.13);
+
+  a {
+    text-decoration: none !important;
+  }
+}
+
+.card-duration {
+  padding: 8px 12px;
+  min-width: 125px;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 50px;
+  height: 40px;
+  align-content: center;
+
+  p {
+    font-size: 14px;
+  }
+
+  span {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  &.active {
+    transition: all 0.3s ease;
+    background-color: $primary;
+    color: $bg-light;
+    flex-grow: 1;
+    height: 40px;
+  }
+}
+
+
 .kind {
   margin: 8px 0;
   display: flex;
@@ -125,15 +172,12 @@
     padding-top: 20px;
     padding-bottom: 14px;
     min-height: 150px;
+    box-shadow: 0px 6px 100px rgba(46, 20, 115, 0.13);
 
-    // Remove nav sheet handle
-    // .nav-sheet_handle {
-    //   margin: 0 auto;
-    // }
     img {
       width: 14px;
     }
-    
+
     .path-data, .nav-sheet_duration {
       display: flex;
       align-items: center;

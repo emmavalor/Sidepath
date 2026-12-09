@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   justify-content: end;
-  height: 100vh;
+  height: 98vh;
 
   p {
     margin: 0;
@@ -87,8 +87,8 @@
 
 .nav-recenter {
   position: absolute;
+  top: -50px;
   border-radius: 50% !important;
-  top: -65px;
   right: 10px;
   z-index: 100;
   width: 40px;
@@ -111,7 +111,7 @@
 .nav-recenter,
 .nav-stop {
   position: absolute;
-  top: -65px;
+  top: -50px;
   z-index: 100;
   width: 40px;
   height: 40px;

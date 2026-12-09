@@ -5,26 +5,25 @@ require 'pry-byebug'
 class PathsController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :find_path, only: [:show, :edit, :update, :navigate, :user_highlights, :find_highlight, :find_secret, :next_highlight, :destroy] # rubocop:disable Layout/LineLength,Style/SymbolArray
 
-    def show
-      @page_name = "Your path"
-      path_points
-      @highlight_object = @path.points.where(kind: "highlight").includes(:categories).map do |point|
-        {
-          name: point.name,
-          description: point.description,
-          image_url: point.image_url,
-          icon: point.categories.first&.icon,
-          longitude: point.longitude,
-          latitude: point.latitude,
-          category: point.categories.first&.name || "Other",
-        }
-      end
-      @user_paths = current_user.paths.where(associated_path: @path.associated_path)
-      @recommended_path = @user_paths.find_by(kind: "recommended")
-      @shorter_path = @user_paths.find_by(kind: "shorter")
-      @highlights_count = @path.points.where(kind: "highlight").count
-      authorize @path
+  def show
+    path_points
+    @highlight_object = @path.points.where(kind: "highlight").includes(:categories).map do |point|
+      {
+        name: point.name,
+        description: point.description,
+        image_url: point.image_url,
+        icon: point.categories.first&.icon,
+        longitude: point.longitude,
+        latitude: point.latitude,
+        category: point.categories.first&.name || "Other",
+      }
     end
+    @user_paths = current_user.paths.where(associated_path: @path.associated_path)
+    @recommended_path = @user_paths.find_by(kind: "recommended")
+    @shorter_path = @user_paths.find_by(kind: "shorter")
+    @highlights_count = @path.points.where(kind: "highlight").count
+    authorize @path
+  end
 
   def new
     @path = Path.new
@@ -54,7 +53,6 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def edit
-    @page_name = "Customise your journey"
     @points = @path.points.includes(:categories).where(kind: 'highlight')
     @user_paths = current_user.paths.where(associated_path: @path.associated_path)
     @recommended_path = @user_paths.find_by(kind: "recommended")
@@ -68,7 +66,6 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     kept_ids = Array(params.dig(:path, :point_ids)).reject(&:blank?)
 
     if kept_ids.empty?
-      @page_name = "Customise your journey"
       @points = @path.points.includes(:categories).where(kind: 'highlight')
       redirect_to edit_path_path(@path), alert: "Keep at least one highlight on your path."
     else
