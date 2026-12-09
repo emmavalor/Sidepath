@@ -32,7 +32,7 @@ export default class extends Controller {
     // Les points sont au format [longitude, latitude]
     // const waypoints = this.pointsValue;
     const waypoints = this.highlightsCoordValue;
-    
+
     this.initItineraries(start_address, end_address, waypoints);
   }
 
@@ -129,18 +129,17 @@ export default class extends Controller {
         })
           .setLngLat([secret.longitude, secret.latitude])
           .setPopup(
-          new mapboxgl.Popup({ offset: 25, className: "path-popup" })
-            .setHTML(
-              `<div class="gem-card mb-5">
-                <div class="gem-header">
-                  <i class="fa-regular fa-gem"></i>
-                  <h4>${secret.name}</h4>
-                </div>
-                <p>${secret.description}</p>
-                <img src="${secret.image_url}" alt="">
-              </div>`
-            )
+        new mapboxgl.Popup({ offset: 50, maxWidth: "360px", className: "path-popup" })
+          .setHTML(
+            `<article class="highlight-small highlight-small--secret">
+              ${secret.image_url ? `<img src="${secret.image_url}" alt="" onerror="this.remove()">` : ""}
+              <div>
+                <h4>${secret.name}</h4>
+                <p>${(secret.description || "").split(/(?<=[.!?])\s+/)[0]}</p>
+              </div>
+            </article>`
           )
+        )
           .addTo(this.map);
       });
 
