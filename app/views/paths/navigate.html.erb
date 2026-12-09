@@ -1,7 +1,8 @@
 <div class="container_navigate"
      data-controller="navigate"
-     data-navigate-highlights-value="<%= @highlights %>"
-     data-navigate-secrets-value="<%= @secrets_object.to_json %>"
+     data-navigate-highlights-coord-value="<%= @highlights_coord %>"
+     data-navigate-highlights-object-value="<%= @highlights_object.to_json %>"
+     data-navigate-secrets-object-value="<%= @secrets_object.to_json %>"
      data-navigate-marker-image-value="<%= image_path('nav_pin.svg') %>">
 
   <div id="instructions"
@@ -15,7 +16,7 @@
 
   <div class="nav-sheet"
        data-controller="handle highlights-sheet"
-       data-handle-length-value="<%= @highlights.length %>">
+       data-handle-length-value="<%= @highlights_coord.length %>">
 
     <%# ÉTAT 1 : résumé %>
     <div data-highlights-sheet-target="main">
@@ -48,16 +49,16 @@
       <div class="nav-sheet_next"
            data-handle-target="navNext">
         <div class="next-highlight">
-          <img src="<%= @highlights[0].image_url %>" alt="<%= @highlights[0].name %>">
+          <img src="<%= @highlights_object[0].image_url %>" alt="<%= @highlights_object[0].name %>">
           <div>
             <p class="small">Next highlight</p>
-            <p class="strong"><%= @highlights[0].name %></p>
+            <p class="strong"><%= @highlights_object[0].name %></p>
             <%# Next Highlight duration and distance %>
             <span data-navigate-target="next">≈ 6 min · 450 m</span>
           </div>
           <i class="fa-solid fa-chevron-right"
              data-action="click->highlights-sheet#showDetail"
-             data-highlights-sheet-id-param="<%= @highlights[0].id %>"></i>
+             data-highlights-sheet-id-param="<%= @highlights_object[0].id %>"></i>
         </div>
       </div>
 
@@ -70,16 +71,16 @@
       <div class="nav-sheet_footer"
            data-handle-target="navFooter"
            data-action="click->highlights-sheet#showList">
-        <p>1 of <%= @highlights.length %> highlights</p>
+        <p>1 of <%= @highlights_object.length %> highlights</p>
         <i class="fa-solid fa-chevron-up"></i>
       </div>
     </div>
 
     <%# ÉTAT 2 : liste des highlights %>
-    <%= render "highlights_list", highlights: @highlights %>
+    <%= render "highlights_list", highlights: @highlights_object %>
 
     <%# ÉTAT 3 : un highlight (un partial par point, un seul affiché à la fois) %>
-    <% @highlights.each do |point| %>
+    <% @highlights_object.each do |point| %>
       <%= render "highlight_detail", point: point %>
     <% end %>
   </div>
