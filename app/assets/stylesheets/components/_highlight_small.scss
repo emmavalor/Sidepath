@@ -108,3 +108,13 @@
     }
   }
 }
+
+.mapboxgl-popup .highlight-small--secret {
+  background: $text;
+  border-color: $text;
+
+  h4,
+  p {
+    color: $bg-light;
+  }
+}
