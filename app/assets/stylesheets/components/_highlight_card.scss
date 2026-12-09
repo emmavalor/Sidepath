@@ -301,11 +301,10 @@
 
 .mapboxgl-popup-content {
   padding: 0;
-
   background: transparent;
   border: none;
-
   box-shadow: none;
+  width: 100%;
 }
 
 .mapboxgl-popup-close-button {
@@ -337,11 +336,9 @@
 
 .mapboxgl-popup.highlight-popup .mapboxgl-popup-content {
   padding: 0;
-
   background: transparent;
   border: none;
   border-radius: 0;
-
   box-shadow: none;
 }
 
@@ -364,11 +361,9 @@
 
 .mapboxgl-popup.secret-popup .mapboxgl-popup-content {
   padding: 0;
-
   background: transparent;
   border: none;
   border-radius: 30px;
-
   box-shadow: none;
 }
 
