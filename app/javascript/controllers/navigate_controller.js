@@ -131,7 +131,7 @@ export default class extends Controller {
         })
           .setLngLat([secret.longitude, secret.latitude])
           .setPopup(
-          new mapboxgl.Popup({ offset: 25 })
+          new mapboxgl.Popup({ offset: 25, className: "path-popup" })
             .setHTML(
               `<div class="gem-card mb-5">
                 <div class="gem-header">
