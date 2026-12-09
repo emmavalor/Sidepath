@@ -3,17 +3,10 @@ import { Controller } from "@hotwired/stimulus"
 // Connects to data-controller="navigate"
 export default class extends Controller {
   static targets = ["map", "pathData", "arrivalTime", "instructions", "next", "confirm", "stopGPS"]
-<<<<<<< HEAD
-  static values = { highlights: Array,
-                    secrets: Array,
-                    markerImage: String,
-                    highlightObject: Array
-=======
   static values = { highlightsCoord: Array,
                     highlightsObject: Array,
                     secretsObject: Array,
                     markerImage: String
->>>>>>> 60fda1b0a588577cf7add4e6b6d6566ca8711b82
                   }
 
   connect() {
