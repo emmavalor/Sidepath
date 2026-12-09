@@ -3,9 +3,13 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
   align-items: center;
-  margin: 16px 0 20px 0;
+  border-radius: 50px;
+  height: 40px;
+  background-color: $tag-bg;
+  font-weight: 600;
+  box-shadow: $box-shadow;
+  box-shadow: inset 0px 3px 6px rgba(46, 20, 115, 0.13);
 
   a {
     text-decoration: none !important;
@@ -13,14 +17,15 @@
 }
 
 .card-duration {
-  padding: 12px;
+  padding: 8px 12px;
   min-width: 125px;
   border-radius: 10px;
-  background-color: $tag-bg;
-  box-shadow: $box-shadow;
   text-align: center;
   cursor: pointer;
   transition: all 0.3s ease;
+  border-radius: 50px;
+  height: 40px;
+  align-content: center;
 
   p {
     font-size: 14px;
@@ -36,6 +41,7 @@
     background-color: $primary;
     color: $bg-light;
     flex-grow: 1;
+    height: 40px;
   }
 }
 

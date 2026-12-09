@@ -3,9 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["startAddress", "endAddress", "pathData"]
   static values = { highlights: Array,
-                    highlightPoints: Array,
-                    secrets: Array
-                  }
+                    highlightPoints: Array                  }
 
   connect() {
     this.token = document.querySelector(
@@ -207,7 +205,16 @@ export default class extends Controller {
     const distance = (data.distance / 1000).toFixed(1);
 
     // Display route information
-    this.pathDataTarget.textContent = `${duration} min - ${distance} km`;
+    this.pathDataTarget.innerHTML = `<div class="path-data">
+                                      <i class="fa-regular fa-clock"></i>
+                                      <p>${duration}</p>
+                                    </div>
+                                    <span> • </span>
+                                    <div class="path-data">
+                                      <i class="fa-solid fa-route"></i>
+                                      <p>${distance} km </p>
+                                    </div>
+                                    <span> • </span>`;
   }
 
   addMainMarkers(start, end) {
