@@ -32,8 +32,7 @@ export default class extends Controller {
     // Les points sont au format [longitude, latitude]
     // const waypoints = this.pointsValue;
     const waypoints = this.highlightsCoordValue;
-
-
+    
     this.initItineraries(start_address, end_address, waypoints);
   }
 
@@ -72,10 +71,39 @@ export default class extends Controller {
       // Marqueurs communs Départ et Arrivée
       this.addMainMarkers(start_coord_array, end_coord_array);
 
-      // Marqueurs pour les étapes intermédiaires
-      waypoints_coord_arrays.forEach((coord) => {
-        new mapboxgl.Marker({ color: '#614CEA', scale: 0.75 })
-          .setLngLat(coord)
+            // Pins des highlights : icône de la catégorie + popup au clic
+      this.highlightsObjectValue.forEach((point) => {
+        const marker = document.createElement("div");
+        marker.className = "point-map-marker point-map-marker--highlight";
+
+        const pin = document.createElement("div");
+        pin.className = "point-map-marker__pin";
+
+        const icon = document.createElement("i");
+        icon.classList.add("fa-solid", point.icon || "fa-location-dot");
+
+        pin.appendChild(icon);
+        marker.appendChild(pin);
+
+        const firstSentence = (point.description || "").split(/(?<=[.!?])\s+/)[0];
+
+        new mapboxgl.Marker({
+          element: marker,
+          anchor: "bottom"
+        })
+          .setLngLat([point.longitude, point.latitude])
+          .setPopup(
+            new mapboxgl.Popup({ offset: 50, maxWidth: "360px", className: "path-popup" })
+              .setHTML(
+                `<article class="highlight-small">
+                  ${point.image_url ? `<img src="${point.image_url}" alt="" onerror="this.remove()">` : ""}
+                  <div>
+                    <h4>${point.name}</h4>
+                    <p>${firstSentence}</p>
+                  </div>
+                </article>`
+              )
+          )
           .addTo(this.map);
       });
 
@@ -101,7 +129,7 @@ export default class extends Controller {
         })
           .setLngLat([secret.longitude, secret.latitude])
           .setPopup(
-          new mapboxgl.Popup({ offset: 25 })
+          new mapboxgl.Popup({ offset: 25, className: "path-popup" })
             .setHTML(
               `<div class="gem-card mb-5">
                 <div class="gem-header">
@@ -422,10 +450,19 @@ export default class extends Controller {
   }
 
   // STEP 10 -> Redirect to path_path(@path)
-  stopGPS() {
-    this.confirmTarget.classList.add("hidden");
-    this.stopGPSTarget.classList.remove("hidden");
-  }
+  stopGPS(event) {
+  this.confirmTarget.classList.add("hidden");
+  this.stopGPSTarget.classList.remove("hidden");
+  if (!event) return; // arrivée à destination : on reste sur "Quit navigation"
+
+  const reset = (e) => {
+    if (this.stopGPSTarget.contains(e.target)) return;
+    this.confirmTarget.classList.remove("hidden");
+    this.stopGPSTarget.classList.add("hidden");
+    document.removeEventListener("pointerdown", reset, true);
+  };
+  document.addEventListener("pointerdown", reset, true);
+}
 
   // Intermediary step, called from checkNextInstruction()
   getDistance(coord1, coord2) {

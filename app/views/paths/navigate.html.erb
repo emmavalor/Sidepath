@@ -1,9 +1,9 @@
 <div class="container_navigate"
      data-controller="navigate"
      data-navigate-highlights-coord-value="<%= @highlights_coord %>"
-     data-navigate-highlights-object-value="<%= @highlights_object.to_json %>"
      data-navigate-secrets-object-value="<%= @secrets_object.to_json %>"
-     data-navigate-marker-image-value="<%= image_path('nav_pin.svg') %>">
+     data-navigate-marker-image-value="<%= image_path('nav_pin.svg') %>"
+     data-navigate-highlights-object-value="<%= @highlights_object.to_json(methods: :icon) %>">
 
   <div id="instructions"
        data-navigate-target="instructions">
