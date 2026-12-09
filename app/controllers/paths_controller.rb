@@ -3,19 +3,19 @@ require 'open-uri'
 require 'pry-byebug'
 
 class PathsController < ApplicationController # rubocop:disable Metrics/ClassLength
-  before_action :find_path, only: [:show, :edit, :update, :navigation, :user_highlights, :find_highlight, :find_secret, :next_highlight, :destroy] # rubocop:disable Layout/LineLength,Style/SymbolArray
+  before_action :find_path, only: [:show, :edit, :update, :navigate, :user_highlights, :find_highlight, :find_secret, :next_highlight, :destroy] # rubocop:disable Layout/LineLength,Style/SymbolArray
 
     def show
       @page_name = "Your path"
       path_points
-      @highlight_points = @path.points.where(kind: "highlight").includes(:categories).map do |point|
+      @highlight_object = @path.points.where(kind: "highlight").includes(:categories).map do |point|
         {
           name: point.name,
           description: point.description,
           image_url: point.image_url,
           icon: point.categories.first&.icon,
           longitude: point.longitude,
-          latitude: point.latitude,
+          latitude: point.latitude
         }
       end
       authorize @path
@@ -65,21 +65,20 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
     if kept_ids.empty?
       @page_name = "Customise your journey"
       @points = @path.points.includes(:categories).where(kind: 'highlight')
-      flash.now[:alert] = "Keep at least one highlight on your path."
-      render :edit, status: :unprocessable_entity
+      redirect_to edit_path_path(@path), alert: "Keep at least one highlight on your path."
     else
-      @path.path_points.where.not(point_id: kept_ids).destroy_all
+      destroy_points = @path.points.where.not(id: kept_ids).where(kind: "highlight").pluck(:id)
+      @path.path_points.where(point_id: destroy_points).destroy_all
       redirect_to path_path(@path)
     end
   end
 
   def navigate
-    @path = find_path
+    authorize @path
+
     path_points
     @secrets_object = @path.points.where(kind: "secret")
     @highlights_object = @path.points.where(kind: "highlight")
-    @highlights = @path.path_points.includes(point: :categories).map(&:point)
-    authorize @path
   end
 
   def destroy
@@ -122,8 +121,8 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def path_points
-    @highlights = format_points("highlight")
-    @secrets = format_points("secret")
+    @highlights_coord = format_points("highlight")
+    @secrets_coord = format_points("secret")
   end
 
   # format_points de emma:

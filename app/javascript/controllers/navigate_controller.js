@@ -3,10 +3,17 @@ import { Controller } from "@hotwired/stimulus"
 // Connects to data-controller="navigate"
 export default class extends Controller {
   static targets = ["map", "pathData", "arrivalTime", "instructions", "next", "confirm", "stopGPS"]
+<<<<<<< HEAD
   static values = { highlights: Array,
                     secrets: Array,
                     markerImage: String,
                     highlightObject: Array
+=======
+  static values = { highlightsCoord: Array,
+                    highlightsObject: Array,
+                    secretsObject: Array,
+                    markerImage: String
+>>>>>>> 60fda1b0a588577cf7add4e6b6d6566ca8711b82
                   }
 
   connect() {
@@ -22,7 +29,7 @@ export default class extends Controller {
     this.nextTurnDistance = null;
 
     // Saved Highlights for current path
-    this.pointsNotSeen = this.pointsValue
+    this.pointsNotSeen = this.highlightsCoordValue
 
     this.allCoordinates = [];
 
@@ -30,24 +37,14 @@ export default class extends Controller {
     const end_address = this.mapTarget.dataset.end;
 
     // Les points sont au format [longitude, latitude]
-    const waypoints = this.pointsValue;
+    // const waypoints = this.pointsValue;
+    const waypoints = this.highlightsCoordValue;
+
 
     this.initItineraries(start_address, end_address, waypoints);
   }
 
-  // Convertit une adresse en coordonnées "long,lat"
-  async coordinates(ad) {
-    const isCoord = /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(ad.trim());
-    if (isCoord) return ad.trim();
-
-    const url = `https://api.mapbox.com/search/geocode/v6/forward?q=${encodeURIComponent(ad)}&country=FR&access_token=${this.token}`;
-    const response = await fetch(url);
-    const data = await response.json();
-
-    const [long, lat] = data.features[0].geometry.coordinates;
-    return `${long},${lat}`;
-  }
-
+  // STEP 1 -> Create itinerary called in connect()
   async initItineraries(start, end, waypoints = []) {
     // 1. Géocodage du départ et de l'arrivée uniquement
     const start_coordinates = await this.coordinates(start);
@@ -89,7 +86,7 @@ export default class extends Controller {
           .addTo(this.map);
       });
 
-      this.secretsValue.forEach(secret => {
+      this.secretsObjectValue.forEach(secret => {
         const marker = document.createElement("div");
         marker.className = "point-map-marker";
 
@@ -139,6 +136,33 @@ export default class extends Controller {
     });
   }
 
+  // STEP 1.2 -> Create start and end marker, called from initItineraries()
+  addMainMarkers(start, end) {
+    // Marqueur Départ
+    new mapboxgl.Marker({ color: '#C5BFFF' })
+      .setLngLat(start)
+      .addTo(this.map);
+
+    // Marqueur Arrivée
+    new mapboxgl.Marker({ color: '#491BC9' })
+      .setLngLat(end)
+      .addTo(this.map);
+  }
+
+  // STEP 2 -> Convert address into "long,lat" called in initItineraries(start, end, waypoints = [])
+  async coordinates(ad) {
+    const isCoord = /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(ad.trim());
+    if (isCoord) return ad.trim();
+
+    const url = `https://api.mapbox.com/search/geocode/v6/forward?q=${encodeURIComponent(ad)}&country=FR&access_token=${this.token}`;
+    const response = await fetch(url);
+    const data = await response.json();
+
+    const [long, lat] = data.features[0].geometry.coordinates;
+    return `${long},${lat}`;
+  }
+
+  // STEP 3 -> Create route with MapBox, called from initItineraries()
   async getRoute(coordinatesString, routeId, color) {
     const params = new URLSearchParams({
       steps: "true",
@@ -224,44 +248,33 @@ export default class extends Controller {
     this.startGPS();
   }
 
-  addUserMarker(coordinates) {
-    if (!this.userMarker) {
-      const element = document.createElement("div");
+  // STEP 4 -> Display Instructions into HTML, called from getRoute() then checkNextInstruction() (step 8)
+  displayInstructions() {
+    const currentStep = this.steps[this.currentStepIndex];
+    const nextStep = this.steps[this.currentStepIndex + 1];
 
-      const img = document.createElement("img");
-      img.src = this.markerImageValue;
-      img.alt = "Ma position";
-      img.style.width = "60px";
-      img.style.height = "60px";
-      img.style.objectFit = "contain";
+    if (!currentStep) return;
 
-      element.appendChild(img);
+    const icon = this.getManeuverIcon(currentStep.maneuver);
 
-      this.userMarker = new mapboxgl.Marker({
-        element: element,
-        anchor: "center",
-        rotationAlignment: "map",
-        pitchAlignment: "map"
-      })
-        .setLngLat(coordinates)
-        .addTo(this.map);
-    } else {
-      this.userMarker.setLngLat(coordinates);
-    }
+    this.instructionsTarget.innerHTML = `<div class="instruction-step active">
+                                          <div class="instruction-icon">
+                                            <i class="fa-solid ${icon}"></i>
+                                          </div>
+
+                                          <div class="instruction-content">
+                                            <p class="instructions-distance">${this.nextTurnDistance ?? "--"} m</p>
+                                            <p class="instruction-step">${currentStep.maneuver.instruction}</p>
+                                          </div>
+                                        </div>
+
+      ${nextStep ? `<div class="next-instruction">
+                      <i class="fa-solid ${this.getManeuverIcon(nextStep.maneuver)}"></i>
+                      <span>Next : ${nextStep.maneuver.instruction}</span>
+                    </div>` : ""}`;
   }
 
-  addMainMarkers(start, end) {
-    // Marqueur Départ
-    new mapboxgl.Marker({ color: '#C5BFFF' })
-      .setLngLat(start)
-      .addTo(this.map);
-
-    // Marqueur Arrivée
-    new mapboxgl.Marker({ color: '#491BC9' })
-      .setLngLat(end)
-      .addTo(this.map);
-  }
-
+  // STEP 4.2 -> Create nav arrow instruction, called from displayInstructions()
   getManeuverIcon(maneuver) {
     const { type, modifier } = maneuver;
 
@@ -306,31 +319,7 @@ export default class extends Controller {
     }
   }
 
-  displayInstructions() {
-    const currentStep = this.steps[this.currentStepIndex];
-    const nextStep = this.steps[this.currentStepIndex + 1];
-
-    if (!currentStep) return;
-
-    const icon = this.getManeuverIcon(currentStep.maneuver);
-
-    this.instructionsTarget.innerHTML = `<div class="instruction-step active">
-                                          <div class="instruction-icon">
-                                            <i class="fa-solid ${icon}"></i>
-                                          </div>
-
-                                          <div class="instruction-content">
-                                            <p class="instructions-distance">${this.nextTurnDistance ?? "--"} m</p>
-                                            <p class="instruction-step">${currentStep.maneuver.instruction}</p>
-                                          </div>
-                                        </div>
-
-      ${nextStep ? `<div class="next-instruction">
-                      <i class="fa-solid ${this.getManeuverIcon(nextStep.maneuver)}"></i>
-                      <span>Next : ${nextStep.maneuver.instruction}</span>
-                    </div>` : ""}`;
-  }
-
+  // STEP 5 -> Starting navigate, called from getRoute()
   startGPS() {
     if (!("geolocation" in navigator)) return;
 
@@ -362,53 +351,45 @@ export default class extends Controller {
     );
   }
 
-  stopGPS(event) {
-  this.confirmTarget.classList.add("hidden");
-  this.stopGPSTarget.classList.remove("hidden");
-  if (!event) return; // arrivée à destination : on reste sur "Quit navigation"
+  // STEP 6 -> Adding user current position marker, called from startGPS()
+  addUserMarker(coordinates) {
+    if (!this.userMarker) {
+      const element = document.createElement("div");
 
-  const reset = (e) => {
-    if (this.stopGPSTarget.contains(e.target)) return;
-    this.confirmTarget.classList.remove("hidden");
-    this.stopGPSTarget.classList.add("hidden");
-    document.removeEventListener("pointerdown", reset, true);
-  };
-  document.addEventListener("pointerdown", reset, true);
-}
+      const img = document.createElement("img");
+      img.src = this.markerImageValue;
+      img.alt = "Ma position";
+      img.style.width = "60px";
+      img.style.height = "60px";
+      img.style.objectFit = "contain";
 
-  getDistance(coord1, coord2) {
-    const toRad = (value) => value * Math.PI / 180;
+      element.appendChild(img);
 
-    const [lon1, lat1] = coord1;
-    const [lon2, lat2] = coord2;
-
-    // rayon moyen de la Terre en metres
-    const R = 6371000;
-
-    // convertit le résultat en radians
-    const dLat = toRad(lat2 - lat1);
-    const dLon = toRad(lon2 - lon1);
-
-    // Formule de Haversine. Permet de calculer la distance entre deux points GPS en tenant compte de la courbure de la Terre
-    const a =
-      Math.sin(dLat / 2) ** 2 +
-      Math.cos(toRad(lat1)) *
-      Math.cos(toRad(lat2)) *
-      Math.sin(dLon / 2) ** 2;
-
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-
-    // Next Highlight distance from user current position
-    navigator.geolocation.getCurrentPosition((position) => {
-      const currentLocation = [position.coords.longitude, position.coords.latitude];
-
-      const distance = this.convertDistance(Math.round(this.getDistance(currentLocation, this.pointsNotSeen[0])))
-      this.nextTarget.textContent = distance;
-    });
-
-    return R * c;
+      this.userMarker = new mapboxgl.Marker({
+        element: element,
+        anchor: "center",
+        rotationAlignment: "map",
+        pitchAlignment: "map"
+      })
+        .setLngLat(coordinates)
+        .addTo(this.map);
+    } else {
+      this.userMarker.setLngLat(coordinates);
+    }
   }
 
+  // STEP 7 -> Set zoom on user current position, called from startGPS()
+  updateMapView(coordinates, heading) {
+    this.map.easeTo({
+      center: coordinates,
+      zoom: 17,
+      pitch: 55,
+      bearing: heading ?? this.map.getBearing(),
+      duration: 1000
+    });
+  }
+
+  // STEP 8 -> Stock next instruction, called from startGPS()
   checkNextInstruction(userCoordinates) {
     const nextIndex = this.currentStepIndex + 1;
 
@@ -442,25 +423,67 @@ export default class extends Controller {
     }
   }
 
+  // STEP 9 -> Display new instruction, called from checkNextInstruction()
   updateActiveInstruction() {
     this.displayInstructions();
   }
 
+  // STEP 10 -> Redirect to path_path(@path)
+  stopGPS(event) {
+  this.confirmTarget.classList.add("hidden");
+  this.stopGPSTarget.classList.remove("hidden");
+  if (!event) return; // arrivée à destination : on reste sur "Quit navigation"
+
+  const reset = (e) => {
+    if (this.stopGPSTarget.contains(e.target)) return;
+    this.confirmTarget.classList.remove("hidden");
+    this.stopGPSTarget.classList.add("hidden");
+    document.removeEventListener("pointerdown", reset, true);
+  };
+  document.addEventListener("pointerdown", reset, true);
+}
+
+  // Intermediary step, called from checkNextInstruction()
+  getDistance(coord1, coord2) {
+    const toRad = (value) => value * Math.PI / 180;
+
+    const [lon1, lat1] = coord1;
+    const [lon2, lat2] = coord2;
+
+    // rayon moyen de la Terre en metres
+    const R = 6371000;
+
+    // convertit le résultat en radians
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+
+    // Formule de Haversine. Permet de calculer la distance entre deux points GPS en tenant compte de la courbure de la Terre
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(lat1)) *
+      Math.cos(toRad(lat2)) *
+      Math.sin(dLon / 2) ** 2;
+
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+    // Next Highlight distance from user current position
+    navigator.geolocation.getCurrentPosition((position) => {
+      const currentLocation = [position.coords.longitude, position.coords.latitude];
+
+      const distance = this.convertDistance(Math.round(this.getDistance(currentLocation, this.pointsNotSeen[0])))
+      this.nextTarget.textContent = distance;
+    });
+
+    return R * c;
+  }
+
+  // Called on recenter icon click
   recenter() {
     if (!this.userMarker) return;
     this.map.easeTo({ center: this.userMarker.getLngLat(), zoom: 17, duration: 800 });
   }
 
-  updateMapView(coordinates, heading) {
-    this.map.easeTo({
-      center: coordinates,
-      zoom: 17,
-      pitch: 55,
-      bearing: heading ?? this.map.getBearing(),
-      duration: 1000
-    });
-  }
-
+  // Intermediary step, called from getRoute()
   convertDuration(min) {
     const hour = Math.floor(min / 60)
     let minutes = min
@@ -473,6 +496,7 @@ export default class extends Controller {
     }
   }
 
+  // Intermediary step, called from getDistance()
   convertDistance(dist) {
     if (dist > 1000) {
       const km = dist / 1000;
