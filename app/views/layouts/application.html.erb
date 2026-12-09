@@ -1,30 +1,57 @@
 <!DOCTYPE html>
-<html>
   <head>
-    <title><%= content_for(:title) || "Sidepath" %></title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title><%= content_for(:title) || "SidePath" %></title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- SEO -->
+    <meta name="description" content="The greatest journeys start with a little detour.">
+
+    <!-- Mobile / PWA -->
+    <meta name="theme-color" content="#f5f1fb">
+    <meta name="application-name" content="SidePath">
+    <meta name="apple-mobile-web-app-title" content="SidePath">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Sidepath">
     <meta name="mobile-web-app-capable" content="yes">
-    <script src="https://api.mapbox.com/mapbox-gl-js/v3.25.0/mapbox-gl.js"></script>
+
+    <!-- Open Graph : partage sur les réseaux sociaux -->
+    <meta property="og:title" content="<%= content_for(:title) || 'SidePath' %>">
+    <meta property="og:description" content="The greatest journeys start with a little detour.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SidePath">
+    <meta property="og:image" content="<%= image_url('og-sidepath.png') %>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SidePath">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= content_for(:title) || 'SidePath' %>">
+    <meta name="twitter:description" content="The greatest journeys start with a little detour.">
+    <meta name="twitter:image" content="<%= image_url('og-sidepath.png') %>">
+
+    <!-- Favicon -->
+    <%= favicon_link_tag "favicon.png", type: "image/png" %>
+    <link rel="apple-touch-icon" href="<%= image_path('apple-touch-icon.png') %>">
+
+    <!-- Mapbox -->
     <link href="https://api.mapbox.com/mapbox-gl-js/v3.25.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.25.0/mapbox-gl.js"></script>
+
+    <!-- Rails -->
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-    <%= favicon_link_tag "favicon.png", type: "image/png" %>
-    <link rel="apple-touch-icon" href="/favicon.png">
-
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <!-- Stylesheets -->
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+
+    <!-- JavaScript -->
     <%= javascript_importmap_tags %>
 
+    <!-- Mapbox token -->
     <meta name="mapbox-token" content="<%= ENV['MAPBOX_KEY'] %>">
-
   </head>
 
   <body><%= render "shared/flashes" %>
