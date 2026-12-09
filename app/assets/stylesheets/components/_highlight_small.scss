@@ -64,6 +64,14 @@
     color: $text;
   }
 
+  p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: $primary;
+  }
+
   .btn {
     flex-shrink: 0;
     width: 36px;
