@@ -48,7 +48,9 @@
 
       <div class="nav-sheet_next"
            data-handle-target="navNext">
-        <div class="next-highlight">
+        <div class="next-highlight"
+             data-action="click->highlights-sheet#showDetail"
+             data-highlights-sheet-id-param="<%= @highlights_object[0].id %>">
           <img src="<%= @highlights_object[0].image_url %>" alt="<%= @highlights_object[0].name %>">
           <div>
             <p class="small">Next highlight</p>
@@ -56,9 +58,7 @@
             <%# Next Highlight duration and distance %>
             <span data-navigate-target="next">≈ 6 min · 450 m</span>
           </div>
-          <i class="fa-solid fa-chevron-right"
-             data-action="click->highlights-sheet#showDetail"
-             data-highlights-sheet-id-param="<%= @highlights_object[0].id %>"></i>
+          <i class="fa-solid fa-chevron-right"></i>
         </div>
       </div>
 
