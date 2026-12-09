@@ -12,7 +12,7 @@
           <img src="<%= point.image_url %>" alt="<%= point.name %>">
         <% end %>
         <div>
-          <h4><%= point.name %></h4>
+          <h4><%= point.name.split("(").first.strip %></h4>
         </div>
         <button type="button" class="btn btn-secondary"
                 data-action="click->highlights-sheet#showDetail"
