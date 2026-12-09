@@ -40,19 +40,33 @@
   <div class="nav-sheet">
     <%# remove nav sheet handle %>
     <%# <div class="nav-sheet_handle"></div> %>
-    <div class="nav-sheet_summary">
-      <div class="path-nav-info">
-
-        <div class="path-data">
-          <p class="nav-sheet_duration" data-map-target="pathData"></p>
-        </div>
+    <div class="path-data">
+      <div class="nav-sheet_duration" data-map-target="pathData">
       </div>
-
-      <div class="path-btn btn btn-outline">
-        <%= link_to "View details", edit_path_path(@path) %>
-        <i class="fa-solid fa-chevron-right"></i>
+      <div class="path-data nav-sheet_duration">
+        <i class="fa-regular fa-gem"></i>
+        <p><%= @secrets.count %></p>
       </div>
     </div>
+
+    <div class="card-container" data-controller="edit-path" data-edit-path-method-value="<%= @path.kind %>">
+      <%= link_to path_path(@shorter_path), :class => "shorter card-duration", data: { edit_path_target: "shorter" } do %>
+          <p>Shortest</p>
+      <% end %>
+
+      <%= link_to path_path(@recommended_path), :class => "recommended card-duration", data: { edit_path_target: "recommended" } do  %>
+          <p>Recommended</p>
+      <% end %>
+    </div>
+
+    <%= link_to edit_path_path(@path), :class => "path-btn btn btn-outline" do %>
+      <div class="path-btn-right">
+        <i class="fa-solid fa-sliders"></i>
+        <p>Customise</p>
+      </div>
+      <i class="fa-solid fa-chevron-right"></i>
+    <% end %>
+
 
     <div class="divider"></div>
 

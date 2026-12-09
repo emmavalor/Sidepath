@@ -18,6 +18,10 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
           latitude: point.latitude
         }
       end
+      @user_paths = current_user.paths.where(associated_path: @path.associated_path)
+      @recommended_path = @user_paths.find_by(kind: "recommended")
+      @shorter_path = @user_paths.find_by(kind: "shorter")
+      @secrets = @path.points.where(kind: "secret")
       authorize @path
     end
 
