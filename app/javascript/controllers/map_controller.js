@@ -207,7 +207,7 @@ export default class extends Controller {
     // Display route information
     this.pathDataTarget.innerHTML = `<div class="path-data">
                                       <i class="fa-regular fa-clock"></i>
-                                      <p>${duration}</p>
+                                      <p>${duration} min</p>
                                     </div>
                                     <span> • </span>
                                     <div class="path-data">
