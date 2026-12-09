@@ -32,9 +32,7 @@ export default class extends Controller {
     // Les points sont au format [longitude, latitude]
     // const waypoints = this.pointsValue;
     const waypoints = this.highlightsCoordValue;
-
-    console.log(this.highlightsObjectValue);
-
+    
     this.initItineraries(start_address, end_address, waypoints);
   }
 
