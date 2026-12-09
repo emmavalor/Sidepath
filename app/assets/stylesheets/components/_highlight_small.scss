@@ -103,6 +103,11 @@
       line-height: 24px; // était 26px
     }
   }
+    .highlight-on-map {
+    width: 300px;
+    max-width: 85vw;
+    box-sizing: border-box;
+  }
 }
 
 .mapboxgl-popup .highlight-small--secret {
@@ -113,4 +118,18 @@
   p {
     color: $bg-light;
   }
+}
+
+.mapboxgl-popup .highlight-on-map {
+  background: $bg-light;
+  margin-bottom: 0;
+}
+
+.see-more {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: $primary;
+  text-decoration: underline;
 }

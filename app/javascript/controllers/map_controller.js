@@ -111,7 +111,7 @@ export default class extends Controller {
           .setPopup(
             new mapboxgl.Popup({ offset: 50, maxWidth: "360px", className: "path-popup" })
               .setHTML(
-                `<article class="highlight-small">
+                `<article class="highlight-on-map">
                   ${point.image_url ? `<img src="${point.image_url}" alt="" onerror="this.remove()">` : ""}
                   <div>
                     <h4>${point.name}</h4>
