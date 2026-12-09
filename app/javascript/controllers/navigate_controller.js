@@ -14,6 +14,17 @@ export default class extends Controller {
       'meta[name="mapbox-token"]'
     )?.content;
 
+    // "See more" dans un popup : ouvre la vue détail du highlight (comme depuis la liste)
+    this.mapTarget.addEventListener("click", (event) => {
+      const link = event.target.closest("[data-see-more]");
+      if (!link) return;
+      event.preventDefault();
+      document
+        .querySelector(`.highlights-sheet_list [data-highlights-sheet-id-param="${link.dataset.seeMore}"]`)
+        ?.click();
+      document.querySelector(".path-popup .mapboxgl-popup-close-button")?.click();
+    });
+
     // Step by step instructions initialisation
     this.steps = [];
     this.currentStepIndex = 0;
@@ -85,7 +96,7 @@ export default class extends Controller {
         pin.appendChild(icon);
         marker.appendChild(pin);
 
-        const firstSentence = (point.description || "").split(/(?<=[.!?])\s+/)[0];
+        // const firstSentence = (point.description || "").split(/(?<=[.!?])\s+/)[0];
 
         new mapboxgl.Marker({
           element: marker,
@@ -95,11 +106,11 @@ export default class extends Controller {
           .setPopup(
             new mapboxgl.Popup({ offset: 50, maxWidth: "360px", className: "path-popup" })
               .setHTML(
-                `<article class="highlight-small">
+                 `<article class="highlight-small">
                   ${point.image_url ? `<img src="${point.image_url}" alt="" onerror="this.remove()">` : ""}
                   <div>
                     <h4>${point.name}</h4>
-                    <p>${firstSentence}</p>
+                    <a href="#" class="see-more" data-see-more="${point.id}">See more</a>
                   </div>
                 </article>`
               )

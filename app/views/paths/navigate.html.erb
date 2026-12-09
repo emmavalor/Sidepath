@@ -36,7 +36,7 @@
         <span class="nav-stop_label">Quit navigation</span>
       <% end %>
 
-      <div class="nav-sheet_arrow" data-action="click->handle#toggle">
+      <div class="nav-sheet_arrow" data-action="pointerup->handle#toggle">
         <i class="fa-solid fa-chevron-down" data-handle-target="arrow"></i>
       </div>
 
@@ -46,10 +46,10 @@
            data-navigate-target="pathData"></p>
       </div>
 
-      <div class="nav-sheet_next"
+            <div class="nav-sheet_next"
            data-handle-target="navNext">
         <div class="next-highlight"
-             data-action="click->highlights-sheet#showDetail"
+             data-action="pointerup->highlights-sheet#showDetail"
              data-highlights-sheet-id-param="<%= @highlights_object[0].id %>">
           <img src="<%= @highlights_object[0].image_url %>" alt="<%= @highlights_object[0].name %>">
           <div>

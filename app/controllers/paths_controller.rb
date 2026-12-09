@@ -15,13 +15,14 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
           image_url: point.image_url,
           icon: point.categories.first&.icon,
           longitude: point.longitude,
-          latitude: point.latitude
+          latitude: point.latitude,
+          category: point.categories.first&.name || "Other",
         }
       end
       @user_paths = current_user.paths.where(associated_path: @path.associated_path)
       @recommended_path = @user_paths.find_by(kind: "recommended")
       @shorter_path = @user_paths.find_by(kind: "shorter")
-      @secrets = @path.points.where(kind: "secret")
+      @highlights_count = @path.points.where(kind: "highlight").count
       authorize @path
     end
 
