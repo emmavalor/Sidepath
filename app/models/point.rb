@@ -6,6 +6,7 @@ class Point < ApplicationRecord
   has_many :category_points, dependent: :destroy
   has_many :categories, through: :category_points
   has_many :collection_secrets
+  attr_accessor :icon
 
   has_one :segment_as_point_a, class_name: "Segment", foreign_key: :point_a_id, dependent: :destroy
   has_one :segment_as_point_b, class_name: "Segment", foreign_key: :point_b_id, dependent: :destroy

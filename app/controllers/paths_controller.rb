@@ -75,10 +75,12 @@ class PathsController < ApplicationController # rubocop:disable Metrics/ClassLen
 
   def navigate
     authorize @path
-
     path_points
     @secrets_object = @path.points.where(kind: "secret")
-    @highlights_object = @path.points.where(kind: "highlight")
+    @highlights_object = @path.points.where(kind: "highlight").includes(:categories)
+    @highlights_object.each do |h|
+      h.icon = h.categories.first&.icon
+    end
   end
 
   def destroy
