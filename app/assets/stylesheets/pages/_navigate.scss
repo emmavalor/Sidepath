@@ -172,3 +172,11 @@
     display: block;
   }
 }
+
+// Quand un popup (highlight ou secret) est ouvert, on replie le menu du bas
+.container_navigate:has(.path-popup) {
+  .nav-sheet_next,
+  .nav-sheet_footer {
+    display: none;
+  }
+}
