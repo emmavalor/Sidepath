@@ -145,7 +145,10 @@ export default class extends Controller {
             `<article class="highlight-small highlight-small--secret">
               ${secret.image_url ? `<img src="${secret.image_url}" alt="" onerror="this.remove()">` : ""}
               <div>
-                <h4>${secret.name}</h4>
+                <h4>
+                  <i class="fa-solid fa-gem"></i>
+                  ${secret.name}
+                </h4>
                 <p>${(secret.description || "").split(/(?<=[.!?])\s+/)[0]}</p>
               </div>
             </article>`
