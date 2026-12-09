@@ -101,7 +101,7 @@ export default class extends Controller {
         marker.appendChild(pin);
 
                 // 1 phrase en description:
-        const firstSentence = (point.description || "").split(/(?<=[.!?])\s+/)[0];
+        // const firstSentence = (point.description || "").split(/(?<=[.!?])\s+/)[0];
 
         new mapboxgl.Marker({
           element: marker,
@@ -115,7 +115,6 @@ export default class extends Controller {
                   ${point.image_url ? `<img src="${point.image_url}" alt="" onerror="this.remove()">` : ""}
                   <div>
                     <h4>${point.name}</h4>
-                    <p>${firstSentence}</p>
                   </div>
                 </article>`
               )
