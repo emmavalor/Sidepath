@@ -230,17 +230,8 @@ export default class extends Controller {
       });
     }
 
-    // Cumul des coordonnées pour ajuster le zoom
-    this.allCoordinates.push(...data.geometry.coordinates);
-
-    const bounds = this.allCoordinates.reduce(
-      (bounds, coord) => bounds.extend(coord),
-      new mapboxgl.LngLatBounds(this.allCoordinates[0], this.allCoordinates[0])
-    );
-
-    this.map.fitBounds(bounds, {
-      padding: 50
-    });
+    // Vue de départ : zoom directement sur le point de départ de l'itinéraire
+    this.map.jumpTo({ center: data.geometry.coordinates[0], zoom: 17 });
 
     // Get route duration, distance and arrival time
     const duration = Math.round(data.duration / 60);
@@ -353,9 +344,6 @@ export default class extends Controller {
 
         // Déplacer le marqueur GPS
         this.addUserMarker(coordinates);
-
-        // Mettre à jour la vue de navigation
-        this.updateMapView(coordinates, heading);
 
         // Vérifier la prochaine instruction
         this.checkNextInstruction(coordinates);
