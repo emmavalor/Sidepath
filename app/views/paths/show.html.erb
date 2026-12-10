@@ -37,6 +37,10 @@
   <div id="map"></div>
 
   <div class="nav-sheet">
+    <div class="path-home" tabindex="0" aria-label="Back to home">
+      <i class="fa-solid fa-house path-home_icon"></i>
+      <%= link_to "Home", root_path, class: "path-home_confirm" %>
+    </div>
     <%# remove nav sheet handle %>
     <%# <div class="nav-sheet_handle"></div> %>
     <div class="path-data">

@@ -116,6 +116,8 @@ export default class extends Controller {
                   <div>
                     <h4>${point.name}</h4>
                     <p>${point.category}</p>
+                    <h4>${point.name}</h4>
+                    <span class="tag tag--small"><i class="fa-solid ${point.icon || "fa-location-dot"}"></i>${point.category}</span>
                   </div>
                 </article>`
               )

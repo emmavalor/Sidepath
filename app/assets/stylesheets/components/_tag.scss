@@ -1,23 +1,105 @@
-// Category tag (e.g. "Historical monument")
+
+// Category tag
+
 .tag {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 8px 16px;
+
   background: $tag-bg;
   border-radius: 50px;
+
   color: $text;
   font-size: 14px;
   line-height: 18px;
   font-weight: 600;
   white-space: nowrap;
+
+  i {
+    font-size: 20px;
+  }
 }
 
-.tag i {
-  font-size: 20px;
+
+// Recommendation tags
+
+.tag--top-highlight,
+.tag--admin-recommendation {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+
+  padding: 7px 13px;
+  margin-bottom: 12px;
+
+  border: 1px solid;
+  border-radius: 50px;
+
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+
+  i {
+    font-size: 14px;
+  }
 }
+
+
+// Highly rated — Star / Warning
+
+.tag--top-highlight {
+  background: rgba($warning, 0.15);
+  border-color: rgba($warning, 0.6);
+  color: darken($warning, 25%);
+
+  i {
+    color: darken($warning, 25%);
+  }
+}
+
+
+// Admin recommendation — Heart / Danger
+
+.tag--admin-recommendation {
+  background: rgba($danger, 0.12);
+  border-color: rgba($danger, 0.55);
+  color: $danger;
+
+  i {
+    color: $danger;
+  }
+}
+
+
+// Small recommendation icons next to title
+
+.top-highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  margin-left: 2px;
+
+  color: darken($warning, 15%);
+  font-size: 13px;
+  line-height: 1;
+
+  i {
+    font-size: inherit;
+    line-height: 1;
+  }
+}
+
+.top-highlight-icon--admin {
+  color: $danger;
+}
+
 
 // Highlight categories and Font Awesome icons
+
 $highlight-categories: (
   "history": "fa-landmark",
   "architecture": "fa-building",
