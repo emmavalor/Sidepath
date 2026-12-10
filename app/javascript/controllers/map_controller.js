@@ -191,7 +191,8 @@ export default class extends Controller {
         paint: {
           'line-color': color,
           'line-width': 5,
-          'line-opacity': 1
+          'line-opacity': 1,
+          'line-dasharray': routeId === 'route-direct' ? [2, 2] : [1, 0]
         }
       });
     }
