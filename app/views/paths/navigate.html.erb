@@ -58,7 +58,7 @@
               <p class="small">Next highlight</p>
               <p class="strong" data-navigate-target="nextName"><%= @highlights_object[0].name %></p>
               <%# Next Highlight duration and distance %>
-              <!-- <span data-navigate-target="next">≈ 6 min · 450 m</span> -->
+              <span data-navigate-target="next">≈ ?? min · ?? m</span>
             </div>
             <i class="fa-solid fa-chevron-right"
               data-navigate-target="nextIcon"
@@ -77,7 +77,7 @@
       <div class="nav-sheet_footer"
            data-handle-target="navFooter"
            data-action="click->highlights-sheet#showList">
-        <p>1 of <%= @highlights_object.length %> highlights</p>
+        <p data-navigate-target="counter">0 of <%= @highlights_object.length %> highlights</p>
         <i class="fa-solid fa-chevron-up"></i>
       </div>
     </div>
