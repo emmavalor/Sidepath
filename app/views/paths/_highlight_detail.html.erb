@@ -3,33 +3,37 @@
      data-highlights-sheet-target="detail"
      data-point-id="<%= point.id %>"
      hidden>
-  <div class="nav-sheet_arrow" data-action="click->highlights-sheet#goBack">
-    <i class="fa-solid fa-chevron-down"></i>
+  <div class="highlight-info">
+    <div class="nav-sheet_arrow" data-action="click->highlights-sheet#goBack">
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+
+    <% if point.image_url.present? %>
+      <img class="highlight-detail_image" src="<%= point.image_url %>" alt="<%= point.name %>">
+    <% end %>
+
+    <h3 class="highlight-detail_name"><%= point.name %></h3>
+
+    <% category = point.categories.first %>
+    <% if category %>
+      <div class="for-icon">
+        <p>
+          <i class="fa-solid <%= point.categories.first&.icon || "fa-location-dot" %>"></i>
+          <%= point.categories.first&.name || "Other" %>
+        </p>
+      </div>
+    <% end %>
+
+    <div class="highlight-detail_description"><%= simple_format(point.description) %></div>
+
+    <%# Caché pour l'instant, on l'utilisera plus tard %>
+    <a href="#" class="d-none">More information</a>
   </div>
 
-  <% if point.image_url.present? %>
-    <img class="highlight-detail_image" src="<%= point.image_url %>" alt="<%= point.name %>">
-  <% end %>
-
-  <h3 class="highlight-detail_name"><%= point.name %></h3>
-
-  <% category = point.categories.first %>
-  <% if category %>
-    <div class="for-icon">
-      <p>
-        <i class="fa-solid <%= point.categories.first&.icon || "fa-location-dot" %>"></i>
-        <%= point.categories.first&.name || "Other" %>
-      </p>
-    </div>
-  <% end %>
-
-  <div class="highlight-detail_description"><%= simple_format(point.description) %></div>
-
-  <%# Caché pour l'instant, on l'utilisera plus tard %>
-  <a href="#" class="d-none">More information</a>
-
-  <button type="button" class="btn btn-outline"
-          data-action="click->highlights-sheet#goBack">
-    Cancel
-  </button>
+  <div class="sticky-container">
+    <button type="button" class="btn btn-outline"
+            data-action="click->highlights-sheet#goBack">
+      Cancel
+    </button>
+  </div>
 </div>
