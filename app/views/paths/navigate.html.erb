@@ -36,6 +36,7 @@
       <%= link_to path_path(@path), data: { navigate_target: "stopGPS" }, class: "nav-stop hidden", aria: { label: "Stop navigation" } do %>
         <span class="nav-stop_label">Quit navigation</span>
       <% end %>
+      
 
       <div class="nav-sheet_arrow" data-action="pointerup->handle#toggle">
         <i class="fa-solid fa-chevron-down" data-handle-target="arrow"></i>

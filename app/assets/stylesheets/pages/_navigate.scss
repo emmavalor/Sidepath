@@ -137,11 +137,13 @@
   text-decoration: none;
   width: fit-content;
   padding: 0 12px;
-  transition: all 0.3s ease;
+  opacity: 1;
+  visibility: visible;
+  transition: all 0.4s ease;
 
   &.hidden {
-    display: none;
-    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
