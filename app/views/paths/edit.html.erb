@@ -1,5 +1,4 @@
-<div class="your-path-page">
-  <%= render "shared/breadcrumb", back_path: path_path(@path) %>
+<div class="page your-path-page">
 
   <div class="path">
 
@@ -47,7 +46,11 @@
       <%# Compteur : rempli par le CSS (placé après la liste pour compter les cases cochées) %>
       <span class="customise-count"></span>
 
-      <%= f.submit "Update path", class: "btn btn-primary" %>
+      <div class="sticky-container">
+        <%= f.submit "Save path", class: "btn btn-primary" %>
+        <%= link_to "Go back", path_path(@path), class: "btn btn-outline" %>
+      </div>
+
     <% end %>
   </div>
 </div>
