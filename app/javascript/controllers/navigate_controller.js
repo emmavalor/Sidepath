@@ -4,7 +4,7 @@ import * as turf from "@turf/turf"
 // Connects to data-controller="navigate"
 export default class extends Controller {
   static targets = ["map", "pathData", "arrivalTime", "instructions", "next", "confirm", "stopGPS",
-                    "nextCard", "nextImage", "nextName", "nextIcon"]
+                    "nextCard", "nextImage", "nextName", "nextIcon", "counter", "progressBar"]
   static values = { highlightsCoord: Array,
                     highlightsObject: Array,
                     secretsObject: Array,
@@ -463,7 +463,8 @@ export default class extends Controller {
       this.updateActiveInstruction();
 
       // Si l'utilisateur est arrivé à destination, on arrête le GPS
-      if (nextStep.maneuver.type === "arrive") {
+      // Seulement à la VRAIE arrivée (les highlights créent aussi des étapes "arrive")
+      if (nextStep.maneuver.type === "arrive" && nextIndex === this.steps.length - 1) {
         this.stopGPS();
       }
     }
@@ -498,7 +499,7 @@ export default class extends Controller {
       // 2. Marge de 5m après le point sur le tracé
       const passMargin = 8;
 
-      // Validation uniquement si vous êtes proche du point ET 5m après sur la route
+      // Validation uniquement si vous êtes proche du point ET 8m après sur la route
       if (
         directDistance <= 20 &&
         userDistanceAlongRoute >= checkpoint.targetDistanceAlongRoute + passMargin
@@ -525,9 +526,31 @@ export default class extends Controller {
   onHighlightPassed(highlight) {
     console.log("Highlight dépassé :", highlight.name, highlight);
 
-    // Récupère le prochain point pas encore dépassé
-    const nextHighlight = this.checkpoints.find((cp) => !cp.passed);
+    // 1. Récupérer l'index du highlight qui vient d'être validé
+    const currentIndex = this.checkpoints.findIndex((cp) => cp.id === highlight.id);
 
+    // 2. Récupère le prochain point APRÈS celui-ci (ignore les points précédents sautés)
+    const nextHighlight = this.checkpoints.find(
+      (cp, index) => index > currentIndex && !cp.passed
+    );
+
+    // 3. Pour incrémenter le "X of X highlights dans le footer"
+    const total = this.checkpoints.length;
+    const passedCount = this.checkpoints.filter((cp) => cp.passed).length;
+
+    // Si on est au point 1 dépassé sur 5 -> affiche "2 of 5 highlights"
+    // Si tous les points sont dépassés (5 sur 5) -> reste plafonné à "5 of 5 highlights"
+    if (this.hasCounterTarget) {
+      const currentNumber = Math.min(passedCount, total);
+      this.counterTarget.textContent = `${currentNumber} of ${total} highlights`;
+    }
+
+    // 4. Mise à jour de data-handle-length-value sur .nav-sheet
+    if (this.hasProgressBarTarget) {
+      this.progressBarTarget.dataset.handleLengthValue = total > 0 ? passedCount / total : 0;
+    }
+
+    // 5. Mise à jour de la card Highlight dans le footer.
     if (nextHighlight) {
       // Met à jour l'unique card HTML avec les données du nouveau point
       this.nextImageTarget.src = nextHighlight.image_url;
@@ -538,7 +561,7 @@ export default class extends Controller {
       // Tous les highlights ont été vus : on cache l'unique card
       this.nextCardTarget.classList.add("hidden");
     }
-  } // <--- FIN DE onHighlightPassed
+  } //  // <--- FIN DE onHighlightPassed
 
 
   // STEP 9 -> Display new instruction, called from checkNextInstruction()
@@ -622,6 +645,6 @@ export default class extends Controller {
       const km = dist / 1000;
       return `${km.toFixed(2)}km`
     }
-    return `${dist.toFixed(2)}m`
+    return `${Math.round(dist)}m`
   }
 }

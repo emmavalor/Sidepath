@@ -7,7 +7,9 @@
 
   <div class="highlights-sheet_list">
     <% highlights.each do |point| %>
-      <article class="highlight-on-map">
+      <article class="highlight-on-map"
+               data-action="click->highlights-sheet#showDetail"
+               data-highlights-sheet-id-param="<%= point.id %>">
         <% if point.image_url.present? %>
           <img src="<%= point.image_url %>" alt="<%= point.name %>">
         <% end %>
@@ -18,11 +20,9 @@
             <%= point.categories.first&.name || "Other" %>
           </p>
         </div>
-        <button type="button" class="btn btn-secondary"
-                data-action="click->highlights-sheet#showDetail"
-                data-highlights-sheet-id-param="<%= point.id %>">
+        <div class="btn-icon">
             <i class="fa-regular fa-eye"></i>
-        </button>
+        </div>
       </article>
     <% end %>
   </div>
