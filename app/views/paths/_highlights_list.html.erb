@@ -7,20 +7,20 @@
 
   <div class="highlights-sheet_list">
     <% highlights.each do |point| %>
-      <article class="highlight-on-map">
-        <% if point.image_url.present? %>
-          <img src="<%= point.image_url %>" alt="<%= point.name %>">
-        <% end %>
-        <div>
-          <h4><%= point.name.split("(").first.strip %></h4>
-          <p><%= point.categories.first&.name || "Other" %></p>
-        </div>
-        <button type="button" class="btn btn-secondary"
-                data-action="click->highlights-sheet#showDetail"
-                data-highlights-sheet-id-param="<%= point.id %>">
-            <i class="fa-regular fa-eye"></i>
-        </button>
-      </article>
+    <article class="highlight-on-map highlight-selected"
+               data-action="click->highlights-sheet#showDetail"
+               data-highlights-sheet-id-param="<%= point.id %>">
+      <% if point.image_url.present? %>
+        <img src="<%= point.image_url %>" alt="<%= point.name %>">
+      <% end %>
+      <div>
+        <h4><%= point.name.split("(").first.strip %></h4>
+        <p>
+          <i class="fa-solid <%= point.categories.first&.icon || "fa-location-dot" %>"></i>
+          <%= point.categories.first&.name || "Other" %>
+        </p>
+      </div>
+    </article>
     <% end %>
   </div>
 </div>

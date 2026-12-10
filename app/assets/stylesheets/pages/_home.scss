@@ -1,4 +1,3 @@
-
 /* ========================================
    GLOBAL
 ======================================== */
@@ -568,4 +567,111 @@ body {
 .home-illustration {
   position: relative;
   z-index: 0;
+}
+
+/* ========================================
+   FLOATING PINS ON THE ILLUSTRATION - HOME PAGE
+======================================== */
+
+.home-pins {
+  --size: 36px;                 // default size, each pin can override it
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;         // never blocks the form
+}
+
+// Position = tip of the pin (percent of the image). Mobile values:
+.home-pin--1 { --x: 12%;   --y: 50%;   --size: 50px; }
+.home-pin--2 { --x: 47.8%; --y: 52.5%; --size: 36px; }   // on top of the church spire
+.home-pin--3 { --x: 30%;   --y: 54.5%;   --size: 20px; }   // in the background
+
+.home-pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font-size: var(--size);       // everything below is in "em" = this size
+  margin: -1.21em 0 0 -0.5em;   // tip of the pin on the point
+  transform-origin: bottom center;
+  opacity: 0;
+  animation-duration: 15s;      // 3 pins x 5 s
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+.home-pin--1 { animation-name: home-pin-1; }
+.home-pin--2 { animation-name: home-pin-2; }
+.home-pin--3 { animation-name: home-pin-3; }
+
+// The bubble floats up and down all the time (Pokemon Go style)
+.home-pin_bubble {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  border-radius: 50% 50% 50% 0;     // teardrop: one sharp corner...
+  transform: rotate(-45deg);        // ...turned to point down
+  color: $primary;
+
+  // glass: translucent fill + blur of what is behind + light edge
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.60) 0%,
+    rgba(197, 191, 255, 0.25) 100%
+  );
+  -webkit-backdrop-filter: blur(6px) saturate(1.5);
+  backdrop-filter: blur(6px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 4px 14px rgba(73, 27, 201, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+
+  animation: home-pin-float 1.8s ease-in-out infinite alternate;
+
+  i {
+    font-size: 0.44em;
+    line-height: 1;
+    transform: rotate(45deg);       // keeps the icon upright
+  }
+}
+.home-pin--2 .home-pin_bubble { animation-delay: -0.6s; }  // not in sync
+.home-pin--3 .home-pin_bubble { animation-delay: -1.2s; }
+
+@keyframes home-pin-float {
+  from { transform: translateY(0) rotate(-45deg); }
+  to   { transform: translateY(-0.22em) rotate(-45deg); }
+}
+
+// Pin 1 pops in at 0 s, pin 2 at 5 s (33%), pin 3 at 10 s (66%).
+// All stay visible until 92%, then fade together and the loop restarts.
+@keyframes home-pin-1 {
+  0%   { opacity: 0; transform: translateY(-14px) scale(0.6); }
+  3%   { opacity: 1; transform: translateY(0) scale(1); }
+  92%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@keyframes home-pin-2 {
+  0%, 33% { opacity: 0; transform: translateY(-14px) scale(0.6); }
+  36%     { opacity: 1; transform: translateY(0) scale(1); }
+  92%     { opacity: 1; transform: scale(1); }
+  100%    { opacity: 0; transform: scale(1); }
+}
+@keyframes home-pin-3 {
+  0%, 66% { opacity: 0; transform: translateY(-14px) scale(0.6); }
+  69%     { opacity: 1; transform: translateY(0) scale(1); }
+  92%     { opacity: 1; transform: scale(1); }
+  100%    { opacity: 0; transform: scale(1); }
+}
+
+// Desktop image has another framing: other positions
+@media (min-width: 768px) {
+  .home-pin--1 { --x: 12%; --y: 31%; }   // Pantheon
+  .home-pin--2 { --x: 40%; --y: 39%; }   // church spire
+  .home-pin--3 { --x: 73%; --y: 40%; }   // Eiffel Tower
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-pin, .home-pin_bubble { animation: none; opacity: 1; }
 }

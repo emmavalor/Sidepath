@@ -15,7 +15,12 @@
 
   <% category = point.categories.first %>
   <% if category %>
-    <div><span class="tag"><%= category.name %></span></div>
+    <div class="for-icon">
+      <p>
+        <i class="fa-solid <%= point.categories.first&.icon || "fa-location-dot" %>"></i>
+        <%= point.categories.first&.name || "Other" %>
+      </p>
+    </div>
   <% end %>
 
   <div class="highlight-detail_description"><%= simple_format(point.description) %></div>
@@ -23,8 +28,8 @@
   <%# Caché pour l'instant, on l'utilisera plus tard %>
   <a href="#" class="d-none">More information</a>
 
-  <button type="button" class="btn btn-secondary"
+  <button type="button" class="btn btn-outline"
           data-action="click->highlights-sheet#goBack">
-    Go back
+    Cancel
   </button>
 </div>

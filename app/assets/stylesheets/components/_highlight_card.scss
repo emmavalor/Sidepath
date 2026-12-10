@@ -279,19 +279,72 @@
 
 // SECRET MARKER
 
-.point-map-marker--secret .point-map-marker__pin {
-  color: $primary-dark;
-  background: $secondary;
+.point-map-marker--secret {
+  isolation: isolate;
 
-  i {
-    font-size: 18px;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 38px;
+    height: 38px;
+
+    border: 2px solid rgba($primary, 0.45);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+
+    pointer-events: none;
+    z-index: -1;
+
+    animation: secret-sonar 3s ease-out infinite;
+  }
+
+  &::after {
+    animation-delay: 1.5s;
+  }
+
+  .point-map-marker__pin {
+    position: relative;
+    z-index: 1;
+
+    color: $primary-dark;
+    background: $secondary;
+
+    box-shadow:
+      0 3px 8px rgba(46, 20, 115, 0.2),
+      0 0 12px rgba($primary, 0.15);
+
+    i {
+      font-size: 18px;
+    }
+  }
+
+  &:hover .point-map-marker__pin {
+    background: $secondary;
+    box-shadow: 0 4px 14px rgba($primary, 0.35);
+    scale: 1.12;
   }
 }
 
-.point-map-marker--secret:hover .point-map-marker__pin {
-  background: $secondary;
-}
+// SONAR ANIMATION
 
+@keyframes secret-sonar {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
 
 // POPUPS
 
