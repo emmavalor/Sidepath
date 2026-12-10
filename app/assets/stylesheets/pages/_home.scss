@@ -592,8 +592,10 @@ body {
     inset: auto;
     left: 50%;
     bottom: 0;
-    width: unquote("max(100cqw, calc(100cqh * 852 / 1846))");
-    height: unquote("max(100cqh, calc(100cqw * 1846 / 852))");
+    width: #{'max(100cqw, calc(100cqh * 852 / 1846))'};
+    height: #{'max(100cqh, calc(100cqw * 1846 / 852))'};
+        // width: 35px;
+    // height: 35px;
     transform: translateX(-50%);
   }
 }
