@@ -66,6 +66,11 @@
 
 }
 
+// Quand un popup est ouvert, on ne peut plus cliquer sur la liste derrière
+.customise-list:has(.customise-popup:popover-open) .highlight-selected {
+  pointer-events: none;
+}
+
 // Bouton rond doux avec icône œil, juste à gauche de la checkbox
 .btn-see-more {
   display: flex;
@@ -107,6 +112,10 @@
 
   .highlight-small {
     margin-bottom: 16px;
+  }
+
+  .btn {
+    pointer-events: all;       // le bouton Cancel du popup redevient cliquable
   }
 
   &:popover-open {
