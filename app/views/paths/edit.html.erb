@@ -6,7 +6,7 @@
       <%= hidden_field_tag "path[point_ids][]", "" %>
       <%= f.hidden_field :method, value: "recommended", :id => "method", :dataPathId => @path.id %>
 
-      <h2 class="customise-heading"><%= pluralize(@points.size, "highlight") %> on your route</h2>
+      <h2 class="customise-heading"><%= pluralize(@points.size, "highlight") %> on your path</h2>
 
       <div class="customise-list">
         <% @points.each do |point| %>
@@ -34,10 +34,10 @@
               <% sentences = point.description.to_s.split(/(?<=[.!?])\s+/) %>
               <p><%= sentences.first(3).join(" ") %><%= "…" if sentences.size > 3 %></p>
             </article>
-            <button type="button" class="btn btn-secondary"
+            <button type="button" class="btn btn-outline"
                     popovertarget="point_<%= point.id %>_popup"
                     popovertargetaction="hide">
-              Close
+              Cancel
             </button>
           </div>
         <% end %>
@@ -47,8 +47,8 @@
       <span class="customise-count"></span>
 
       <div class="sticky-container">
-        <%= f.submit "Save path", class: "btn btn-primary" %>
-        <%= link_to "Go back", path_path(@path), class: "btn btn-outline" %>
+        <%= f.submit "Save", class: "btn btn-primary" %>
+        <%= link_to "Cancel", path_path(@path), class: "btn btn-outline" %>
       </div>
 
     <% end %>
