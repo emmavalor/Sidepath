@@ -1,8 +1,10 @@
 import { Controller } from "@hotwired/stimulus"
+import * as turf from "@turf/turf"
 
 // Connects to data-controller="navigate"
 export default class extends Controller {
-  static targets = ["map", "pathData", "arrivalTime", "instructions", "next", "confirm", "stopGPS"]
+  static targets = ["map", "pathData", "arrivalTime", "instructions", "next", "confirm", "stopGPS",
+                    "nextCard", "nextImage", "nextName", "nextIcon"]
   static values = { highlightsCoord: Array,
                     highlightsObject: Array,
                     secretsObject: Array,
@@ -23,6 +25,10 @@ export default class extends Controller {
 
     // Saved Highlights for current path
     this.pointsNotSeen = this.highlightsCoordValue
+
+    // 2 lignes ajoutée pour Turf
+    this.routeLine = null
+    this.checkpoints = []
 
     this.allCoordinates = [];
 
@@ -256,6 +262,21 @@ export default class extends Controller {
 
     this.displayInstructions(this.steps);
 
+    // Bloc ajouté pour Turf :
+    this.routeLine = turf.lineString(data.geometry.coordinates);
+    this.checkpoints = this.highlightsObjectValue.map((point) => {
+      const snapped = turf.nearestPointOnLine(
+        this.routeLine,
+        turf.point([point.longitude, point.latitude]),
+        { units: "meters" }
+      );
+      return {
+        ...point,
+        targetDistanceAlongRoute: snapped.properties.location,
+        passed: false
+      };
+    });
+
     this.startGPS();
   }
 
@@ -347,6 +368,9 @@ export default class extends Controller {
 
         // Vérifier la prochaine instruction
         this.checkNextInstruction(coordinates);
+
+        // Ajouté pour Turf : Vérifier si un highlight a été dépassé
+        this.checkHighlightsPassed(coordinates);
       },
 
       (error) => console.error("Erreur GPS :", error.message),
@@ -431,6 +455,65 @@ export default class extends Controller {
     }
   }
 
+  // Ajouté pour Turf :
+  // STEP 8.2 -> Check if user passed any highlight along the route
+  checkHighlightsPassed(userCoordinates) {
+    if (!this.routeLine || !this.checkpoints.length) return;
+
+    const snappedUser = turf.nearestPointOnLine(
+      this.routeLine,
+      turf.point(userCoordinates),
+      { units: "meters" }
+    );
+
+    const userDistanceAlongRoute = snappedUser.properties.location;
+    const distanceOffRoute = snappedUser.properties.dist;
+
+    // Si l'utilisateur s'est trop écarté de l'itinéraire (> 35m à pied), on ignore
+    if (distanceOffRoute > 35) return;
+
+    this.checkpoints.forEach((checkpoint) => {
+      if (!checkpoint.passed && userDistanceAlongRoute >= checkpoint.targetDistanceAlongRoute) {
+        checkpoint.passed = true;
+
+        // Mettre à jour this.pointsNotSeen pour le prochain point restant
+        this.pointsNotSeen = this.checkpoints
+          .filter((cp) => !cp.passed)
+          .map((cp) => [cp.longitude, cp.latitude]);
+
+        // Déclencher votre action métier
+        this.onHighlightPassed(checkpoint);
+      }
+    });
+
+    // Mettre à jour la distance affichée vers le prochain highlight non vu
+    if (this.pointsNotSeen.length > 0 && this.hasNextTarget) {
+      const distToNext = this.getDistance(userCoordinates, this.pointsNotSeen[0]);
+      this.nextTarget.textContent = this.convertDistance(Math.round(distToNext));
+    } else if (this.hasNextTarget) {
+      this.nextTarget.textContent = "0m";
+    }
+  } // <--- FIN DE checkHighlightsPassed
+
+  onHighlightPassed(highlight) {
+    console.log("Highlight dépassé :", highlight.name, highlight);
+
+    // Récupère le prochain point pas encore dépassé
+    const nextHighlight = this.checkpoints.find((cp) => !cp.passed);
+
+    if (nextHighlight) {
+      // Met à jour l'unique card HTML avec les données du nouveau point
+      this.nextImageTarget.src = nextHighlight.image_url;
+      this.nextImageTarget.alt = nextHighlight.name;
+      this.nextNameTarget.textContent = nextHighlight.name;
+      this.nextIconTarget.dataset.highlightsSheetIdParam = nextHighlight.id;
+    } else {
+      // Tous les highlights ont été vus : on cache l'unique card
+      this.nextCardTarget.classList.add("hidden");
+    }
+  } // <--- FIN DE onHighlightPassed
+
+
   // STEP 9 -> Display new instruction, called from checkNextInstruction()
   updateActiveInstruction() {
     this.displayInstructions();
@@ -475,12 +558,14 @@ export default class extends Controller {
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
     // Next Highlight distance from user current position
-    navigator.geolocation.getCurrentPosition((position) => {
-      const currentLocation = [position.coords.longitude, position.coords.latitude];
+    // Commenté à la demande de Turf :
 
-      const distance = this.convertDistance(Math.round(this.getDistance(currentLocation, this.pointsNotSeen[0])))
-      this.nextTarget.textContent = distance;
-    });
+    // navigator.geolocation.getCurrentPosition((position) => {
+    //   const currentLocation = [position.coords.longitude, position.coords.latitude];
+
+    //   const distance = this.convertDistance(Math.round(this.getDistance(currentLocation, this.pointsNotSeen[0])))
+    //   this.nextTarget.textContent = distance;
+    // });
 
     return R * c;
   }
