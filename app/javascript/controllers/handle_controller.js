@@ -4,10 +4,14 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["navNext", "navFooter", "progressBar", "arrow"]
   static values = {
-    length: String
+    length: Number
   }
 
   connect() {
+    this.updateProgressBar();
+  }
+
+  lengthValueChanged() {
     this.updateProgressBar();
   }
 
@@ -22,7 +26,7 @@ export default class extends Controller {
   }
 
   updateProgressBar() {
-    const width = 100 / this.lengthValue;
+    const width = 100 * this.lengthValue;
     this.progressBarTarget.style.width = `${width}%`;
   }
 }
