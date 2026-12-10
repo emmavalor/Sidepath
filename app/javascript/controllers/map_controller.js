@@ -115,8 +115,6 @@ export default class extends Controller {
                   ${point.image_url ? `<img src="${point.image_url}" alt="" onerror="this.remove()">` : ""}
                   <div>
                     <h4>${point.name}</h4>
-                    <p>${point.category}</p>
-                    <h4>${point.name}</h4>
                     <span class="tag tag--small"><i class="fa-solid ${point.icon || "fa-location-dot"}"></i>${point.category}</span>
                   </div>
                 </article>`
@@ -129,7 +127,7 @@ export default class extends Controller {
 
       // ITINÉRAIRE 1 : Direct (Départ -> Arrivée)
       const directPath = `${start_coordinates};${end_coordinates}`;
-      await this.getRoute(directPath, 'route-direct', '#92909B');
+      await this.getRoute(directPath, 'route-direct', '#b8b8b8');
 
       // ITINÉRAIRE : Départ -> Étapes -> Arrivée
       const detourPoints = [
@@ -140,7 +138,7 @@ export default class extends Controller {
 
       const detourPath = detourPoints.join(';');
 
-      await this.getRoute(detourPath, 'route-waypoints', '#614CEA');
+      await this.getRoute(detourPath, 'route-waypoints', '#491BC9');
     });
   }
 
@@ -185,7 +183,7 @@ export default class extends Controller {
         paint: {
           'line-color': color,
           'line-width': 5,
-          'line-opacity': 0.75
+          'line-opacity': 1
         }
       });
     }

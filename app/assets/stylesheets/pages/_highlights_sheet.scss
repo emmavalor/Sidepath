@@ -28,6 +28,7 @@
   height: 200px;
   object-fit: cover;
   border-radius: 16px;
+  margin-top: 0;
 }
 
 .highlight-detail_name {
@@ -40,4 +41,29 @@
 .highlight-detail_description p {
   margin: 0 0 12px;
   color: $text;
+}
+
+.for-icon {
+  p {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+
+    margin: 0;
+    padding: 5px 10px;
+
+    color: $primary-dark;
+    background: $tag-bg;
+    border-radius: 50px;
+
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 600;
+
+    i {
+      color: $primary;
+      font-size: 11px;
+    }
+  }
 }
