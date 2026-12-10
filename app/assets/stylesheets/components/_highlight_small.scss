@@ -6,6 +6,7 @@
   padding: 14px;
   border: 1px solid $primary-dark;
   border-radius: 20px;
+  box-shadow: $shadow-card;
 
   img {
     width: 100%;
@@ -96,6 +97,16 @@
     color: $primary;
   }
 
+  .btn-icon {
+    min-width: 40px;
+    height: 40px;
+    flex-grow: 0;
+    border-radius: 50%;
+    background-color: #C5BFFF;
+    text-align: center;
+    padding: 0;
+  }
+
   .tag--small {
     align-self: flex-start;
     gap: 6px;
@@ -106,14 +117,6 @@
     i {
       font-size: 14px;
     }
-  }
-
-  .btn {
-    flex-shrink: 0;
-    width: 36px;
-    min-height: 36px;
-    padding: 0;
-    color: $primary;
   }
 }
 
