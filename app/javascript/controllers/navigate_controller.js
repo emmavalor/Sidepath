@@ -4,7 +4,7 @@ import * as turf from "@turf/turf"
 // Connects to data-controller="navigate"
 export default class extends Controller {
   static targets = ["map", "pathData", "arrivalTime", "instructions", "next", "confirm", "stopGPS",
-                    "nextCard", "nextImage", "nextName", "nextIcon", "counter", "progressBar"]
+                    "nextCard", "nextImage", "nextName", "nextIcon", "counter"]
   static values = { highlightsCoord: Array,
                     highlightsObject: Array,
                     secretsObject: Array,
@@ -463,8 +463,7 @@ export default class extends Controller {
       this.updateActiveInstruction();
 
       // Si l'utilisateur est arrivé à destination, on arrête le GPS
-      // Seulement à la VRAIE arrivée (les highlights créent aussi des étapes "arrive")
-      if (nextStep.maneuver.type === "arrive" && nextIndex === this.steps.length - 1) {
+      if (nextStep.maneuver.type === "arrive") {
         this.stopGPS();
       }
     }
@@ -545,12 +544,6 @@ export default class extends Controller {
       this.counterTarget.textContent = `${currentNumber} of ${total} highlights`;
     }
 
-    // 4. Mise à jour de data-handle-length-value sur .nav-sheet
-    if (this.hasProgressBarTarget) {
-      this.progressBarTarget.dataset.handleLengthValue = total > 0 ? passedCount / total : 0;
-    }
-
-    // 5. Mise à jour de la card Highlight dans le footer.
     if (nextHighlight) {
       // Met à jour l'unique card HTML avec les données du nouveau point
       this.nextImageTarget.src = nextHighlight.image_url;
