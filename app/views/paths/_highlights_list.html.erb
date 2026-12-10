@@ -13,6 +13,7 @@
         <% end %>
         <div>
           <h4><%= point.name.split("(").first.strip %></h4>
+          <p><%= point.categories.first&.name || "Other" %></p>
         </div>
         <button type="button" class="btn btn-secondary"
                 data-action="click->highlights-sheet#showDetail"

@@ -31,6 +31,10 @@
                 <img src="<%= point.image_url %>" alt="<%= point.name %>">
               <% end %>
               <h4><%= point.name %></h4>
+              <p class="highlight-category">
+                <i class="fa-solid <%= point.categories.first&.icon || "fa-location-dot" %>"></i>
+                <%= point.categories.first&.name || "Other" %>
+              </p>
               <% sentences = point.description.to_s.split(/(?<=[.!?])\s+/) %>
               <p><%= sentences.first(3).join(" ") %><%= "…" if sentences.size > 3 %></p>
             </article>

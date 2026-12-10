@@ -39,6 +39,16 @@
     margin-bottom: 6px;
     margin-right: 6px;
   }
+
+    .highlight-category {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: -8px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: $primary;
+  }
 }
 
 // Format 2 : ligne compacte (liste "Highlights along the way" de la navigation)
@@ -84,6 +94,18 @@
     line-height: 16px;
     font-weight: 600;
     color: $primary;
+  }
+
+  .tag--small {
+    align-self: flex-start;
+    gap: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    line-height: 16px;
+
+    i {
+      font-size: 14px;
+    }
   }
 
   .btn {
