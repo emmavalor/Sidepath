@@ -469,19 +469,32 @@ export default class extends Controller {
     const userDistanceAlongRoute = snappedUser.properties.location;
     const distanceOffRoute = snappedUser.properties.dist;
 
-    // Si l'utilisateur s'est trop écarté de l'itinéraire (> 35m à pied), on ignore
-    if (distanceOffRoute > 35) return;
+    // Si l'utilisateur s'est trop écarté de l'itinéraire (> 30m à pied), on ignore
+    if (distanceOffRoute > 30) return;
 
     this.checkpoints.forEach((checkpoint) => {
-      if (!checkpoint.passed && userDistanceAlongRoute >= checkpoint.targetDistanceAlongRoute) {
+      if (checkpoint.passed) return;
+
+      // 1. Distance à vol d'oiseau entre vous et le point réel
+      const directDistance = this.getDistance(userCoordinates, [
+        checkpoint.longitude,
+        checkpoint.latitude
+      ]);
+
+      // 2. Marge de 5m après le point sur le tracé
+      const passMargin = 8;
+
+      // Validation uniquement si vous êtes proche du point ET 5m après sur la route
+      if (
+        directDistance <= 20 &&
+        userDistanceAlongRoute >= checkpoint.targetDistanceAlongRoute + passMargin
+      ) {
         checkpoint.passed = true;
 
-        // Mettre à jour this.pointsNotSeen pour le prochain point restant
         this.pointsNotSeen = this.checkpoints
           .filter((cp) => !cp.passed)
           .map((cp) => [cp.longitude, cp.latitude]);
 
-        // Déclencher votre action métier
         this.onHighlightPassed(checkpoint);
       }
     });
