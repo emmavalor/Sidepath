@@ -4,7 +4,7 @@ import * as turf from "@turf/turf"
 // Connects to data-controller="navigate"
 export default class extends Controller {
   static targets = ["map", "pathData", "arrivalTime", "instructions", "next", "confirm", "stopGPS",
-                    "nextCard", "nextImage", "nextName", "nextIcon"]
+                    "nextCard", "nextImage", "nextName", "nextIcon", "counter"]
   static values = { highlightsCoord: Array,
                     highlightsObject: Array,
                     secretsObject: Array,
@@ -525,6 +525,17 @@ export default class extends Controller {
   onHighlightPassed(highlight) {
     console.log("Highlight dépassé :", highlight.name, highlight);
 
+    // Pour incrémenter le "X of X highlights dans le footer"
+    const total = this.checkpoints.length;
+    const passedCount = this.checkpoints.filter((cp) => cp.passed).length;
+
+    // Si on est au point 1 dépassé sur 5 -> affiche "2 of 5 highlights"
+    // Si tous les points sont dépassés (5 sur 5) -> reste plafonné à "5 of 5 highlights"
+    if (this.hasCounterTarget) {
+      const currentNumber = Math.min(passedCount, total);
+      this.counterTarget.textContent = `${currentNumber} of ${total} highlights`;
+    }
+
     // Récupère le prochain point pas encore dépassé
     const nextHighlight = this.checkpoints.find((cp) => !cp.passed);
 
@@ -538,7 +549,7 @@ export default class extends Controller {
       // Tous les highlights ont été vus : on cache l'unique card
       this.nextCardTarget.classList.add("hidden");
     }
-  } // <--- FIN DE onHighlightPassed
+  } //  // <--- FIN DE onHighlightPassed
 
 
   // STEP 9 -> Display new instruction, called from checkNextInstruction()
