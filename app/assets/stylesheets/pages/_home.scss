@@ -486,10 +486,14 @@ body {
 
   .home-illustration-mobile img {
     display: block;
-    width: 100%;
+    position: absolute;
+    left: 0;
+    bottom: 0;
     height: 100%;
-    object-fit: cover;
-    object-position: center bottom;
+    width: auto;              // keeps the 3:1 ratio, so ~3x wider than the screen
+    max-width: none;
+    will-change: transform;
+    animation: home-pan 100s linear infinite alternate;
   }
 
   .home-illustration-desktop {
@@ -498,15 +502,21 @@ body {
 }
 
 
+// Slow pan across the panorama: from the right end to the left end, then back
+@keyframes home-pan {
+  from { transform: translateX(calc(100cqw - 100%)); }   // right end of the image visible
+  to   { transform: translateX(0); }                     // left end of the image visible
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-illustration-mobile img { animation: none; }
+}
+
 /* ========================================
    DESKTOP
 ======================================== */
 
 @media (min-width: 768px) {
-
-  .home-illustration-mobile {
-    display: none;
-  }
 
   .home-illustration-desktop {
     display: block;
