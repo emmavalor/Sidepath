@@ -42,7 +42,7 @@ body {
 .home-header {
   position: relative;
   z-index: 2;
-  padding: 110px 50px 0;
+  padding: 50px 50px 0;
 
   // SidePath logo
   .home-logo {
@@ -574,17 +574,32 @@ body {
 ======================================== */
 
 .home-pins {
-  --size: 36px;                 // default size, each pin can override it
+  --size: 9cqw;                 // default size (cqw = % of the image width)
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;         // never blocks the form
+  container-type: inline-size;  // makes "cqw" = width of this box
 }
 
-// Position = tip of the pin (percent of the image). Mobile values:
-.home-pin--1 { --x: 12%;   --y: 51.2%;   --size: 50px; }
-.home-pin--2 { --x: 47.8%; --y: 53.5%; --size: 36px; }   // on top of the church spire
-.home-pin--3 { --x: 30%;   --y: 54.5%;   --size: 20px; }     // in the background
+// Mobile: the pins box has exactly the size and crop of the image
+@media (max-width: 767px) {
+  .home-hero { container-type: size; }
+
+  .home-pins {
+    inset: auto;
+    left: 50%;
+    bottom: 0;
+    width: unquote("max(100cqw, calc(100cqh * 852 / 1846))");
+    height: unquote("max(100cqh, calc(100cqw * 1846 / 852))");
+    transform: translateX(-50%);
+  }
+}
+
+// Position = tip of the pin, in % OF THE IMAGE. Size in cqw = % of the image width.
+.home-pin--1 { --x: 12%;   --y: 51.2%; --size: 12.5cqw; }
+.home-pin--2 { --x: 47.8%; --y: 53.5%; --size: 9cqw; }     // on top of the church spire
+.home-pin--3 { --x: 30%;   --y: 54.5%; --size: 5cqw; }     // in the background
 
 .home-pin {
   position: absolute;
@@ -667,9 +682,9 @@ body {
 
 // Desktop image has another framing: other positions
 @media (min-width: 768px) {
-  .home-pin--1 { --x: 12%; --y: 31%; }   // Pantheon
-  .home-pin--2 { --x: 40%; --y: 39%; }   // church spire
-  .home-pin--3 { --x: 73%; --y: 40%; }   // Eiffel Tower
+  .home-pin--1 { --x: 12%; --y: 31%; --size: 3.2cqw; }   // Pantheon
+  .home-pin--2 { --x: 40%; --y: 39%; --size: 2.4cqw; }   // church spire
+  .home-pin--3 { --x: 73%; --y: 40%; --size: 1.4cqw; }   // Eiffel Tower
 }
 
 @media (prefers-reduced-motion: reduce) {
