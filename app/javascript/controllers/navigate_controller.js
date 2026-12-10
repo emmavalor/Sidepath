@@ -50,8 +50,13 @@ export default class extends Controller {
     // const waypoints = this.pointsValue;
     const waypoints = this.highlightsCoordValue;
 
+    // Initialisation de l'écoute de la boussole du téléphone.
+    this.deviceHeading = null;
+    this.setupCompass();
+
     this.initItineraries(start_address, end_address, waypoints);
   }
+  
 
   // STEP 1 -> Create itinerary called in connect()
   async initItineraries(start, end, waypoints = []) {
@@ -376,9 +381,11 @@ export default class extends Controller {
         if (accuracy > 50) return;
 
         const coordinates = [longitude, latitude];
+        const currentHeading = this.deviceHeading ?? heading;
 
         // Déplacer le marqueur GPS
-        this.addUserMarker(coordinates);
+        // On utilise heading en secours si la boussole n'a rien renvoyé
+        this.addUserMarker(coordinates, currentHeading);
 
         // Vérifier la prochaine instruction
         this.checkNextInstruction(coordinates);
@@ -398,7 +405,7 @@ export default class extends Controller {
   }
 
   // STEP 6 -> Adding user current position marker, called from startGPS()
-  addUserMarker(coordinates) {
+  addUserMarker(coordinates, heading = null) {
     if (!this.userMarker) {
       const element = document.createElement("div");
 
@@ -421,6 +428,10 @@ export default class extends Controller {
         .addTo(this.map);
     } else {
       this.userMarker.setLngLat(coordinates);
+    }
+
+    if (heading !== null && !Number.isNaN(heading)) {
+      this.userMarker.setRotation(heading);
     }
   }
 
@@ -639,5 +650,39 @@ export default class extends Controller {
       return `${km.toFixed(2)}km`
     }
     return `${Math.round(dist)}m`
+  }
+
+  // Méthode pour orienter le pointer dans le sens du téléphone.
+  setupCompass() {
+    const handleOrientation = (event) => {
+      // iOS Safari fournit webkitCompassHeading (0 = Nord)
+      if (event.webkitCompassHeading !== undefined) {
+        this.deviceHeading = event.webkitCompassHeading;
+      } else if (event.alpha !== null) {
+        // Android / navigateurs standards
+        this.deviceHeading = 360 - event.alpha;
+      }
+
+      if (this.userMarker && this.deviceHeading !== null) {
+        this.userMarker.setRotation(this.deviceHeading);
+      }
+    };
+
+    // Sur iOS 13+, l'accès à la boussole demande une permission utilisateur au clic
+    if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+      // Déclenché au premier toucher sur la carte
+      this.mapTarget.addEventListener("click", () => {
+        DeviceOrientationEvent.requestPermission()
+          .then((state) => {
+            if (state === "granted") {
+              window.addEventListener("deviceorientation", handleOrientation, true);
+            }
+          })
+          .catch(console.error);
+      }, { once: true });
+    } else {
+      window.addEventListener("deviceorientationabsolute", handleOrientation, true);
+      window.addEventListener("deviceorientation", handleOrientation, true);
+    }
   }
 }
