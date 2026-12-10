@@ -115,7 +115,7 @@ export default class extends Controller {
                   ${point.image_url ? `<img src="${point.image_url}" alt="" onerror="this.remove()">` : ""}
                   <div>
                     <h4>${point.name}</h4>
-                    <p>${point.category}</p>
+                    <span class="tag tag--small"><i class="fa-solid ${point.icon || "fa-location-dot"}"></i>${point.category}</span>
                   </div>
                 </article>`
               )
