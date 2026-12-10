@@ -15,6 +15,7 @@
         <% end %>
         <div>
           <h4><%= point.name.split("(").first.strip %></h4>
+          <p><%= point.categories.first&.name || "Other" %></p>
         </div>
         <div class="btn-icon">
             <i class="fa-regular fa-eye"></i>

@@ -30,6 +30,57 @@
 
 }
 
+.path-home {
+  position: absolute;
+  top: -60px;
+  left: 20px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: $bg-light;
+  box-shadow: $shadow-card;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+// l'icône et "Home" sont superposés au même endroit
+.path-home_icon,
+.path-home_confirm {
+  grid-area: 1 / 1;
+  transition: opacity 0.4s ease;
+}
+
+.path-home_icon {
+  font-size: 20px;
+  color: $text;
+}
+
+.path-home_confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+// 1er clic : la tuile s'élargit, devient violette, l'icône s'efface et "Home" apparaît
+.path-home:focus-within {
+  width: 90px;
+  background: $primary;
+
+  .path-home_icon { opacity: 0; }
+  .path-home_confirm { opacity: 1; pointer-events: auto; }
+}
+
 .card-container {
   display: flex;
   flex-wrap: wrap;
