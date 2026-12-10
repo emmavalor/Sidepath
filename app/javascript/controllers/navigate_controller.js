@@ -498,7 +498,7 @@ export default class extends Controller {
       // 2. Marge de 5m après le point sur le tracé
       const passMargin = 8;
 
-      // Validation uniquement si vous êtes proche du point ET 5m après sur la route
+      // Validation uniquement si vous êtes proche du point ET 8m après sur la route
       if (
         directDistance <= 20 &&
         userDistanceAlongRoute >= checkpoint.targetDistanceAlongRoute + passMargin
@@ -525,7 +525,15 @@ export default class extends Controller {
   onHighlightPassed(highlight) {
     console.log("Highlight dépassé :", highlight.name, highlight);
 
-    // Pour incrémenter le "X of X highlights dans le footer"
+    // 1. Récupérer l'index du highlight qui vient d'être validé
+    const currentIndex = this.checkpoints.findIndex((cp) => cp.id === highlight.id);
+
+    // 2. Récupère le prochain point APRÈS celui-ci (ignore les points précédents sautés)
+    const nextHighlight = this.checkpoints.find(
+      (cp, index) => index > currentIndex && !cp.passed
+    );
+
+    // 3. Pour incrémenter le "X of X highlights dans le footer"
     const total = this.checkpoints.length;
     const passedCount = this.checkpoints.filter((cp) => cp.passed).length;
 
@@ -535,9 +543,6 @@ export default class extends Controller {
       const currentNumber = Math.min(passedCount, total);
       this.counterTarget.textContent = `${currentNumber} of ${total} highlights`;
     }
-
-    // Récupère le prochain point pas encore dépassé
-    const nextHighlight = this.checkpoints.find((cp) => !cp.passed);
 
     if (nextHighlight) {
       // Met à jour l'unique card HTML avec les données du nouveau point
@@ -633,6 +638,6 @@ export default class extends Controller {
       const km = dist / 1000;
       return `${km.toFixed(2)}km`
     }
-    return `${dist.toFixed(2)}m`
+    return `${Math.round(dist)}m`
   }
 }
