@@ -12,8 +12,29 @@
 
 <section class="home-hero">
   <div class="home-illustration home-illustration-mobile">
-    <%= image_tag "paris-panorama.png",
-    alt: "Vue panoramique de Paris et de la tour Eiffel" %>
+    <%# The panorama and its pins are in the same box: they glide together %>
+    <div class="home-pano">
+      <%= image_tag "paris-panorama.png",
+      alt: "Vue panoramique de Paris et de la tour Eiffel" %>
+
+      <span class="pano-pin pano-pin--1" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-building"></i></span></span>
+      <span class="pano-pin pano-pin--2" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-camera"></i></span></span>
+      <span class="pano-pin pano-pin--3" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-landmark"></i></span></span>
+      <span class="pano-pin pano-pin--4" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-tree"></i></span></span>
+      <span class="pano-pin pano-pin--5" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-building"></i></span></span>
+      <span class="pano-pin pano-pin--6" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-gem"></i></span></span>
+      <span class="pano-pin pano-pin--7" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-building-columns"></i></span></span>
+      <span class="pano-pin pano-pin--8" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-landmark"></i></span></span>
+      <span class="pano-pin pano-pin--9" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-church"></i></span></span>
+      <span class="pano-pin pano-pin--10" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-tree"></i></span></span>
+      <span class="pano-pin pano-pin--11" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-palette"></i></span></span>
+      <span class="pano-pin pano-pin--12" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-building"></i></span></span>
+      <span class="pano-pin pano-pin--13" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-book"></i></span></span>
+      <span class="pano-pin pano-pin--14" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-bag-shopping"></i></span></span>
+      <span class="pano-pin pano-pin--15" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-archway"></i></span></span>
+      <span class="pano-pin pano-pin--16" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-star"></i></span></span>
+      <span class="pano-pin pano-pin--sacre" aria-hidden="true"><span class="home-pin_bubble"><i class="fa-solid fa-church"></i></span></span>
+    </div>
   </div>
 
   <div class="home-illustration home-illustration-desktop">
