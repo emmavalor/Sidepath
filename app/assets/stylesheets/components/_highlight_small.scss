@@ -97,7 +97,6 @@
     color: $primary;
   }
 
-<<<<<<< HEAD
   .btn-icon {
     min-width: 40px;
     height: 40px;
@@ -105,7 +104,8 @@
     border-radius: 50%;
     background-color: #C5BFFF;
     text-align: center;
-=======
+  }
+
   .tag--small {
     align-self: flex-start;
     gap: 6px;
@@ -116,14 +116,6 @@
     i {
       font-size: 14px;
     }
-  }
-
-  .btn {
-    flex-shrink: 0;
-    width: 36px;
-    min-height: 36px;
->>>>>>> 879d2bb09da1181d518365dc4619b181c5475150
-    padding: 0;
   }
 }
 
