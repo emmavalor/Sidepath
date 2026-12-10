@@ -36,7 +36,7 @@
       <%= link_to path_path(@path), data: { navigate_target: "stopGPS" }, class: "nav-stop hidden", aria: { label: "Stop navigation" } do %>
         <span class="nav-stop_label">Quit navigation</span>
       <% end %>
-      
+
 
       <div class="nav-sheet_arrow" data-action="pointerup->handle#toggle">
         <i class="fa-solid fa-chevron-down" data-handle-target="arrow"></i>
@@ -52,7 +52,9 @@
         <div class="nav-sheet_next"
             data-handle-target="navNext"
             data-navigate-target="nextCard">
-          <div class="next-highlight">
+          <div class="next-highlight"
+               data-action="click->highlights-sheet#showDetail"
+               data-highlights-sheet-id-param="<%= @highlights_object[0].id %>">
             <img src="<%= @highlights_object[0].image_url %>"
                 alt="<%= @highlights_object[0].name %>"
                 data-navigate-target="nextImage">
@@ -63,9 +65,7 @@
               <span data-navigate-target="next">≈ ?? min · ?? m</span>
             </div>
             <i class="fa-solid fa-chevron-right"
-              data-navigate-target="nextIcon"
-              data-action="click->highlights-sheet#showDetail"
-              data-highlights-sheet-id-param="<%= @highlights_object[0].id %>"></i>
+              data-navigate-target="nextIcon"></i>
           </div>
         </div>
       <% end %>
