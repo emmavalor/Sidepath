@@ -35,6 +35,7 @@
   </div>
 
   <div id="map"></div>
+  <div class="initial-route" data-map-target="initialRoute">la</div>
 
   <div class="nav-sheet">
     <div class="path-home" tabindex="0" aria-label="Back to home">
@@ -53,13 +54,9 @@
     </div>
 
     <div class="card-container" data-controller="edit-path" data-edit-path-method-value="<%= @path.kind %>">
-      <%= link_to path_path(@shorter_path), :class => "shorter card-duration", data: { edit_path_target: "shorter" } do %>
-          <p>Shortest</p>
-      <% end %>
+      <%= link_to "Shortest", path_path(@shorter_path), :class => "shorter card-duration", data: { edit_path_target: "shorter" } %>
 
-      <%= link_to path_path(@recommended_path), :class => "recommended card-duration", data: { edit_path_target: "recommended" } do  %>
-          <p>Recommended</p>
-      <% end %>
+      <%= link_to "Recommended", path_path(@recommended_path), :class => "recommended card-duration", data: { edit_path_target: "recommended" } %>
     </div>
 
     <%= link_to edit_path_path(@path), :class => "path-btn btn btn-outline" do %>

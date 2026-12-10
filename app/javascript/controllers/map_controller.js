@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["startAddress", "endAddress", "pathData"]
+  static targets = ["startAddress", "endAddress", "pathData", "initialRoute"]
   static values = { highlights: Array,
                     highlightPoints: Array                  }
 
@@ -166,6 +166,14 @@ export default class extends Controller {
       geometry: data.geometry
     };
 
+    if (!this.initial_route) {
+      this.initial_route = data;
+    }
+
+    if (routeId === "route-direct") {
+      this.addInitialRouteMarker(data);
+    }
+
     if (this.map.getSource(routeId)) {
       this.map.getSource(routeId).setData(geojson);
     } else {
@@ -200,11 +208,18 @@ export default class extends Controller {
       padding: 50
     });
 
-    // Get route duration and distance
+     // Get initial route duration and distance
+    const initial_duration = Math.round(this.initial_route.duration / 60);
+    const initial_distance = (this.initial_route.distance / 1000).toFixed(1);
+
+    // Get route with waypoints duration and distance
     const duration = Math.round(data.duration / 60);
     const distance = (data.distance / 1000).toFixed(1);
 
-    // Display route information
+    // Display initial route informations
+    this.initialRouteTarget.textContent = `${initial_duration} min - ${initial_distance} km`
+
+    // Display route with waypoints informations
     this.pathDataTarget.innerHTML = `<div class="path-data">
                                       <i class="fa-solid fa-clock"></i>
                                       <p>${duration} min</p>
@@ -215,25 +230,13 @@ export default class extends Controller {
                                     </div>`;
   }
 
-  addMainMarkers(start, end) {
-    // Marqueur Départ (Vert)
-    new mapboxgl.Marker({ color: '#10B981' })
-      .setLngLat(start)
-      .addTo(this.map);
-
-    // Marqueur Arrivée (Rouge)
-    new mapboxgl.Marker({ color: '#EF4444' })
-      .setLngLat(end)
-      .addTo(this.map);
-  }
-
+  // Map Instructions
   displayInstructions(steps) {
     this.steps = steps;
     this.currentStep = 0;
 
     this.showInstruction();
   }
-
 
   showInstruction() {
     const step = this.steps[this.currentStep];
@@ -269,10 +272,7 @@ export default class extends Controller {
     }
   }
 
-    // =========================================
-  // Secret Markers
-  // =========================================
-
+  // Add Markers
   addSecretMarkers(secrets) {
     secrets.forEach((secret) => {
       const markerElement = document.createElement("div");
@@ -288,10 +288,6 @@ export default class extends Controller {
         .addTo(this.map);
     });
   }
-
-  // =========================================
-  // Highlight Markers
-  // =========================================
 
   addHighlightMarkers(highlights) {
     const categoryIcons = {
@@ -335,5 +331,32 @@ export default class extends Controller {
         .setLngLat([highlight.longitude, highlight.latitude])
         .addTo(this.map);
     });
+  }
+
+  addMainMarkers(start, end) {
+    // Marqueur Départ (Vert)
+    new mapboxgl.Marker({ color: '#10B981' })
+      .setLngLat(start)
+      .addTo(this.map);
+
+    // Marqueur Arrivée (Rouge)
+    new mapboxgl.Marker({ color: '#EF4444' })
+      .setLngLat(end)
+      .addTo(this.map);
+  }
+
+  addInitialRouteMarker(route) {
+    const coordinates = route.geometry.coordinates;
+
+    // Récupère le point situé au milieu du tracé
+    const middleIndex = Math.floor(coordinates.length / 2);
+    const middleCoordinate = coordinates[middleIndex];
+
+    this.initialRouteMarker = new mapboxgl.Marker({
+      element: this.initialRouteTarget,
+      anchor: "center"
+    })
+      .setLngLat(middleCoordinate)
+      .addTo(this.map);
   }
 }
