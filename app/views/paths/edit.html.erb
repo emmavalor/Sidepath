@@ -26,6 +26,7 @@
                 <% end %>
               </h5>
               <p>
+                <i class="fa-solid <%= point.categories.first&.icon || "fa-location-dot" %>"></i>
                 <%= point.categories.first&.name || "Other" %>
               </p>
             </div>
