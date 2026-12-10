@@ -206,15 +206,13 @@ export default class extends Controller {
 
     // Display route information
     this.pathDataTarget.innerHTML = `<div class="path-data">
-                                      <i class="fa-regular fa-clock"></i>
+                                      <i class="fa-solid fa-clock"></i>
                                       <p>${duration} min</p>
                                     </div>
-                                    <span> • </span>
                                     <div class="path-data">
                                       <i class="fa-solid fa-route"></i>
                                       <p>${distance} km </p>
-                                    </div>
-                                    <span> • </span>`;
+                                    </div>`;
   }
 
   addMainMarkers(start, end) {
