@@ -46,21 +46,27 @@
            data-navigate-target="pathData"></p>
       </div>
 
-            <div class="nav-sheet_next"
-           data-handle-target="navNext">
-        <div class="next-highlight"
-             data-action="pointerup->highlights-sheet#showDetail"
-             data-highlights-sheet-id-param="<%= @highlights_object[0].id %>">
-          <img src="<%= @highlights_object[0].image_url %>" alt="<%= @highlights_object[0].name %>">
-          <div>
-            <p class="small">Next highlight</p>
-            <p class="strong"><%= @highlights_object[0].name %></p>
-            <%# Next Highlight duration and distance %>
-            <span data-navigate-target="next">≈ 6 min · 450 m</span>
+      <% if @highlights_object.any? %>
+        <div class="nav-sheet_next"
+            data-handle-target="navNext"
+            data-navigate-target="nextCard">
+          <div class="next-highlight">
+            <img src="<%= @highlights_object[0].image_url %>"
+                alt="<%= @highlights_object[0].name %>"
+                data-navigate-target="nextImage">
+            <div>
+              <p class="small">Next highlight</p>
+              <p class="strong" data-navigate-target="nextName"><%= @highlights_object[0].name %></p>
+              <%# Next Highlight duration and distance %>
+              <span data-navigate-target="next">≈ 6 min · 450 m</span>
+            </div>
+            <i class="fa-solid fa-chevron-right"
+              data-navigate-target="nextIcon"
+              data-action="click->highlights-sheet#showDetail"
+              data-highlights-sheet-id-param="<%= @highlights_object[0].id %>"></i>
           </div>
-          <i class="fa-solid fa-chevron-right"></i>
         </div>
-      </div>
+      <% end %>
 
       <div class="nav-sheet_progress">
         <div class="nav-sheet_progress-bar"
