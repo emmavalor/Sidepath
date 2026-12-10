@@ -39,7 +39,7 @@
           </div>
 
           <%# Petite version du highlight, qui remonte quand on clique sur l'œil %>
-          <div id="point_<%= point.id %>_popup" class="customise-popup" popover="manual">
+          <div id="point_<%= point.id %>_popup" class="customise-popup" popover>
             <article class="highlight-small">
               <% if point.image_url.present? %>
                 <img src="<%= point.image_url %>" alt="<%= point.name %>">
