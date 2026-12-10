@@ -13,8 +13,21 @@
           <div class="highlight-selected">
             <img src="<%= point.image_url %>" alt="<%= point.name %>">
             <div>
-              <h5><%= point.name.split("(").first.strip %></h5>
-              <p><%= point.categories.first&.name || "Other" %></p>
+              <h5>
+                <%= point.name.split("(").first.strip %>
+                <% if point.admin_recommendation? %>
+                  <span class="top-highlight-icon top-highlight-icon--admin">
+                    <i class="fa-solid fa-heart"></i>
+                  </span>
+                <% elsif point.rating.to_f > 4.5 %>
+                  <span class="top-highlight-icon">
+                    <i class="fa-solid fa-star"></i>
+                  </span>
+                <% end %>
+              </h5>
+              <p>
+                <%= point.categories.first&.name || "Other" %>
+              </p>
             </div>
             <button type="button" class="btn-see-more" aria-label="See more"
                     popovertarget="point_<%= point.id %>_popup">
@@ -29,6 +42,17 @@
             <article class="highlight-small">
               <% if point.image_url.present? %>
                 <img src="<%= point.image_url %>" alt="<%= point.name %>">
+              <% end %>
+             <% if point.admin_recommendation? %>
+                <span class="tag--admin-recommendation">
+                  <i class="fa-solid fa-heart"></i>
+                  Recommended by SidePath
+                </span>
+              <% elsif point.rating.to_f > 4.5 %>
+                <span class="tag--top-highlight">
+                  <i class="fa-solid fa-star"></i>
+                  Top highlight
+                </span>
               <% end %>
               <h4><%= point.name %></h4>
               <p class="highlight-category">
