@@ -582,9 +582,9 @@ body {
 }
 
 // Position = tip of the pin (percent of the image). Mobile values:
-.home-pin--1 { --x: 12%;   --y: 50%;   --size: 50px; }
-.home-pin--2 { --x: 47.8%; --y: 52.5%; --size: 36px; }   // on top of the church spire
-.home-pin--3 { --x: 30%;   --y: 54.5%;   --size: 20px; }   // in the background
+.home-pin--1 { --x: 12%;   --y: 51.2%;   --size: 50px; }
+.home-pin--2 { --x: 47.8%; --y: 53.5%; --size: 36px; }   // on top of the church spire
+.home-pin--3 { --x: 30%;   --y: 54.5%;   --size: 20px; }     // in the background
 
 .home-pin {
   position: absolute;
