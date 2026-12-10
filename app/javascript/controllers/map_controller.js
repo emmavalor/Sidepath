@@ -114,7 +114,7 @@ export default class extends Controller {
                 `<article class="highlight-on-map">
                   ${point.image_url ? `<img src="${point.image_url}" alt="" onerror="this.remove()">` : ""}
                   <div>
-                    <h4>${point.name}</h4>
+                    <h4>${point.name.split('(').first.strip}</h4>
                     <p>${point.category}</p>
                   </div>
                 </article>`
