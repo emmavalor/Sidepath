@@ -16,6 +16,8 @@ body {
 }
 
 
+
+
 /* ========================================
    PAGE LAYOUT
 ======================================== */
@@ -54,10 +56,10 @@ body {
   }
 
   // Slogan
-  h3 {
+  h2 {
     margin: 0;
     color: $text;
-    font-size: 29px;
+    font-size: 25px;
     font-weight: 700;
     line-height: 1.45;
   }
@@ -312,7 +314,7 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  margin-top: 24px;
+  margin-top: 0px;
   padding-bottom: 30px;
 
   p {
@@ -341,7 +343,7 @@ body {
   flex-direction: column;
 
   .auth-forgot-password {
-    margin-top: 28px;
+    margin-top: 14px;
     font-size: 13px;
     font-weight: 500;
   }
@@ -435,7 +437,7 @@ body {
 
     .home-logo {
       width: 200px;
-      margin-bottom: 30px;
+      margin-bottom: 22px;
     }
 
     h3 {
