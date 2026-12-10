@@ -463,7 +463,8 @@ export default class extends Controller {
       this.updateActiveInstruction();
 
       // Si l'utilisateur est arrivé à destination, on arrête le GPS
-      if (nextStep.maneuver.type === "arrive") {
+      // Seulement à la VRAIE arrivée (les highlights créent aussi des étapes "arrive")
+      if (nextStep.maneuver.type === "arrive" && nextIndex === this.steps.length - 1) {
         this.stopGPS();
       }
     }
