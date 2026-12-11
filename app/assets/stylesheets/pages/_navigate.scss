@@ -95,6 +95,17 @@
   margin-top: 16px;
 }
 
+.waypoints-route {
+  z-index: 100;
+  padding: 6px 12px;
+  background-color: $primary;
+  border-radius: 50px;
+  color: $bg-light;
+  box-shadow: $shadow-card;
+  margin-top: 8px;
+  margin-left: -35px;
+}
+
 .nav-recenter {
   position: absolute;
   top: -50px;
