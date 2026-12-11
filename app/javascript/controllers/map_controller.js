@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["startAddress", "endAddress", "pathData", "initialRoute"]
+  static targets = ["startAddress", "endAddress", "pathData", "initialRoute", "waypointsRoute"]
   static values = { highlights: Array,
                     highlightPoints: Array                  }
 
@@ -170,9 +170,7 @@ export default class extends Controller {
       this.initial_route = data;
     }
 
-    if (routeId === "route-direct") {
-      this.addInitialRouteMarker(data);
-    }
+    this.addDurationRouteMarker(data, routeId);
 
     if (this.map.getSource(routeId)) {
       this.map.getSource(routeId).setData(geojson);
@@ -218,14 +216,11 @@ export default class extends Controller {
     const distance = (data.distance / 1000).toFixed(1);
 
     // Display initial route informations
-    this.initialRouteTarget.textContent = `${initial_duration} min - ${initial_distance} km`
+    this.initialRouteTarget.textContent = `${initial_duration} min`
+    this.waypointsRouteTarget.textContent = `${duration} min`
 
     // Display route with waypoints informations
     this.pathDataTarget.innerHTML = `<div class="path-data">
-                                      <i class="fa-solid fa-clock"></i>
-                                      <p>${duration} min</p>
-                                    </div>
-                                    <div class="path-data">
                                       <i class="fa-solid fa-route"></i>
                                       <p>${distance} km </p>
                                     </div>`;
@@ -346,18 +341,28 @@ export default class extends Controller {
       .addTo(this.map);
   }
 
-  addInitialRouteMarker(route) {
+  addDurationRouteMarker(route, routeId) {
     const coordinates = route.geometry.coordinates;
 
     // Récupère le point situé au milieu du tracé
     const middleIndex = Math.floor(coordinates.length / 2);
     const middleCoordinate = coordinates[middleIndex];
 
-    this.initialRouteMarker = new mapboxgl.Marker({
-      element: this.initialRouteTarget,
-      anchor: "center"
-    })
-      .setLngLat(middleCoordinate)
-      .addTo(this.map);
+    if (routeId === "route-direct") {
+      this.initialRouteMarker = new mapboxgl.Marker({
+        element: this.initialRouteTarget,
+        anchor: "center"
+      })
+        .setLngLat(middleCoordinate)
+        .addTo(this.map);
+    } else {
+      this.waypointsRouteMarker = new mapboxgl.Marker({
+        element: this.waypointsRouteTarget,
+        anchor: "center"
+      })
+        .setLngLat(middleCoordinate)
+        .addTo(this.map);
+    }
+
   }
 }
