@@ -1,8 +1,8 @@
 [
   {
     "id": 1233,
-    "name": "The Louvre Palace",
-    "description": "Welcome to the historic heart of the kings of France, in the vast Cour Napoléon of the Louvre Palace, dominated by the iconic glass-and-metal Pyramid!\nInaugurated in 1989 and designed by the Chinese-American architect Ieoh Ming Pei, this bold, 21-meter-tall structure is composed of 603 perfectly transparent glass rhombuses and 70 triangles.\nAccess to the outdoor courtyard is completely free and open to the public: take the time to stroll around the reflecting pools, which mirror both the contemporary pyramid and the palace’s Renaissance and classical facades.\nObserve the striking contrast between the geometric precision of the glass and the pavilions richly adorned with statues, pediments, and columns built over the centuries by Francis I, Louis XIV, and Napoleon III.\nThis is also where Paris’s Historic Axis begins—that perfectly aligned, monumental vista that stretches all the way to the Grande Arche in La Défense.\nWhether you visit during the day or at dusk when the pyramid is illuminated, this free architectural spectacle ranks among the most spectacular in the world.\n\nTranslated with DeepL.com (free version)",
+    "name": "Le Palais du Louvre et sa Pyramide",
+    "description": "Bienvenue au cœur historique des rois de France, dans l'immense Cour Napoléon du palais du Louvre, dominée par l'iconique Pyramide de verre et de métal !\nInaugurée en 1989 et conçue par l'architecte sino-américain Ieoh Ming Pei, cette structure audacieuse de 21 mètres de haut est composée de 603 losanges et 70 triangles de verre parfaitement transparents.\nL'accès à la cour extérieure est entièrement libre et gratuit : prenez le temps de faire le tour des bassins qui reflètent à la fois la pyramide contemporaine et les façades Renaissance et classiques du palais.\nObservez le contraste saisissant entre la finesse géométrique du verre et les pavillons richement sculptés de statues, frontons et colonnes construits au fil des siècles par François Ier, Louis XIV et Napoléon III.\nC'est également ici que débute l'Axe historique de Paris, cette perspective monumentale parfaitement alignée qui file jusqu'à la Grande Arche de la Défense.\nQue vous veniez de jour ou à la tombée de la nuit lorsque la pyramide s'illumine, ce spectacle architectural gratuit compte parmi les plus grandioses au monde.",
     "address": "Cour Napoléon, 75001 Paris",
     "latitude": 48.861,
     "longitude": 2.3358,
@@ -67,12 +67,12 @@
   },
   {
     "id": 1237,
-    "name": "The Sainte-Chapelle (exterior view and the Palais de la Cité)",
-    "description": "In the heart of the Île de la Cité, within the historic walls of the Palais de la Cité, stands one of the purest masterpieces of Rayonnant Gothic architecture: the Sainte-Chapelle!\nCommissioned by King Saint Louis and completed in record time in 1248 to house the precious relics of Christ’s Passion—including the Crown of Thorns—it resembles a veritable stone reliquary.\nEven from the banks of the Seine or the vicinity of the Boulevard du Palais, without paying the admission fee, you can admire the extraordinary finesse of its exterior architecture.\nLook up at its slender cedar-wood spire covered in lead, rising to a height of 75 meters, as well as at its delicate buttresses topped with jagged pinnacles and expressive gargoyles.\nNotice how the stone walls seem to recede in favor of immense pointed-arch windows, a testament to the technical audacity of the medieval builders.\nThis regal silhouette has proudly dominated the historic heart of Paris for nearly eight centuries.",
+    "name": "La Sainte-Chapelle (vue extérieure et Palais de la Cité)",
+    "description": "Au cœur de l'île de la Cité, dans l'enceinte historique du Palais de la Cité, se dresse l'un des plus purs chefs-d'œuvre de l'architecture gothique rayonnante : la Sainte-Chapelle !\nCommandée par le roi Saint Louis et achevée en un temps record en 1248 pour abriter les précieuses reliques de la Passion du Christ, dont la Couronne d'épines, elle ressemble à un véritable reliquaire de pierre.\nMême depuis les quais de Seine ou les abords du boulevard du Palais sans franchir l'entrée payante, admirez la finesse extraordinaire de son architecture extérieure.\nLevez les yeux vers sa flèche élancée en bois de cèdre recouverte de plomb, culminant à 75 mètres de hauteur, ainsi que vers ses contreforts délicats surmontés de pinacles dentelés et de gargouilles expressives.\nRemarquez comment les murs de pierre semblent s'effacer au profit d'immenses verrières ogivales, témoignant de l'audace technique des bâtisseurs du Moyen Âge.\nCette silhouette royale domine fièrement le berceau historique de Paris depuis près de huit siècles.",
     "address": "10 Boulevard du Palais, 75001 Paris",
     "latitude": 48.8554,
     "longitude": 2.345,
-    "image_url": "https://www.franceguide.info/fr/wp-content/uploads/sites/20/paris-saint-chapelle-vitrail-hd.jpg",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sainte-Chapelle%20exterior,%20Paris.jpg",
     "kind": "highlight",
     "rating": 4.8,
     "admin_recommendation": false,
@@ -84,12 +84,12 @@
   },
   {
     "id": 1238,
-    "name": "La Conciergerie (facade facing the Quai de l'Horloge)",
-    "description": "Walk along the Quai de l'Horloge by the Seine to admire the impressive medieval silhouette of the Conciergerie, a major remnant of Paris’s first royal palace!\nBuilt in the 14th century under Philip the Fair, this Gothic fortress features massive towers with hipped roofs—the César Tower, the Argent Tower, and the Bonbec Tower—right on the riverbank.\nAt the corner of the Boulevard du Palais, don’t miss the Tour de l’Horloge, which houses the very first public clock installed in Paris in 1371 by King Charles V.\nAdmire its dial, sumptuously decorated in gold and azure, framed by two allegorical statues representing Law and Justice, sculpted by Germain Pilon.\nConverted into a state prison during the French Revolution, it was behind these thick walls that Marie-Antoinette, Danton, and Robespierre were held before being led to the scaffold.\nViewed from the Pont au Change or the riverbanks, this fortified façade offers a striking glimpse into medieval and revolutionary Paris.",
+    "name": "La Conciergerie (façade sur le Quai de l'Horloge)",
+    "description": "Longez le quai de l'Horloge le long de la Seine pour contempler la silhouette médiévale impressionnante de la Conciergerie, vestige majeur du premier palais royal de Paris !\nBâtie au XIVe siècle sous Philippe le Bel, cette forteresse gothique aligne ses tours massives aux toits en poivrière — la tour César, la tour d'Argent et la tour Bonbec — directement au bord du fleuve.\nÀ l'angle du boulevard du Palais, ne manquez pas la tour de l'Horloge, qui abrite la toute première horloge publique installée à Paris en 1371 par le roi Charles V.\nAdmirez son cadran somptueusement décoré d'or et d'azur, encadré par deux statues allégoriques représentant la Loi et la Justice sculptées par Germain Pilon.\nDevenue prison d'État sous la Révolution française, c'est derrière ces murs épais que furent détenus Marie-Antoinette, Danton et Robespierre avant d'être conduits à l'échafaud.\nVue depuis le pont au Change ou les quais, cette façade fortifiée offre une plongée saisissante dans le Paris médiéval et révolutionnaire.",
     "address": "2 Boulevard du Palais, 75001 Paris",
     "latitude": 48.8562,
     "longitude": 2.3455,
-    "image_url": "https://www.pariszigzag.fr/wp-content/uploads/2017/08/conciergerie-palais-seine-paris-zigzag-scaled.jpeg",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Conciergerie,%20Paris.jpg",
     "kind": "highlight",
     "rating": 3.6,
     "admin_recommendation": false,
@@ -100,12 +100,12 @@
   },
   {
     "id": 1239,
-    "name": "The Pont Neuf (and the Square du Vert-Galant)",
-    "description": "Despite its misleading name, the Pont Neuf is indeed the oldest stone bridge still standing in Paris, inaugurated in 1607 by King Henry IV!\nConnecting the two banks of the Seine and resting on the western tip of the Île de la Cité, it was revolutionary for its time: it was the first Parisian bridge without houses, offering an unobstructed view of the river and featuring sidewalks to protect pedestrians from the mud.\nLean over the parapet to admire the 381 carved stone mascarons that adorn the cornice: each depicts the grimacing or grotesque face of an ancient deity or a satyr, and no two are alike!\nIn the center of the bridge stands the bronze equestrian statue of Henry IV, the famous “Vert-Galant,” in front of which a staircase descends to the charming Vert-Galant Square at the tip of the island.\nFrom this natural viewpoint at water level, the panoramic view of the Louvre and the Institut de France is simply magical.",
+    "name": "Le Pont Neuf (et le Square du Vert-Galant)",
+    "description": "Malgré son nom trompeur, le Pont Neuf est bel et bien le plus ancien pont de pierre encore debout à Paris, inauguré en 1607 par le roi Henri IV !\nReliant les deux rives de la Seine en s'appuyant sur la pointe occidentale de l'île de la Cité, il fut révolutionnaire pour son époque : c'était le premier pont parisien dépourvu de maisons, offrant ainsi une vue dégagée sur le fleuve et doté de trottoirs pour protéger les piétons de la boue.\nPenchez-vous au-dessus du parapet pour admirer les 381 mascarons en pierre sculptée qui ornent la corniche : chacun représente le visage grimaçant ou grotesque d'une divinité antique ou d'un satyre, tous différents les uns des autres !\nAu centre du pont trône la statue équestre en bronze d'Henri IV, le célèbre « Vert-Galant », devant laquelle descend un escalier menant au charmant square du Vert-Galant à la pointe de l'île.\nDepuis ce belvédère naturel au ras de l'eau, la vue panoramique sur le Louvre et l'Institut de France est tout simplement magique.",
     "address": "Pont Neuf, 75001 Paris",
     "latitude": 48.8571,
     "longitude": 2.3414,
-    "image_url": "https://www.franceguide.info/fr/wp-content/uploads/sites/20/paris-pont-neuf-hd.jpg",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pont%20Neuf,%20Paris.jpg",
     "kind": "highlight",
     "rating": 4.6,
     "admin_recommendation": false,
@@ -391,8 +391,8 @@
   },
   {
     "id": 1257,
-    "name": "Enfants Rouges Market",
-    "description": "Hidden behind the unassuming entrance at 39 Rue de Bretagne lies Paris’s oldest covered market: the legendary Marché des Enfants Rouges!\nFounded in 1615 during the reign of Louis XIII, it takes its unusual name from a former neighboring hospice whose orphans wore red uniforms, a symbol of Christian charity.\nBeneath its old wooden beams and weathered glass roofs, this site—designated a historic monument—exudes a friendly, gourmet, and decidedly village-like atmosphere.\nStroll freely among the colorful stalls of fresh flowers, organic fruits and vegetables, and the bustling food counters offering cuisines from around the world, from Moroccan tagine to Japanese bento boxes. The cheerful hubbub of Haut-Marais regulars grabbing a quick bite creates a scene of authentic and warm Parisian life.\nUnfortunately, the market was severely damaged by a fire in October 2026.",
+    "name": "Marché des Enfants Rouges",
+    "description": "Derrière le porche discret du 39 rue de Bretagne se cache le plus ancien marché couvert de Paris : le légendaire Marché des Enfants Rouges !\nCréé en 1615 sous le règne de Louis XIII, il tire son nom insolite d'un ancien hospice voisin dont les orphelins portaient des uniformes de couleur rouge, symbole de la charité chrétienne.\nSous ses vieilles charpentes en bois et ses verrières patinées par le temps, ce lieu classé monument historique dégage une atmosphère conviviale, gourmande et résolument villageoise.\nFlânez librement entre les étals colorés de fleurs fraîches, de fruits et légumes biologiques et les comptoirs animés proposant des cuisines du monde entier, du tajine marocain aux bentos japonais. Le brouhaha joyeux des habitués du Haut-Marais attablés sur le pouce crée une scène de vie parisienne authentique et chaleureuse.\nLe marché a malheureusement été fortement endommagé pas un incendie en octobre 2026. ",
     "address": "39 Rue de Bretagne, 75003 Paris",
     "latitude": 48.8628,
     "longitude": 2.3621,
@@ -424,7 +424,7 @@
   {
     "id": 1259,
     "name": "Square du Temple – Elie Wiesel",
-    "description": "Treat yourself to a peaceful break in the heart of the Square du Temple, one of the capital’s most romantic and historic parks!\nDesigned in 1857 by Jean-Charles Alphand during the Second Empire, this English-style garden stands on the exact site of the former Tour du Temple, the grim medieval fortress where the royal family of Louis XVI and Marie Antoinette was imprisoned during the French Revolution.\nToday, all traces of this prison have vanished, giving way to a peaceful and refined green oasis, freely accessible to all.\nStroll around its charming pond, featuring an artificial waterfall fed by groundwater, an elegant bandstand, and more than two hundred species of rare trees, including a majestic, century-old ginkgo biloba.\nWith local families, chess players, and contemplative strollers, this garden offers a taste of the good life in the heart of the Haut-Marais.",
+    "description": "Accordez-vous une pause bucolique au cœur du Square du Temple, l'un des parcs les plus romantiques et chargés d'histoire de la capitale !\nAménagé en 1857 par Jean-Charles Alphand sous le Second Empire, ce jardin à l'anglaise occupe le site exact de l'ancienne tour du Temple, la sinistre forteresse médiévale où fut emprisonnée la famille royale de Louis XVI et Marie-Antoinette durant la Révolution française.\nAujourd'hui, toute trace de cette prison a disparu pour laisser place à un écrin de verdure paisible et raffiné, librement accessible à tous.\nFlânez autour de son charmant plan d'eau agrémenté d'une cascade artificielle alimentée par la nappe phréatique, d'un kiosque à musique élégant et de plus de deux cents essences d'arbres rares, dont un majestueux ginkgo biloba centenaire.\nEntre familles du quartier, joueurs d'échecs et promeneurs contemplatifs, ce jardin offre un concentré de douceur de vivre au cœur du Haut-Marais.",
     "address": "64 Rue de Bretagne, 75003 Paris",
     "latitude": 48.864352,
     "longitude": 2.360906,
@@ -473,14 +473,14 @@
   },
   {
     "id": 1262,
-    "name": "Anne Frank Garden",
-    "description": "At the end of Impasse Berthaud, just a stone’s throw from the Pompidou Center, lies a intimate and poignant oasis of greenery: the Anne Frank Garden!\nLocated on the site of the former private garden of the Hôtel Saint-Aignan—which now houses the Museum of Jewish Art and History—this secret garden can be explored for free by following a discreet path.\nIn the center of the lawn stands a young white chestnut tree grafted directly from the famous tree in Amsterdam that Anne Frank used to gaze at from the window of her secret hiding place and which she fondly described in her diary.\nThe garden is divided into several charming areas: an orchard planted with apple and cherry trees, an educational vegetable garden, a vine-covered trellis, and a shaded arbor perfect for reading and contemplation.\nCompletely sheltered from the noise of the city, this place, steeped in memory and hope, offers a peaceful and moving respite in the heart of the 3rd arrondissement.",
+    "name": "Jardin Anne-Frank",
+    "description": "Au fond de l'impasse Berthaud, à deux pas du Centre Pompidou, se cache un écrin de verdure intime et poignant : le Jardin Anne-Frank !\nAménagé sur l'ancien jardin privé de l'hôtel Saint-Aignan qui abrite aujourd'hui le musée d'Art et d'Histoire du Judaïsme, ce parc secret se découvre gratuitement en suivant un passage discret.\nAu centre de la pelouse trône un jeune marronnier blanc greffé directement à partir du célèbre arbre d'Amsterdam qu'Anne Frank contemplait depuis la fenêtre de sa cachette secrète et qu'elle évoquait avec tendresse dans son journal.\nLe jardin s'organise en plusieurs espaces charmants : un verger planté de pommiers et de cerisiers, un potager pédagogique, une treille couverte de vigne et une tonnelle ombragée propice à la lecture et au recueillement.\nÀ l'abri total du bruit de la ville, ce lieu chargé de mémoire et d'espérance offre une halte paisible et émouvante au cœur du 3ème arrondissement.",
     "address": "14 Impasse Berthaud, 75003 Paris",
-    "latitude": 48.8617,
-    "longitude": 2.3547,
+    "latitude": 48.861403,
+    "longitude": 2.354259,
     "image_url": "https://cdn.paris.fr/eqpts-prod/2026/03/20/65e172ee2496ef742c78a202c23bd086.jpg",
-    "kind": "highlight",
-    "rating": 3.7,
+    "kind": "secret",
+    "rating": 0.0,
     "admin_recommendation": false,
     "categories": [
       "Nature",
@@ -523,8 +523,8 @@
   },
   {
     "id": 1265,
-    "name": "Centre Pompidou (and Place Georges-Pompidou)",
-    "description": "In the heart of the Beaubourg neighborhood stands an architectural statement that caused a scandal when it opened in 1977 before becoming a global icon: the Centre Pompidou!\nDesigned by architects Renzo Piano and Richard Rogers, this revolutionary building literally turns architecture inside out by exposing its entire load-bearing structure and utility systems on the exterior.\nFrom the vast sloping plaza, always bustling with street performers, take in the famous color-coded system of its giant pipes: blue for air conditioning, green for water, yellow for electricity, and red for pedestrian traffic—including the iconic outdoor escalator nicknamed “the caterpillar.”\nRight next door, don’t miss the cheerful Stravinsky Fountain with its sixteen colorful, animated sculptures by Niki de Saint Phalle and Jean Tinguely.\nA striking architectural and artistic spectacle, freely visible from the esplanade.",
+    "name": "Centre Pompidou (et la Place Georges-Pompidou)",
+    "description": "Au cœur du quartier Beaubourg surgit un manifeste architectural qui fit scandale lors de son inauguration en 1977 avant de devenir une icône mondiale : le Centre Pompidou !\nConçu par les architectes Renzo Piano et Richard Rogers, ce bâtiment révolutionnaire retourne littéralement l'architecture comme un gant en rejetant toute sa structure porteuse et ses réseaux techniques à l'extérieur.\nDepuis la vaste place inclinée toujours animée par les artistes de rue, observez le code couleur célèbre de ses tuyaux géants : bleu pour la climatisation, vert pour l'eau, jaune pour l'électricité et rouge pour la circulation des personnes, dont l'iconique escalier mécanique extérieur surnommé « la chenille ».\nJuste à côté, ne manquez pas la joyeuse fontaine Stravinsky aux seize sculptures colorées et animées signées Niki de Saint Phalle et Jean Tinguely.\nUn spectacle architectural et artistique détonnant, librement visible depuis l'esplanade.",
     "address": "Place Georges-Pompidou, 75004 Paris",
     "latitude": 48.860682,
     "longitude": 2.352031,
@@ -641,8 +641,8 @@
   },
   {
     "id": 1272,
-    "name": "Saint-Jacques Tower",
-    "description": "In the center of a lush square bordering Rue de Rivoli stands a solitary Flamboyant Gothic tower of breathtaking elegance, reaching toward the sky: the Saint-Jacques Tower!\nBuilt between 1509 and 1523, this 54-meter-tall tower is the sole remnant of the former Saint-Jacques-de-la-Boucherie Church, a historic gathering place for pilgrims en route to Santiago de Compostela, which was demolished during the French Revolution.\nFeel free to stroll around its base in the square to admire the incredible richness of its intricate stonework, its expressive gargoyles, and its carved niches.\nBeneath the arch on the ground floor stands a statue of the scholar Blaise Pascal, who used this tower in the 17th century to conduct his famous experiments on the weight of air.\nAt the top of the balustrade stand the monumental statues representing the symbols of the four evangelists—the angel, the lion, the bull, and the eagle—surrounding Saint James.\nA masterpiece of Gothic verticality that can be admired for free in the open air.",
+    "name": "Tour Saint-Jacques",
+    "description": "Au centre d'un square verdoyant bordant la rue de Rivoli se dresse seule vers le ciel une tour gothique flamboyante d'une finesse vertigineuse : la Tour Saint-Jacques !\nÉrigée entre 1509 et 1523, cette tour haute de 54 mètres est l'unique vestige de l'ancienne église Saint-Jacques-de-la-Boucherie, point de rassemblement historique des pèlerins en route vers Saint-Jacques-de-Compostelle et démolie sous la Révolution.\nPromenez-vous librement autour de sa base dans le square pour admirer la richesse incroyable de sa dentelle de pierre, ses gargouilles expressives et ses niches sculptées.\nSous l'arche du rez-de-chaussée trône la statue du savant Blaise Pascal, qui utilisa cette tour au XVIIe siècle pour mener ses célèbres expériences sur la pesanteur de l'air.\nAu sommet de la balustrade veillent les statues monumentales des symboles des quatre évangélistes : l'ange, le lion, le taureau et l'aigle entourant saint Jacques.\nUn chef-d'œuvre de verticalité gothique à admirer gratuitement au grand air.",
     "address": "Square de la Tour Saint-Jacques, 75004 Paris",
     "latitude": 48.858,
     "longitude": 2.3489,
@@ -898,7 +898,7 @@
     "image_url": "https://www.parisseine.com/wp-content/uploads/2022/07/Pont-des-arts-Paris-Seine.jpg",
     "kind": "highlight",
     "rating": 3.7,
-    "admin_recommendation": false,
+    "admin_recommendation": true,
     "categories": [
       "Architecture",
       "Art",
@@ -1686,7 +1686,7 @@
   {
     "id": 1335,
     "name": "Atelier des Lumières",
-    "description": "Here we are at 38 Rue Saint-Maur, in front of one of the neighborhood’s most fascinating cultural venues, nestled in a former 19th-century iron foundry.\nFounded in 1835 by the Plichon brothers, this iron foundry once produced metal parts for railroads and the navy before closing its doors in 2000.\nLooking at its simple, industrial facade of brick and stone, it’s hard to imagine the digital magic taking place behind these walls!\nSince 2018, the building has housed Paris’s very first digital art center, where masterpieces from art history are projected from floor to ceiling onto ten-meter-high walls.\nEven from the street, this building perfectly reflects the industrial and metallurgical past that shaped the identity of the 11th arrondissement.\nNotice the wide entrances, once designed to accommodate carts loaded with cast iron and steel.\nThe Rue Saint-Maur around you has managed to preserve this workshop atmosphere, now blending contemporary artisans, independent galleries, and gourmet spots.\nIt’s a must-see stop for understanding how Paris is reinventing its industrial heritage without ever erasing its architectural memory.",
+    "description": "Nous voici au 38 rue Saint-Maur, devant l'un des lieux culturels les plus fascinants du quartier, niché dans une ancienne fonderie du XIXe siècle.\nFondée en 1835 par les frères Plichon, cette fonderie de fer produisait jadis des pièces métalliques pour les chemins de fer et la marine avant de fermer ses portes en 2000.\nEn observant sa façade industrielle sobre en briques et en pierre, difficile d'imaginer la magie numérique qui opère derrière ces murs !\nDepuis 2018, l'édifice abrite le tout premier centre d'art numérique de Paris, où des chefs-d'œuvre de l'histoire de l'art sont projetés du sol au plafond sur des murs de dix mètres de haut.\nMême depuis la rue, ce bâtiment témoigne parfaitement du passé ouvrier et métallurgique qui a forgé l'identité du 11ème arrondissement.\nRemarquez les larges accès pensés autrefois pour le passage des charrettes chargées de fonte et d'acier.\nLa rue Saint-Maur autour de vous a su conserver cet esprit d'atelier, mêlant aujourd'hui artisans contemporains, galeries indépendantes et adresses gourmandes.\nC'est une étape incontournable pour comprendre comment Paris réinvente son patrimoine industriel sans jamais en effacer la mémoire architecturale.",
     "address": "38 Rue Saint-Maur, 75011 Paris",
     "latitude": 48.8616,
     "longitude": 2.3808,
@@ -1701,8 +1701,8 @@
   },
   {
     "id": 1336,
-    "name": "Bouglione Winter Circus",
-    "description": "Admire this architectural gem, unique in Europe: the Cirque d’Hiver Bouglione, which opened in 1852 under the name Cirque Napoléon!\nDesigned by the famous architect Jacques Ignace Hittorff—who also designed the Gare du Nord and the Place de la Concorde—this building is a twenty-sided polygon.\nTake a few minutes to walk around the exterior and examine its richly ornamented neoclassical façade.\nYou’ll discover elegant Corinthian columns, a sculpted frieze depicting ancient cavalcades, and bas-reliefs by James Pradier.\nThe building seems straight out of the Second Empire, a lavish era when all of Paris came to applaud acrobats and equestrians.\nIt was, in fact, under this dome that the acrobat Jules Léotard invented the flying trapeze in 1859, lending his name to the famous leotard!\nSince 1934, the legendary Bouglione family has presided over this temple of live performance, designated a historic monument.\nJust gazing at its majestic rotunda from Rue Amelot or Boulevard des Filles-du-Calvaire is well worth the detour.",
+    "name": "Cirque d'Hiver Bouglione",
+    "description": "Admirez ce joyau architectural unique en Europe : le Cirque d'Hiver Bouglione, inauguré en 1852 sous le nom de Cirque Napoléon !\nConçu par le célèbre architecte Jacques Ignace Hittorff, à qui l'on doit également la Gare du Nord et l'aménagement de la place de la Concorde, cet édifice est un polygone de vingt côtés.\nPrenez quelques minutes pour en faire le tour extérieur et détailler sa façade néoclassique richement ornée.\nVous y découvrirez d'élégantes colonnes corinthiennes, une frise sculptée représentant des cavalcades antiques et des bas-reliefs signés James Pradier.\nLe bâtiment semble tout droit sorti du Second Empire, époque fastueuse où le tout-Paris venait applaudir acrobates et écuyers.\nC'est d'ailleurs sous cette coupole que l'acrobate Jules Léotard inventa le trapèze volant en 1859, laissant son nom au célèbre justaucorps !\nDepuis 1934, la légendaire famille Bouglione veille sur ce temple du spectacle vivant, classé monument historique.\nRien que la contemplation de sa rotonde majestueuse depuis la rue Amelot ou le boulevard des Filles-du-Calvaire vaut largement le détour.",
     "address": "110 Rue Amelot, 75011 Paris",
     "latitude": 48.8632,
     "longitude": 2.3674,
@@ -1735,8 +1735,8 @@
   },
   {
     "id": 1338,
-    "name": "St. Ambrose Church",
-    "description": "As you walk up the wide Boulevard Voltaire, built during the Second Empire, you can’t miss the slender silhouette of the Church of Saint-Ambroise and its two spires, which rise nearly 70 meters high.\nBuilt between 1863 and 1868 by architect Théodore Ballu—famous for rebuilding Paris City Hall—it features an eclectic style that harmoniously blends Romanesque, Gothic, and Renaissance influences.\nTake the time to admire its monumental three-arched portal, crowned by a superb rose window and a gallery of finely carved arcades.\nThis church is closely linked to the dramatic history of the Paris Commune in 1871, during which it served as an ammunition depot and a meeting place for revolutionary clubs.\nThe lush square bordering the building offers the perfect vantage point to appreciate the balance of its proportions and the elegance of its octagonal bell towers.\nWhether you choose to push open its heavy doors to admire its stained-glass windows or simply gaze at it from the forecourt, it stands as a major architectural landmark in the neighborhood.",
+    "name": "Église Saint-Ambroise",
+    "description": "En remontant le large boulevard Voltaire percé sous le Second Empire, impossible de manquer la silhouette élancée de l'Église Saint-Ambroise et ses deux flèches culminant à près de 70 mètres.\nÉdifiée entre 1863 et 1868 par l'architecte Théodore Ballu — célèbre pour avoir reconstruit l'Hôtel de Ville de Paris — elle déploie un style éclectique mêlant harmonieusement influences romanes, gothiques et Renaissance.\nPrenez le temps d'observer son porche monumental à trois arcades, surmonté d'une superbe rosace et d'une galerie d'arcatures finement ciselées.\nCette église est intimement liée à l'histoire dramatique de la Commune de Paris en 1871, durant laquelle elle servit de dépôt de munitions et de lieu de réunion pour les clubs révolutionnaires.\nLe square verdoyant qui borde l'édifice offre un recul idéal pour apprécier l'équilibre de ses proportions et la finesse de ses clochers octogonaux.\nQue vous choisissiez de pousser ses lourdes portes pour admirer ses vitraux ou simplement de la contempler depuis le parvis, elle constitue un repère architectural majeur du quartier.",
     "address": "71 bis Boulevard Voltaire, 75011 Paris",
     "latitude": 48.861048,
     "longitude": 2.375536,
@@ -1783,7 +1783,7 @@
   {
     "id": 1341,
     "name": "Bataclan",
-    "description": "Let’s stop in front of 50 Boulevard Voltaire to admire the unique and colorful facade of the Bataclan, one of Paris’s most legendary performance venues.\nBuilt in 1864 by architect Charles Duval, this café-concert was named after “Ba-ta-clan,” a famous Chinese operetta composed by Jacques Offenbach.\nTake a close look at its original architecture: the façade proudly displays an exotic Chinese-inspired style—very much in vogue during the Second Empire—with its bright colors and oriental motifs.\nAlthough its original pagoda-style roof was lost during renovations in the 20th century, the building regained its vibrant colors during a faithful restoration in 2006.\nFrom Maurice Chevalier to Edith Piaf, and including some of the greatest legends of international rock such as Lou Reed and Jeff Buckley, artists of every generation have graced its stage.\nDesignated a historic monument, the Bataclan also remains a place of remembrance and resilience deeply rooted in the hearts of Parisians and music lovers alike.",
+    "description": "Arrêtons-nous devant le 50 boulevard Voltaire pour contempler la façade singulière et haute en couleur du Bataclan, l'une des salles de spectacle les plus mythiques de Paris.\nConstruit en 1864 par l'architecte Charles Duval, ce café-concert fut baptisé en référence à « Ba-ta-clan », une célèbre opérette chinoise composée par Jacques Offenbach.\nRegardez attentivement son architecture originale : la façade affiche fièrement un style chinoisant exotique, très en vogue sous le Second Empire, avec ses couleurs vives et ses motifs orientaux.\nBien que sa toiture en pagode d'origine ait disparu lors de transformations au XXe siècle, l'édifice a retrouvé ses teintes éclatantes lors d'une restauration fidèle en 2006.\nDe Maurice Chevalier à Edith Piaf, en passant par les plus grandes légendes du rock international comme Lou Reed ou Jeff Buckley, toutes les générations d'artistes ont foulé ses planches.\nClassé monument historique, le Bataclan demeure aussi un lieu de mémoire et de résilience profondément ancré dans le cœur des Parisiens et des amoureux de musique.",
     "address": "50 Boulevard Voltaire, 75011 Paris",
     "latitude": 48.863,
     "longitude": 2.3708,
@@ -1798,12 +1798,12 @@
   {
     "id": 1342,
     "name": "Café Charbon",
-    "description": "Welcome to Rue Oberkampf, the liveliest and most bohemian street in the 11th arrondissement, right in front of the neighborhood’s institution: the legendary Café Charbon!\nFounded in the late 19th century, at a time when the neighborhood was home to many “bougnats”—coal and wine merchants originally from Auvergne—this establishment has weathered the ages with panache.\nEven from the sidewalk, take a peek through its large picture windows to admire its miraculously preserved Belle Époque decor.\nYou’ll spot huge mirrors weathered by time, carved wood paneling, delicate murals, and sumptuous antique chandeliers that sparkle at nightfall.\nIt was this venue that, in the 1990s, sparked the festive and trendy revival of Rue Oberkampf, attracting artists, musicians, and night owls from around the world.\nIts terrace, bustling at all hours of the day and night, offers a prime vantage point for observing authentic, joyful, and cosmopolitan Parisian life.",
+    "description": "Bienvenue rue Oberkampf, l'artère la plus animée et bohème du 11ème arrondissement, devant l'institution du quartier : le légendaire Café Charbon !\nFondé à la fin du XIXe siècle, à l'époque où le quartier abritait de nombreux bougnats — ces marchands de charbon et de vin originaires d'Auvergne — cet établissement a su traverser les époques avec panache.\nMême depuis le trottoir, jetez un œil à travers ses grandes baies vitrées pour admirer son décor Belle Époque miraculeusement préservé.\nVous y apercevrez d'immenses miroirs piqués par le temps, des boiseries sculptées, des fresques murales délicates et de somptueux lustres anciens qui brillent à la tombée de la nuit.\nC'est ce lieu qui a lancé dans les années 1990 le renouveau festif et branché de la rue Oberkampf, attirant artistes, musiciens et noctambules du monde entier.\nSa terrasse animée à toute heure du jour et de la nuit offre un poste d'observation privilégié sur la vie parisienne authentique, joyeuse et cosmopolite.",
     "address": "109 Rue Oberkampf, 75011 Paris",
     "latitude": 48.865806,
     "longitude": 2.377872,
     "image_url": "https://www.lecafecharbon.fr/themes/cafe-charbon/img/bg-restaurant.jpg",
-    "kind": "highlight",
+    "kind": "secret",
     "rating": 3.4,
     "admin_recommendation": false,
     "categories": [
@@ -3366,12 +3366,12 @@
   },
   {
     "id": 1438,
-    "name": "The “Saint” removed from Rue Saint-Martin",
-    "description": "At the corner of Saint-Martin and de la Verrerie streets, take a close look at the stone: an old street name has been partially erased, causing the word “Saint” to disappear. This scar on the stone is linked to the upheavals of the Revolution and the effort to remove religious references from public spaces. It’s a tiny detail, almost invisible to passersby, yet it tells the story of a time when street names themselves became political issues.",
+    "name": "Le « Saint » effacé de la rue Saint-Martin",
+    "description": "À l'angle des rues Saint-Martin et de la Verrerie, observez attentivement la pierre : une ancienne inscription de rue a été partiellement effacée, laissant disparaître le mot « Saint ». Cette cicatrice dans la pierre est associée aux bouleversements révolutionnaires et à la volonté de supprimer les références religieuses dans l'espace public. Un détail minuscule, presque invisible pour les passants, qui raconte pourtant une période où les noms de rues devenaient eux-mêmes des enjeux politiques.",
     "address": "Angle rue Saint-Martin et rue de la Verrerie, 75001 Paris",
     "latitude": 48.8608,
     "longitude": 2.3514,
-    "image_url": "https://breves-histoire.fr/wp-content/uploads/2019/03/saint-efface-rue-saint-martin.jpg",
+    "image_url": "",
     "kind": "secret",
     "rating": 0.0,
     "admin_recommendation": false,
@@ -3446,9 +3446,9 @@
     "address": "37 rue de Richelieu, 75001 Paris",
     "latitude": 48.8663,
     "longitude": 2.3362,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fountain_Moliere_Paris.jpg",
+    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgTYOvAFrHAV98fhWEBnZmb1EJj63LhBK4KkTlc-l7UBOMneCyaIZbfxw&s=10",
     "kind": "secret",
-    "rating": null,
+    "rating": 0.0,
     "admin_recommendation": false,
     "categories": [
       "Literature"
@@ -3461,9 +3461,9 @@
     "address": "Galerie de Chartres, Jardin du Palais-Royal, 75001 Paris",
     "latitude": 48.8648,
     "longitude": 2.3374,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Canon_solaire_Palais_Royal_Paris.jpg",
+    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP35nMUTb5Fj4vvgnQZypy2T5YGewaqsRTTRtTu-k8HA&s=10",
     "kind": "secret",
-    "rating": null,
+    "rating": 0.0,
     "admin_recommendation": false,
     "categories": [
       "Science"
@@ -3621,12 +3621,12 @@
   },
   {
     "id": 1455,
-    "name": "The fortified gate of the Hôtel de Clisson",
-    "description": "At 58 Rue des Archives, two turrets flank a fortified gate that looks as though it belongs to a medieval castle. It is a remnant of the mansion of Olivier de Clisson, Constable of France, whose construction began in 1371. This entrance is considered one of the few examples of medieval private architecture still visible in Paris. Imagine that an aristocratic residence once stood here, long before the elegant townhouses of the Marais.",
+    "name": "La porte fortifiée de l'hôtel de Clisson",
+    "description": "Au 58 rue des Archives, deux tourelles encadrent une porte fortifiée qui semble appartenir à un château médiéval. C'est le vestige de l'hôtel particulier d'Olivier de Clisson, connétable de France, construit à partir de 1371. Cette entrée est considérée comme l'un des rares témoignages de l'architecture privée médiévale encore visibles à Paris. Imaginez qu'ici se trouvait autrefois une demeure aristocratique, bien avant les élégants hôtels particuliers du Marais.",
     "address": "58 rue des Archives, 75003 Paris",
     "latitude": 48.8619,
     "longitude": 2.358,
-    "image_url": "https://www.hotelparisjadore.com/blog/wp-content/uploads/2025/07/ChatGPT-Image-4-juil.-2025-17_20_06-1024x683.png",
+    "image_url": "https://secretparisien.com/wp-content/uploads/2026/08/1280px-HC3B4tel_Clisson_-_Paris_III_28FR7529_-_2025-04-04_-_2-480x340.jpg",
     "kind": "secret",
     "rating": 0.0,
     "admin_recommendation": false,
@@ -3636,12 +3636,12 @@
   },
   {
     "id": 1456,
-    "name": "The walls built by Philip Augustus behind the Hôtel de Saint-Aignan",
-    "description": "In the courtyard of the Hôtel de Saint-Aignan—now the Museum of Jewish Art and History—a fragment of Philip Augustus’s city wall lies hidden behind the buildings. This wall was built around 1200 to protect Paris. At that time, it surrounded a city much smaller than today’s. This remnant serves as a reminder that the Marais district was once located near the fortified boundary of the medieval capital.",
+    "name": "L'enceinte de Philippe Auguste derrière l'hôtel de Saint-Aignan",
+    "description": "Dans la cour de l'hôtel de Saint-Aignan, aujourd'hui musée d'Art et d'Histoire du Judaïsme, un fragment de l'enceinte de Philippe Auguste se cache derrière les bâtiments. Cette muraille fut construite autour de 1200 pour protéger Paris. Elle entourait alors une ville beaucoup plus petite que celle d'aujourd'hui. Le vestige rappelle que le Marais se trouvait autrefois à proximité de la limite fortifiée de la capitale médiévale.",
     "address": "71 rue du Temple, 75003 Paris",
     "latitude": 48.8615,
     "longitude": 2.3562,
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Old_Parisian_Walls_and_Shadows_2011.jpg/960px-Old_Parisian_Walls_and_Shadows_2011.jpg?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuHqXa3jwIgTH3Fvy3zl_GgV9qnNS2MuF39OKmsXhc1w&s=10",
     "kind": "secret",
     "rating": 0.0,
     "admin_recommendation": false,
@@ -3656,9 +3656,9 @@
     "address": "Impasse des Arbalétriers, 75003 Paris",
     "latitude": 48.8612,
     "longitude": 2.3598,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Impasse_des_Arbaletriers_Paris.jpg",
+    "image_url": "https://autour-de-paris.com/wp-content/uploads/2023/05/Lallee-des-Arbaletriers-au-debut-du-20e-siecle-par-Atget-@Musee-Carnavalet.jpg",
     "kind": "secret",
-    "rating": null,
+    "rating": 0.0,
     "admin_recommendation": false,
     "categories": [
       "Passage & Courtyard"
@@ -3716,9 +3716,9 @@
     "address": "5 rue de Thorigny, 75003 Paris",
     "latitude": 48.8599,
     "longitude": 2.3624,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_Sale_Paris_Musee_Picasso.jpg",
+    "image_url": "https://www.museepicassoparis.fr/wp-content/uploads/2026/06/Musee-Picasso-Voyez-Vous-Chloe-Vollmer-Lo-8699-2048x1366.jpg",
     "kind": "secret",
-    "rating": null,
+    "rating": 0.0,
     "admin_recommendation": false,
     "categories": [
       "Architecture"
@@ -4821,8 +4821,8 @@
   },
   {
     "id": 1536,
-    "name": "The City of the Fig Tree",
-    "description": "At 104 Rue Oberkampf, an unassuming entrance leads to a small alley lined with workshops and colorful facades. The Cité du Figuier retains the character of old artisanal Paris, with its low-rise buildings and inner courtyards. The fig tree that gives the neighborhood its name adds to its unique atmosphere. This area is primarily residential and private: admire it from the accessible walkway without entering the enclosed spaces.",
+    "name": "La Cité du Figuier",
+    "description": "Au 104 rue Oberkampf, une entrée discrète mène à une petite voie bordée d’ateliers et de façades colorées. La Cité du Figuier garde l’empreinte de l’ancien Paris artisanal, avec ses bâtiments bas et ses cours intérieures. Le figuier qui donne son nom à la cité participe à son atmosphère singulière. Ce lieu est principalement résidentiel et privé : admirez-le depuis le passage accessible, sans entrer dans les espaces fermés.",
     "address": "104 rue Oberkampf, 75011 Paris",
     "latitude": 48.865913,
     "longitude": 2.378563,
@@ -6261,8 +6261,8 @@
   },
   {
     "id": 1631,
-    "name": "The wooden cobblestones of the Passage Saint-Maur",
-    "description": "Stop in front of the porch at 81 Rue Saint-Maur and look down at the ground: you’re walking on one of the last remnants of a forgotten 19th-century urban revolution! Beneath this covered passageway, authentic wooden cobblestones remain, embedded in rectangles amid the stone. Starting in the 1860s, the City of Paris had certain streets paved with pine or oak planks to dampen the deafening clatter of horses’ hooves and iron-rimmed wheels on granite, but also to prevent the animals from slipping in rainy weather. Expensive to maintain and too slippery when wet, these surfaces have almost entirely disappeared from the capital. Even though the gate to this private passageway, lined with old half-timbered workshops, is closed on weekends, you can clearly make out this historical curiosity through the gate from the sidewalk.",
+    "name": "Les pavés en bois du Passage Saint-Maur",
+    "description": "Arrêtez-vous devant le porche du 81 rue Saint-Maur et baissez les yeux vers le sol : vous marchez sur l'un des derniers vestiges d'une révolution urbaine oubliée du XIXe siècle ! Sous ce passage couvert subsistent en effet d'authentiques pavés en bois, encastrés en rectangles au milieu de la pierre. À partir des années 1860, la Ville de Paris fit paver certaines artères en madriers de pin ou de chêne pour amortir le vacarme assourdissant des fers des chevaux et des roues cerclées de fer sur le granit, mais aussi pour empêcher les bêtes de glisser par temps de pluie. Coûteux à entretenir et trop glissants lorsqu'ils étaient humides, ces revêtements ont presque tous disparu de la capitale. Même si le portail de ce passage privé bordé d'anciens ateliers à pans de bois est fermé le week-end, on distingue parfaitement cette curiosité historique à travers la grille depuis le trottoir.",
     "address": "81 Rue Saint-Maur, 75011 Paris, France",
     "latitude": 48.863566,
     "longitude": 2.378048,
@@ -6395,6 +6395,22 @@
   },
   {
     "id": 1639,
+    "name": "Le poké était piégé",
+    "description": "Malgré sa façade colorée, l'enseigne Poke Up cache-t-elle un sombre secret ? Victor M, un habitué de ce restaurant, faillit s'étrangler avec bout de verre coupant trouvé dans son poké quotidien. Or il avait tenté de hacker le jeu concours proposé par l'enseigne la veille... Coïncidence, ou vengeance du propriétaire ? Le mystère reste entier. ",
+    "address": "143 Rue Oberkampf, 75011 Paris, France",
+    "latitude": 48.866665,
+    "longitude": 2.381079,
+    "image_url": "",
+    "kind": "secret",
+    "rating": 0.0,
+    "admin_recommendation": false,
+    "categories": [
+      "Food",
+      "Legend"
+    ]
+  },
+  {
+    "id": 1640,
     "name": "L'Église Saint-Joseph-des-Nations ",
     "description": "Au 161 rue Saint-Maur s'élève l'imposante silhouette en brique et pierre de l'Église Saint-Joseph-des-Nations, édifiée entre 1867 et 1874 par l'architecte Théodore Ballu ! \n Construite pour desservir la population ouvrière alors en plein essor des quartiers Oberkampf et Belleville, cette église néoromane se distingue par son clocher-porche massif coiffé d'une haute flèche d'ardoise et son porche monumental sculpté. \nL'entrée est libre et gratuite : franchissez ses portes pour admirer la richesse de sa charpente apparente en bois, ses vitraux colorés du XIXe siècle et l'atmosphère recueillie de ce monument historique méconnu au cœur de la rue Saint-Maur.",
     "address": "161 Rue Saint-Maur, 75011 Paris, France",
@@ -6410,7 +6426,7 @@
     ]
   },
   {
-    "id": 1640,
+    "id": 1643,
     "name": "L'Arc de Triomphe du Carrousel : l'entrée d'un palais fantôme et ses chevaux voyageurs",
     "description": "Regardez bien ce monument coiffé d'un spectaculaire char doré entre la pyramide du Louvre et le jardin des Tuileries : vous contemplez la porte d'entrée monumentale d'un palais qui n'existe plus ! Édifié en un temps record entre 1806 et 1808 pour célébrer les victoires de Napoléon Ier, l'arc servait à l'origine de vestibule d'honneur au palais des Tuileries, incendié lors de la Commune de Paris en 1871 et démoli ensuite, laissant l'arc comme suspendu au milieu de l'esplanade. Mais le secret le plus rocambolesque se trouve tout en haut : les quatre chevaux de bronze qui le surmontent aujourd'hui ne sont que des copies sculptées en 1828. Napoléon y avait fait hisser les célèbres chevaux antiques de Saint-Marc, pillés à Venise en 1797 (qui avaient eux-mêmes été volés à Constantinople par les croisés en 1204). À la chute de l'Empereur en 1815, les Autrichiens et les Anglais ont exigé leur restitution : les chevaux ont été descendus sous haute surveillance militaire pour regagner la lagune vénitienne, obligeant le roi Charles X à commander cet attelage de remplacement pour ne pas laisser le sommet du monument ridiculement vide !",
     "address": "Place du Carrousel, 75001 Paris, France",
@@ -6430,9 +6446,9 @@
     ]
   },
   {
-    "id": 1641,
-    "name": "The Church of Saint-Germain-l'Auxerrois",
-    "description": "Directly across from the Louvre colonnade stands one of the capital’s oldest and most historic churches: the venerable Church of Saint-Germain-l’Auxerrois, which for centuries served as the official parish church of the kings of France. Built between the 12th and 16th centuries in a fascinating blend of Romanesque, Rayonnant Gothic, and Flamboyant Gothic styles, it makes a striking impression from the freely accessible forecourt with its spectacular exterior portico featuring five rib-vaulted arches.\nStep closer to this carved portico to admire the delicacy of its medieval statues and its openwork gables—like stone lace—topped by a flamboyant balustrade and picturesque gargoyles. Admission is free: step inside to discover a forest of Gothic pillars, dazzling Renaissance stained-glass windows, and the royal pew carved in the 17th century based on designs by Charles Le Brun.\nIt was from the bell tower of this church that the tocsin rang out, signaling the tragic St. Bartholomew’s Day Massacre in August 1572.\n\nTranslated with DeepL.com (free version)",
+    "id": 1644,
+    "name": "L'Église Saint-Germain-l'Auxerrois",
+    "description": "Juste en face de la colonnade du Louvre s'élève l'une des églises les plus anciennes et chargées d'histoire de la capitale : la vénérable Église Saint-Germain-l'Auxerrois, qui fut pendant des siècles la paroisse officielle des rois de France. Édifiée entre le XIIe et le XVIe siècle dans un mariage fascinant d'art roman, de gothique rayonnant et de gothique flamboyant, elle impressionne dès le parvis librement accessible par son spectaculaire porche extérieur à cinq arcades voûtées d'ogives.\nApprochez-vous de ce porche sculpté pour admirer la finesse de ses statues médiévales et ses gables ajourés en dentelle de pierre, dominés par une balustrade flamboyante et de pittoresques gargouilles. L'entrée est libre et gratuite : poussez ses portes pour découvrir une forêt de piliers gothiques, d'éblouissants vitraux de la Renaissance ainsi que le banc d'œuvre royal sculpté au XVIIe siècle d'après les dessins de Charles Le Brun.\nC'est depuis le clocher de cette église que sonna le tocsin donnant le signal tragique du massacre de la Saint-Barthélemy en août 1572.",
     "address": "Place du Louvre, 75001 Paris, France",
     "latitude": 48.859849,
     "longitude": 2.340835,
@@ -6450,7 +6466,7 @@
     ]
   },
   {
-    "id": 1642,
+    "id": 1645,
     "name": "Les colonnes de Buren",
     "description": "Construit au XVIIe siècle pour le cardinal de Richelieu, ce vaste quadrilatère bordé de galeries élégantes abrite dans sa cour d'honneur la célèbre installation « Les Deux Plateaux » de Daniel Buren, réalisée en 1986. Admirez ces 260 colonnes octogonales rayées de noir et blanc de hauteurs variables, qui jouent avec les perspectives classiques des colonnades de pierre qui les entourent.",
     "address": "2 Rue de Montpensier, 75001 Paris, France",
@@ -6466,7 +6482,7 @@
     ]
   },
   {
-    "id": 1643,
+    "id": 1646,
     "name": "Le « Panthéon » oublié des artistes du Louvre",
     "description": "Lorsque le Louvre abritait les logements et ateliers des artistes de la Couronne, l'église Saint-Germain-l'Auxerrois est devenue leur nécropole officielle. Sous ses dalles reposent ainsi les plus grands maîtres du Grand Siècle, comme le peintre Charles Le Brun ou l'architecte Jacques-Ange Gabriel, mais aussi... le bouffon du roi, qui jouissait du privilège rarissime d'y être inhumé aux côtés des génies du royaume !",
     "address": "Place du Louvre, 75001 Paris, France",
